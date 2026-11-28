@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { CONTACT_EMAIL } from "@/lib/billing/plans";
 import { LEGAL_LAST_UPDATED, LEGAL_REVIEW_PENDING } from "@/lib/legal";
 import { MAKER_FOOTER_LINE } from "@/lib/marketing/site";
-import { DocumentMasthead, LegalNavigation } from "./document-layout";
+import { DocumentHero, DocumentMasthead, LegalNavigation } from "./document-layout";
 import styles from "./document-layout.module.css";
 
 /** Shared layout for /terms, /privacy and /dpa. */
@@ -13,10 +13,10 @@ export function LegalPage({ title, current, intro, children }: {
     <main className={`jardin-ui ${styles.page}`}>
       <div className={styles.container}>
         <DocumentMasthead />
-        <header className={styles.hero}>
+        <DocumentHero>
           <h1>{title}</h1>
           <p className={styles.date}>Last updated: {LEGAL_LAST_UPDATED}</p>
-        </header>
+        </DocumentHero>
         <div className={styles.columns}>
           <div className={styles.side}><LegalNavigation current={current} /></div>
           <article className={styles.article}>

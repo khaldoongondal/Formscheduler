@@ -27,7 +27,7 @@ export default async function WelcomePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="space-y-2">
+      <div className="workspace-welcome space-y-2">
         <h1 className="text-2xl font-semibold tracking-tight text-slate-950">Welcome to FormBook</h1>
         {planLine ? <p className="text-slate-600">{planLine}</p> : null}
       </div>

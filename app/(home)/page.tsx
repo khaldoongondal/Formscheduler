@@ -1,3 +1,4 @@
+import { ArtworkSurface, Surface } from "@formbook/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, ListFilter, Radio, Split, Workflow, Zap } from "lucide-react";
@@ -6,7 +7,7 @@ import { parseOwnerLink } from "@/lib/billing/account-ref";
 import { CONTACT_EMAIL } from "@/lib/billing/plans";
 import { HOME_COPY, PUBLIC_PROOF, homeFaq, homeSteps, publicIntegrations, publicPlanCards } from "@/lib/marketing/home-copy";
 import { HOME_METADATA } from "@/lib/marketing/site";
-import { FormPreview } from "./form-preview";
+import { FormPreview, PopupPreview } from "./form-preview";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = HOME_METADATA;
@@ -28,7 +29,7 @@ export default function HomePage() {
   const plans = publicPlanCards();
 
   return (
-    <div className={`jardin-ui ${styles.home}`}>
+    <Surface className={`jardin-ui ${styles.home}`}>
       <a href="#main" className={styles.skip}>{HOME_COPY.skipLink}</a>
       <header className={styles.header}>
         <div className={`${styles.wrap} ${styles.navbar}`}>
@@ -44,29 +45,34 @@ export default function HomePage() {
       </header>
 
       <main id="main">
-        <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="hero-title">
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}><span className={styles.irisRule} aria-hidden="true" />{HOME_COPY.eyebrow}</p>
-            <h1 id="hero-title">{headline}{ending && <em>{ending}</em>}</h1>
-            <p className={styles.subhead}>{HOME_COPY.subhead}</p>
-            <div className={styles.heroActions}>
-              <SignupLink />
-              {videoUrl ? (
-                <a className={styles.textAction} href={videoUrl} target="_blank" rel="noopener noreferrer">{HOME_COPY.videoCta}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
-              ) : (
-                <a className={styles.textAction} href="#how-it-works">{HOME_COPY.stepsTitle}<ArrowDown size={15} aria-hidden="true" /></a>
-              )}
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <ArtworkSurface motif="iris-bank" className={styles.heroArt}>
+            <div className={styles.wrap}>
+              <div className={styles.heroCopy}>
+                <p className={styles.eyebrow}><span className={styles.irisRule} aria-hidden="true" />{HOME_COPY.eyebrow}</p>
+                <h1 id="hero-title">{headline}{ending && <em>{ending}</em>}</h1>
+                <p className={styles.subhead}>{HOME_COPY.subhead}</p>
+                <div className={styles.heroActions}>
+                  <SignupLink />
+                  {videoUrl ? (
+                    <a className={styles.textAction} href={videoUrl} target="_blank" rel="noopener noreferrer">{HOME_COPY.videoCta}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
+                  ) : (
+                    <a className={styles.textAction} href="#demo">Try the form<ArrowDown size={15} aria-hidden="true" /></a>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
+          </ArtworkSurface>
         </section>
         <section className={styles.wrap} aria-label="Interactive FormBook example">
-          <div className={styles.previewPanel}>
+          <div id="demo" className={styles.previewPanel}>
             <div className={styles.previewIntro}>
               <p className={styles.eyebrow}>Example form</p>
-              <h2>A thoughtful first impression.</h2>
-              <ol>{["Qualify", "Book", "Measure"].map((step, index) => (
-                <li key={step}><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>
+              <h2>Try a booking flow.</h2>
+              <ol>{["Qualify", "Book", "Measure"].map((step) => (
+                <li key={step}>{step}</li>
               ))}</ol>
+              <PopupPreview />
             </div>
             <FormPreview />
           </div>
@@ -157,9 +163,11 @@ export default function HomePage() {
         </section>
 
         <section aria-labelledby="final-cta-title" className={styles.closing}>
-          <div className={`${styles.wrap} ${styles.closingInner}`}>
-            <h2 id="final-cta-title" className={styles.display}>{HOME_COPY.finalCtaTitle}</h2><SignupLink light label={HOME_COPY.finalCta} />
-          </div>
+          <ArtworkSurface motif="garden-at-dusk" treatment="dark" className={styles.closingArt}>
+            <div className={`${styles.wrap} ${styles.closingInner}`}>
+              <h2 id="final-cta-title" className={styles.display}>{HOME_COPY.finalCtaTitle}</h2><SignupLink light label={HOME_COPY.finalCta} />
+            </div>
+          </ArtworkSurface>
         </section>
       </main>
 
@@ -168,6 +176,6 @@ export default function HomePage() {
         <nav aria-label="Footer">{HOME_COPY.footerLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>
         <div className={styles.footerBottom}><p>{HOME_COPY.footerLine}</p><p>{HOME_COPY.footerContact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></div>
       </footer>
-    </div>
+    </Surface>
   );
 }

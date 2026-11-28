@@ -1,4 +1,4 @@
-import { DocumentMasthead, LegalNavigation } from "@/components/legal/document-layout";
+import { DocumentHero, DocumentMasthead, LegalNavigation } from "@/components/legal/document-layout";
 import styles from "@/components/legal/document-layout.module.css";
 import {
   HELP_COPY,
@@ -31,10 +31,10 @@ export default function ConnectionsHelpPage() {
     <main className={`jardin-ui ${styles.page}`}>
       <div className={styles.container}>
         <DocumentMasthead />
-        <header className={styles.hero}>
+        <DocumentHero>
           <p className={styles.kicker}>{HELP_COPY.subtitle}</p>
           <h1>{HELP_COPY.title}</h1>
-        </header>
+        </DocumentHero>
         <div className={styles.columns}>
           <nav aria-label={HELP_COPY.contentsHeading} className={styles.side}>
             <h2>{HELP_COPY.contentsHeading}</h2>

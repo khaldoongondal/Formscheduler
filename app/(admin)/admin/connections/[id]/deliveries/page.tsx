@@ -124,7 +124,7 @@ export default async function DeliveryLogPage({
       {query.saved === "resent" ? <ActionSuccess message={DELIVERIES_COPY.resent} /> : null}
       {query.error ? <ActionError message={query.error} /> : null}
 
-      <form method="get" className="flex flex-wrap items-end gap-3">
+      <form method="get" className="workspace-log-filters flex flex-wrap items-end gap-3">
         <label className="space-y-1 text-sm font-medium text-slate-700">
           <span className="block">{DELIVERIES_COPY.statusFilter}</span>
           <select name="status" defaultValue={status} className={selectClass}>
@@ -153,16 +153,16 @@ export default async function DeliveryLogPage({
       <Card>
         <CardContent className="overflow-x-auto p-0">
           {rows.length ? (
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table aria-label="Delivery log" className="workspace-log-table w-full text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.time}</th>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.event}</th>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.lead}</th>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.status}</th>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.attempts}</th>
-                  <th className="px-4 py-3">{DELIVERIES_COPY.columns.result}</th>
-                  <th className="px-4 py-3" />
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.time}</th>
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.event}</th>
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.lead}</th>
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.status}</th>
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.attempts}</th>
+                  <th scope="col" className="px-4 py-3">{DELIVERIES_COPY.columns.result}</th>
+                  <th scope="col" className="px-4 py-3"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -175,9 +175,9 @@ export default async function DeliveryLogPage({
                       .join(" ") || "";
                   return (
                     <tr key={row.id} className="align-top">
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-600">{formatTime(row.created_at)}</td>
-                      <td className="px-4 py-3 text-slate-900">{DELIVERIES_COPY.eventLabels[row.event_type]}</td>
-                      <td className="px-4 py-3">
+                      <td data-label={DELIVERIES_COPY.columns.time} className="whitespace-nowrap px-4 py-3 text-slate-600">{formatTime(row.created_at)}</td>
+                      <td data-label={DELIVERIES_COPY.columns.event} className="px-4 py-3 text-slate-900">{DELIVERIES_COPY.eventLabels[row.event_type]}</td>
+                      <td data-label={DELIVERIES_COPY.columns.lead} className="px-4 py-3">
                         {lead ? (
                           <Link href={`/admin/leads/${lead.id}`} className="font-medium text-slate-900 underline underline-offset-2">
                             {lead.label}
@@ -186,13 +186,13 @@ export default async function DeliveryLogPage({
                           <span className="text-slate-500">{DELIVERIES_COPY.testLead}</span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3">
+                      <td data-label={DELIVERIES_COPY.columns.status} className="px-4 py-3">
                         <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${statusClass(row.status)}`}>
                           {DELIVERIES_COPY.statusLabels[row.status] ?? row.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{row.attempts}</td>
-                      <td className="max-w-[320px] break-words px-4 py-3 text-slate-600">{result}</td>
+                      <td data-label={DELIVERIES_COPY.columns.attempts} className="px-4 py-3 text-slate-600">{row.attempts}</td>
+                      <td data-label={DELIVERIES_COPY.columns.result} className="max-w-[320px] break-words px-4 py-3 text-slate-600">{result}</td>
                       <td className="px-4 py-3">
                         {row.status === "failed" && row.has_payload && row.event_type !== "test.ping" ? (
                           <form action={retryDeliveryAction}>

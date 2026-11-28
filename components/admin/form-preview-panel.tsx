@@ -96,14 +96,21 @@ export function FormPreviewPanel({
       if (data && typeof data === "object" && data.type === PREVIEW_READY_MESSAGE) postTheme();
     };
     window.addEventListener("message", onMessage);
-    form?.addEventListener("input", postTheme);
-    form?.addEventListener("change", postTheme);
+    // Color pickers update their paired hex field during React's change handler.
+    let pendingFrame = 0;
+    const onInput = () => {
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame = requestAnimationFrame(postTheme);
+    };
+    form?.addEventListener("input", onInput);
+    form?.addEventListener("change", onInput);
     return () => {
       window.removeEventListener("message", onMessage);
-      form?.removeEventListener("input", postTheme);
-      form?.removeEventListener("change", postTheme);
+      cancelAnimationFrame(pendingFrame);
+      form?.removeEventListener("input", onInput);
+      form?.removeEventListener("change", onInput);
     };
-  }, [open, postTheme]);
+  }, [open, postTheme, version]);
 
   function toggle() {
     setOpen((current) => {

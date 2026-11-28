@@ -1,0 +1,347 @@
+[
+  {
+    "name": "Agent Chat",
+    "url": "https://www.boardui.com/components/chat-starter",
+    "description": "A working chat app: app sidebar, streaming replies, thinking indicator, a composer pill with stop control, a chat-history rail with local thread switching, and a setup notice when no provider key is set."
+  },
+  {
+    "name": "Agent Log",
+    "url": "components/application/agent-log/agent-log.tsx",
+    "description": "Shared streaming-log machinery: the reveal ticker, the blur-in with its soft clipping edge, and the curved tree guide that draws itself. Behind Task List and Web Search."
+  },
+  {
+    "name": "Agent Thinking",
+    "url": "https://www.boardui.com/components/agent-thinking",
+    "description": "Agent thinking indicator for chat composers \u2014 dot wave, dot spin, stars, and infinity variants with a shimmering label and elapsed timer."
+  },
+  {
+    "name": "App Shell",
+    "url": "components/application/app-shell/app-shell.tsx",
+    "description": "Page frame for the chat starter: the sidebar, a phone drawer, and a titled content card, carrying the starter's own navigation so the sidebar only links to pages the app has."
+  },
+  {
+    "name": "Auth Card",
+    "url": "https://www.boardui.com/components/auth-card",
+    "description": "Sign-in and sign-up cards with social providers stacked with labels or inline as icons, plus email fields and a CTA."
+  },
+  {
+    "name": "Composer Loader",
+    "url": "https://www.boardui.com/components/composer-loader",
+    "description": "Loading state that wraps a chat composer \u2014 an iridescent light band orbiting the rim with a soft inward bloom, fading in while the agent works."
+  },
+  {
+    "name": "Data Grid",
+    "url": "https://www.boardui.com/components/data-grid",
+    "description": "Virtualized spreadsheet with editable cells, range selection, filters, resizable columns, undo and redo, summaries, and CSV export."
+  },
+  {
+    "name": "Data Table",
+    "url": "https://www.boardui.com/components/data-table",
+    "description": "TanStack-powered data table with sorting, selection, and pagination."
+  },
+  {
+    "name": "Important Alerts Card",
+    "url": "https://www.boardui.com/components/medical-profile",
+    "description": "Scrollable alert feed with tinted icon circles and date pills."
+  },
+  {
+    "name": "Notification Center",
+    "url": "https://www.boardui.com/components/notification-center",
+    "description": "Tabbed activity inbox with grouped notifications, unread state, avatars, status icons, and inline actions."
+  },
+  {
+    "name": "Orders Chart Card",
+    "url": "https://www.boardui.com/components/orders-chart-card",
+    "description": "Free chart card: a year of monthly orders as bars, this year beside last year for every month, with a count-up headline, delta chip and hover readout."
+  },
+  {
+    "name": "Patient Info Card",
+    "url": "https://www.boardui.com/components/medical-profile",
+    "description": "Profile card with avatar and label/value detail rows."
+  },
+  {
+    "name": "Revenue Chart Card",
+    "url": "https://www.boardui.com/components/revenue-chart-card",
+    "description": "Free chart card: a year of monthly revenue as an area against the year before, with a count-up headline, delta chip and hover readout per month."
+  },
+  {
+    "name": "Settings Modal",
+    "url": "https://www.boardui.com/components/settings-modal",
+    "description": "Controlled multi-page settings dialog with General, Profile, Tools, and Storage views."
+  },
+  {
+    "name": "Sidebar",
+    "url": "https://www.boardui.com/components/sidebar",
+    "description": "The floating dashboard sidebar with team menu, nav, announcement, and user menu."
+  },
+  {
+    "name": "Stat Cards",
+    "url": "https://www.boardui.com/components/stat-cards",
+    "description": "KPI stat card row with delta chips."
+  },
+  {
+    "name": "Theme Toggle",
+    "url": "https://www.boardui.com/components/theme-toggle",
+    "description": "Manual light/dark control with a click-origin reveal, local persistence, and no system-theme dependency."
+  },
+  {
+    "name": "Announcement",
+    "url": "https://www.boardui.com/components/announcement",
+    "description": "Dismissible announcement card used in the sidebar footer."
+  },
+  {
+    "name": "Avatar",
+    "url": "https://www.boardui.com/components/avatar",
+    "description": "Image or initials avatar in multiple sizes and tints."
+  },
+  {
+    "name": "Badge",
+    "url": "https://www.boardui.com/components/badge",
+    "description": "Counter pills and the Kbd shortcut hint."
+  },
+  {
+    "name": "Breadcrumb",
+    "url": "https://www.boardui.com/components/breadcrumb",
+    "description": "Icon-capable breadcrumb trail."
+  },
+  {
+    "name": "Button",
+    "url": "https://www.boardui.com/components/button",
+    "description": "Primary, secondary, ghost, and danger buttons in three sizes with icon support."
+  },
+  {
+    "name": "Button Group",
+    "url": "https://www.boardui.com/components/button-group",
+    "description": "Row of secondary-style buttons fused into one bordered control with hairline dividers and selectable items."
+  },
+  {
+    "name": "Carousel",
+    "url": "https://www.boardui.com/components/carousel",
+    "description": "Gallery carousel built on CSS scroll-snap: swipe, arrows and a position indicator."
+  },
+  {
+    "name": "Checkbox",
+    "url": "https://www.boardui.com/components/checkbox",
+    "description": "React Aria checkbox with animated tick and indeterminate state."
+  },
+  {
+    "name": "Checkbox Card",
+    "url": "https://www.boardui.com/components/checkbox",
+    "description": "Bordered selectable card driven by a checkbox."
+  },
+  {
+    "name": "Chip",
+    "url": "https://www.boardui.com/components/chip",
+    "description": "Status/delta chips in bold and soft variants across the accent palette."
+  },
+  {
+    "name": "Close Button",
+    "url": "https://www.boardui.com/components/close-button",
+    "description": "Compact dismiss button for banners, modals, and chips."
+  },
+  {
+    "name": "Date Picker",
+    "url": "https://www.boardui.com/components/date-picker",
+    "description": "Single-date picker with month navigation, built on React Aria."
+  },
+  {
+    "name": "Date Range Picker",
+    "url": "https://www.boardui.com/components/date-picker",
+    "description": "Two-month range picker sharing the date-picker chrome."
+  },
+  {
+    "name": "Divider",
+    "url": "https://www.boardui.com/components/divider",
+    "description": "Horizontal content divider with single-line, double-line, filled, and aligned variants."
+  },
+  {
+    "name": "Dropdown",
+    "url": "https://www.boardui.com/components/dropdown",
+    "description": "Composable popover menu (trigger, panel, groups, rows, dividers) built on React Aria \u2014 the recipe behind the sidebar team/account menus."
+  },
+  {
+    "name": "File Upload",
+    "url": "https://www.boardui.com/components/file-upload",
+    "description": "Drag-and-drop file upload with validation, animated progress, and a completion callback."
+  },
+  {
+    "name": "Icon Button",
+    "url": "https://www.boardui.com/components/icon-button",
+    "description": "Square icon-only button in two sizes."
+  },
+  {
+    "name": "Input",
+    "url": "https://www.boardui.com/components/input",
+    "description": "Text input with label, hint text, error states, and leading icon support."
+  },
+  {
+    "name": "Input OTP",
+    "url": "https://www.boardui.com/components/input-otp",
+    "description": "One-time-code field with a monospace box per digit, paste distribution and autofill support."
+  },
+  {
+    "name": "Kbd",
+    "url": "https://www.boardui.com/components/badge",
+    "description": "Keyboard shortcut hint pill."
+  },
+  {
+    "name": "Link Button",
+    "url": "https://www.boardui.com/components/link-button",
+    "description": "Inline text action styled like a link \u2014 primary/secondary variants, three sizes, icon support, renders <a> or <button>."
+  },
+  {
+    "name": "Meeting Scheduler",
+    "url": "https://www.boardui.com/components/date-picker",
+    "description": "Date + time-slot scheduler popover."
+  },
+  {
+    "name": "Notification",
+    "url": "https://www.boardui.com/components/notification",
+    "description": "Dismissible notification with status icons, avatars, action buttons, and timed countdown."
+  },
+  {
+    "name": "Pagination",
+    "url": "https://www.boardui.com/components/pagination",
+    "description": "Numbered pagination with prev/next and ellipsis collapsing."
+  },
+  {
+    "name": "Radio",
+    "url": "https://www.boardui.com/components/radio",
+    "description": "React Aria radio group with the gradient selected dot, two sizes, and the bare RadioDot glyph for menu rows."
+  },
+  {
+    "name": "Radio Card",
+    "url": "https://www.boardui.com/components/radio",
+    "description": "Bordered selectable card driven by a radio \u2014 the radio flavor of Checkbox Card."
+  },
+  {
+    "name": "Segmented Control",
+    "url": "https://www.boardui.com/components/segmented-control",
+    "description": "Pill-style segmented control (Weekly / Monthly / Yearly switchers)."
+  },
+  {
+    "name": "Select",
+    "url": "https://www.boardui.com/components/select",
+    "description": "React Aria select with styled trigger, non-modal popover, and free-form item content."
+  },
+  {
+    "name": "Slider",
+    "url": "https://www.boardui.com/components/slider",
+    "description": "Single-value and min/max range sliders with exact-value bubbles and keyboard controls."
+  },
+  {
+    "name": "Social Button",
+    "url": "https://www.boardui.com/components/social-button",
+    "description": "Sign-in buttons for 24 providers, with brand logos, three colour treatments and an icon-only form."
+  },
+  {
+    "name": "Status Dot",
+    "url": "https://www.boardui.com/components/chip",
+    "description": "Colored status indicator dot used inside selects and tables."
+  },
+  {
+    "name": "Switch",
+    "url": "https://www.boardui.com/components/switch",
+    "description": "Skeuomorphic toggle switch in two sizes."
+  },
+  {
+    "name": "Switch Card",
+    "url": "https://www.boardui.com/components/switch",
+    "description": "Bordered settings row driven by a switch."
+  },
+  {
+    "name": "Table",
+    "url": "https://www.boardui.com/components/table",
+    "description": "Static table primitives matching the dashboard tables."
+  },
+  {
+    "name": "Tabs",
+    "url": "https://www.boardui.com/components/tabs",
+    "description": "Underline and pill tab variants built on React Aria."
+  },
+  {
+    "name": "Textarea",
+    "url": "https://www.boardui.com/components/textarea",
+    "description": "Multiline text field with auto-grow, character count, and Input's label, hint and states."
+  },
+  {
+    "name": "Tooltip",
+    "url": "https://www.boardui.com/components/tooltip",
+    "description": "Light-surface tooltip built on React Aria."
+  },
+  {
+    "name": "Tree View",
+    "url": "https://www.boardui.com/components/tree-view",
+    "description": "Nested folders and structured content with expandable branches, selection, guide lines, and keyboard navigation."
+  },
+  {
+    "name": "Agent rules",
+    "url": ".cursor/rules/boardui.mdc",
+    "description": "Always-on design rules for AI agents (semantic tokens, type scale, conventions), installed as a Cursor rule file."
+  },
+  {
+    "name": "Agent runtime",
+    "url": "https://www.boardui.com/components/chat-starter",
+    "description": "Streaming chat endpoint for agent templates: one AI_API_KEY from OpenAI, Anthropic, Google, OpenRouter, Groq, xAI or Vercel AI Gateway (or any OpenAI-compatible server by URL), a config probe for unconfigured deploys, and the message contract the BoardUI chat UI installs against."
+  },
+  {
+    "name": "Chevron icons",
+    "url": "https://www.boardui.com/components/dropdown",
+    "description": "Custom chevron glyphs (select caret, sortable table headers) matching the Figma strokes."
+  },
+  {
+    "name": "cx utility",
+    "url": "utils/cx.ts",
+    "description": "tailwind-merge wrapper aware of BoardUI's composite text styles, plus the sortCx helper."
+  },
+  {
+    "name": "Direction Provider",
+    "url": "https://www.boardui.com/rtl#direction-provider",
+    "description": "Locale and layout direction for RTL and LTR regions, React Aria interactions, and portals."
+  },
+  {
+    "name": "Directional icons",
+    "url": "utils/directional-icon.ts",
+    "description": "Mirrors navigation arrows and sidebar glyphs in RTL while preserving non-directional icons."
+  },
+  {
+    "name": "Directional scrolling",
+    "url": "utils/scroll-direction.ts",
+    "description": "Logical horizontal scroll offsets and item alignment for RTL and LTR carousels and tab strips."
+  },
+  {
+    "name": "Global styles",
+    "url": "styles/globals.css",
+    "description": "Tailwind entry css: dark-mode variant, base resets, component animations, and table styling. Imports theme.css and typography.css."
+  },
+  {
+    "name": "Logo",
+    "url": "components/foundations/brand/logo.tsx",
+    "description": "BoardUI brand mark placeholder \u2014 swap with your own logo component."
+  },
+  {
+    "name": "Template copy",
+    "url": "components/foundations/template-copy/template-copy.tsx",
+    "description": "Optional application translations for template labels, sample content, and accessible names, preserving identifiers and input values."
+  },
+  {
+    "name": "Theme tokens",
+    "url": "https://www.boardui.com/components/color",
+    "description": "Color primitives, semantic tokens (text/background/border/foreground/chart), radii, shadows, and button gradient utilities."
+  },
+  {
+    "name": "Typography tokens",
+    "url": "https://www.boardui.com/components/typography",
+    "description": "The full Figma type scale as composite text-{family}-{weight} Tailwind utilities."
+  },
+  {
+    "name": "useCountUp hook",
+    "url": "hooks/use-count-up.ts",
+    "description": "Animated rolling number hook used by chart headline figures."
+  },
+  {
+    "name": "useDismissOnOutsidePress hook",
+    "url": "utils/use-dismiss-on-outside-press.ts",
+    "description": "Closes React Aria popovers on outside press without swallowing the outside click."
+  }
+]

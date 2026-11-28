@@ -1,5 +1,6 @@
 "use server";
 
+import { defaultFormAppearance } from "@/lib/booking/appearance";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { normalizeAnalyticsTargetCountryCodes, normalizeAnalyticsTrafficSources } from "@/lib/analytics/country-filter";
@@ -248,10 +249,10 @@ export async function createFunnelAction(formData: FormData) {
       opportunity_name_template:
         optionalString(formData, "opportunity_name_template") ?? "{{lead_name}}",
       theme: {
-        primary_color: String(formData.get("primary_color") ?? "#173f2d"),
-        accent_color: String(formData.get("accent_color") ?? "#4f9a78"),
-        button_color: String(formData.get("button_color") ?? "#173f2d"),
-        border_radius: Number(formData.get("border_radius") ?? 8),
+        primary_color: String(formData.get("primary_color") ?? defaultFormAppearance.primary_color),
+        accent_color: String(formData.get("accent_color") ?? defaultFormAppearance.accent_color),
+        button_color: String(formData.get("button_color") ?? defaultFormAppearance.button_color),
+        border_radius: Number(formData.get("border_radius") ?? defaultFormAppearance.border_radius),
         logo_url: optionalString(formData, "logo_url") ?? "",
         logo_alignment: "left"
       }
@@ -370,19 +371,10 @@ export async function updateFunnelAction(formData: FormData) {
       booked_pipeline_stage_id: optionalString(formData, "booked_pipeline_stage_id"),
       disqualified_pipeline_id: optionalString(formData, "disqualified_pipeline_id"),
       disqualified_pipeline_stage_id: optionalString(formData, "disqualified_pipeline_stage_id"),
-      phone_pulse_enabled: formData.get("phone_pulse_enabled") === "on",
       appointment_title: trimmedString(formData, "appointment_title"),
       opportunity_name_template:
         dealNameTemplate ?? optionalString(formData, "opportunity_name_template") ?? "{{lead_name}}",
-      is_published: formData.get("is_published") === "on",
-      theme: {
-        primary_color: String(formData.get("primary_color") ?? "#173f2d"),
-        accent_color: String(formData.get("accent_color") ?? "#4f9a78"),
-        button_color: String(formData.get("button_color") ?? "#173f2d"),
-        border_radius: Number(formData.get("border_radius") ?? 8),
-        logo_url: optionalString(formData, "logo_url") ?? "",
-        logo_alignment: String(formData.get("logo_alignment") ?? "left")
-      }
+      is_published: formData.get("is_published") === "on"
     });
   } catch (error) {
     redirectWithError(`/admin/funnels/${id}`, error);
@@ -391,6 +383,29 @@ export async function updateFunnelAction(formData: FormData) {
   revalidatePath("/admin/funnels");
   revalidatePath(`/admin/funnels/${id}`);
   redirect(`/admin/funnels/${id}?saved=funnel`);
+}
+
+export async function updateFormAppearanceAction(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  await assertAdminFunnel(id);
+  try {
+    await updateFunnel({
+      id,
+      phone_pulse_enabled: formData.get("phone_pulse_enabled") === "on",
+      theme: {
+        primary_color: String(formData.get("primary_color") ?? ""),
+        accent_color: String(formData.get("accent_color") ?? ""),
+        button_color: String(formData.get("button_color") ?? ""),
+        border_radius: optionalString(formData, "border_radius") ?? Number.NaN,
+        logo_url: optionalString(formData, "logo_url") ?? "",
+        logo_alignment: String(formData.get("logo_alignment") ?? "left")
+      }
+    });
+  } catch (error) {
+    redirectWithError(`/admin/funnels/${id}`, error);
+  }
+  revalidatePath(`/admin/funnels/${id}`);
+  redirect(`/admin/funnels/${id}?saved=appearance#appearance`);
 }
 
 export async function updateContactFieldsAction(formData: FormData) {
@@ -617,7 +632,7 @@ export async function uploadLogoAction(formData: FormData) {
   }
 
   revalidatePath(`/admin/funnels/${funnelId}`);
-  redirect(`/admin/funnels/${funnelId}?saved=logo`);
+  redirect(`/admin/funnels/${funnelId}?saved=logo#logo`);
 }
 
 export async function moveQuestionAction(formData: FormData) {

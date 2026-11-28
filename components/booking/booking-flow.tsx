@@ -17,6 +17,7 @@ import {
   visitorCookieToWrite,
   writeVisitorCookie
 } from "@/lib/booking/visitor-id";
+import { defaultFormAppearance, formButtonInk, formTextOnWhite } from "@/lib/booking/appearance";
 import { FormFooter } from "@/components/booking/form-footer";
 import { startBrowserTracking } from "@/components/booking/browser-tracking";
 import { forgetGaClientId } from "@/lib/tracking/attribution";
@@ -124,9 +125,6 @@ const inputClass =
   "flex min-h-12 w-full rounded-[var(--radius)] border border-slate-300 bg-white px-4 py-3 text-base text-slate-950 outline-none placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 disabled:cursor-not-allowed disabled:opacity-50";
 const labelClass = "text-sm font-semibold text-slate-800";
 const mutedTextClass = "text-sm leading-6 text-slate-600";
-const brandDarkGreen = "#173f2d";
-const brandAccentGreen = "#4f9a78";
-const legacyScaffoldColors = new Set(["#111827", "#2563eb", "#3b82f6"]);
 const fingerprintSubmitTimeoutMs = 300;
 let fingerprintPromise: Promise<string | undefined> | null = null;
 
@@ -230,30 +228,6 @@ function formatCalendarMonth(date: Date) {
     month: "long",
     year: "numeric"
   }).format(date);
-}
-
-function colorWithAlpha(color: string, alpha: number) {
-  const normalized = color.trim().replace("#", "");
-  const hex =
-    normalized.length === 3
-      ? normalized
-          .split("")
-          .map((character) => `${character}${character}`)
-          .join("")
-      : normalized;
-
-  if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
-    return `rgba(79, 154, 120, ${alpha})`;
-  }
-
-  const red = parseInt(hex.slice(0, 2), 16);
-  const green = parseInt(hex.slice(2, 4), 16);
-  const blue = parseInt(hex.slice(4, 6), 16);
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-}
-
-function resolveBrandColor(color: string, fallback: string) {
-  return legacyScaffoldColors.has(color.trim().toLowerCase()) ? fallback : color;
 }
 
 function redirectAfterBooking(redirectUrl: string) {
@@ -521,17 +495,21 @@ function BookingVisit({ funnel, mode, splitTest = null, initialVisitorId = null,
   const pulsedContactField = funnel.phone_pulse_enabled && firstActiveContactField?.type === "contact" ? firstActiveContactField.key : null;
   const isEmbed = mode === "embed";
   // The editor's unsaved color and corner values win in the preview.
-  const accentColor = resolveBrandColor(previewTheme?.accent_color ?? funnel.accent_color, brandAccentGreen);
-  const buttonColor = resolveBrandColor(previewTheme?.button_color ?? funnel.button_color, brandDarkGreen);
-  const accentSoftColor = colorWithAlpha(accentColor, 0.13);
+  const primaryColor = previewTheme?.primary_color ?? funnel.primary_color ?? defaultFormAppearance.primary_color;
+  const accentColor = previewTheme?.accent_color ?? funnel.accent_color ?? defaultFormAppearance.accent_color;
+  const buttonColor = previewTheme?.button_color ?? funnel.button_color ?? defaultFormAppearance.button_color;
+  const accentText = formTextOnWhite(accentColor);
+  const accentSoftColor = `${accentColor}21`;
   const themeStyle = {
-    "--radius": `${previewTheme?.border_radius ?? funnel.border_radius}px`,
+    "--radius": `${previewTheme?.border_radius ?? funnel.border_radius ?? defaultFormAppearance.border_radius}px`,
+    "--form-heading": formTextOnWhite(primaryColor),
     "--leadder-accent": accentColor,
+    "--form-accent-text": accentText,
     "--leadder-accent-soft": accentSoftColor,
-    "--leadder-button": buttonColor
+    accentColor,
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
   } as CSSProperties;
-  const buttonStyle = { backgroundColor: buttonColor, borderColor: buttonColor };
-  const selectedButtonStyle = { backgroundColor: buttonColor, borderColor: buttonColor };
+  const buttonStyle = { backgroundColor: buttonColor, borderColor: buttonColor, color: formButtonInk(buttonColor) };
   const showIntroPanel = step === "intake" && intakePageIndex === 0;
   const showFirstPageTerms = step === "intake" && intakePageIndex === 0;
   const isLastIntakePage = intakePageIndex >= intakePages.length - 1;
@@ -1070,11 +1048,11 @@ function BookingVisit({ funnel, mode, splitTest = null, initialVisitorId = null,
       <section
         className={
           isEmbed
-            ? "mx-auto flex max-w-xl flex-col overflow-hidden rounded-[10px] border border-slate-300 bg-white"
-            : "mx-auto grid max-w-[1080px] items-stretch overflow-hidden rounded-[10px] border border-slate-300 bg-white px-0 py-0 lg:grid-cols-[minmax(360px,0.86fr)_minmax(420px,1fr)] lg:grid-rows-[auto_1fr]"
+            ? "mx-auto flex max-w-xl flex-col overflow-hidden rounded-[var(--radius)] border border-slate-300 bg-white"
+            : "mx-auto grid max-w-[1080px] items-stretch overflow-hidden rounded-[var(--radius)] border border-slate-300 bg-white px-0 py-0 lg:grid-cols-[minmax(360px,0.86fr)_minmax(420px,1fr)] lg:grid-rows-[auto_1fr]"
         }
       >
-        <StageTabs activeColor={accentColor} isBookingStage={step === "slots" || step === "booked"} />
+        <StageTabs activeColor={accentText} isBookingStage={step === "slots" || step === "booked"} />
 
         {isFinishedState ? (
           step === "booked" ? (
@@ -1161,7 +1139,7 @@ function BookingVisit({ funnel, mode, splitTest = null, initialVisitorId = null,
                         question={currentQuestion}
                         value={answers[currentQuestion.id]}
                         onChange={(value) => handleQuestionAnswer(currentQuestion, value)}
-                        selectedStyle={selectedButtonStyle}
+                        selectedStyle={buttonStyle}
                         compact={showIntroPanel}
                       />
                       {!showQuestionNextButton && showFirstPageTerms ? <TermsNote /> : null}
@@ -1213,7 +1191,7 @@ function BookingVisit({ funnel, mode, splitTest = null, initialVisitorId = null,
                     ) : (
                       <div className="space-y-5">
                         <div className="rounded-[var(--radius)] border border-slate-200 bg-slate-50 px-5 py-5 leading-6 text-slate-600">
-                          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--leadder-accent)]">
+                          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--form-accent-text)]">
                             Intake complete
                           </p>
                           <p className="mt-2 text-base">
@@ -1380,7 +1358,7 @@ function FunnelIntro({
         </div>
       ) : null}
       {showHeadline ? (
-        <h1 className="text-[25px] font-semibold leading-tight text-slate-950 sm:text-[28px]">
+        <h1 className="text-[25px] font-semibold leading-tight text-[var(--form-heading)] sm:text-[28px]">
           {funnel.name}
         </h1>
       ) : null}
@@ -1527,7 +1505,7 @@ function StepHeading({
           </p>
         </div>
       ) : null}
-      <h2 className={`${titleMarginClass} ${compact ? "text-lg sm:text-xl" : "text-2xl sm:text-3xl"} font-semibold leading-tight text-slate-950`}>
+      <h2 className={`${titleMarginClass} ${compact ? "text-lg sm:text-xl" : "text-2xl sm:text-3xl"} font-semibold leading-tight text-[var(--form-heading)]`}>
         {title}
       </h2>
       {body ? (
@@ -1617,7 +1595,7 @@ function SlotPicker({
         <div className="space-y-5">
           {groupedSlots.map((group) => (
             <div key={group.dateLabel} className="space-y-3">
-              <h3 className="px-1 pt-3 text-xl font-bold leading-tight text-[var(--leadder-accent)] sm:text-2xl">
+              <h3 className="px-1 pt-3 text-xl font-bold leading-tight text-[var(--form-accent-text)] sm:text-2xl">
                 {group.dateLabel}
               </h3>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -1766,7 +1744,7 @@ function QuestionInput({
                 style={selected ? selectedStyle : undefined}
                 aria-hidden="true"
               >
-                {selected ? <span className="h-2 w-2 rounded-sm bg-white" /> : null}
+                {selected ? <span className="h-2 w-2 rounded-sm bg-current" /> : null}
               </span>
               <span>{option.label}</span>
             </label>

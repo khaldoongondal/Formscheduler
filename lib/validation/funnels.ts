@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { defaultFormAppearance } from "@/lib/booking/appearance";
 import { databaseIdSchema, urlStringSchema } from "@/lib/validation/fields";
 import { browserTrackingSettingsSchema } from "@/lib/tracking/settings";
 import type { Json } from "@/lib/types/database";
@@ -80,6 +81,7 @@ const funnelSchema = z.object({
 });
 
 export const createFunnelSchema = funnelSchema.extend({
+  theme: funnelThemeSchema.default(defaultFormAppearance),
   show_intro_headline: funnelSchema.shape.show_intro_headline.default(true),
   show_intro_description: funnelSchema.shape.show_intro_description.default(true),
   slot_duration_minutes: funnelSchema.shape.slot_duration_minutes.default(30),

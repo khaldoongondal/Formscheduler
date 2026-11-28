@@ -87,11 +87,11 @@ export default async function PlanPage({
   const setupCallUrl = getSetupCallUrl();
 
   const header = (
-    <div>
+    <header className="workspace-plan-intro">
       <p className="text-sm font-semibold text-emerald-700">{PLAN_COPY.eyebrow}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">{PLAN_COPY.heading}</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{PLAN_COPY.intro}</p>
-    </div>
+    </header>
   );
 
   if (summary.state === "suspended") {

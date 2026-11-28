@@ -230,7 +230,7 @@ export default async function ClientDetailPage({
         )}
       </Section>
 
-      <Section title={'Show "Powered by FormBook" badge'}>
+      <Section id="client-form-badge" title={'Show "Powered by FormBook" badge'}>
         <p className="text-sm text-slate-600">Only applies to the Bootstrapping plan. Scaling forms never show the badge.</p>
         <p className="mt-2 text-sm text-slate-900">
           Badge switch: <span className="font-semibold">{client.badgeEnabled ? "On" : "Off"}</span>. Public forms{" "}
@@ -337,9 +337,9 @@ export default async function ClientDetailPage({
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children, id }: { title: string; children: React.ReactNode; id?: string }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+    <section id={id} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
       <h2 className="mb-4 text-base font-semibold text-slate-950">{title}</h2>
       {children}
     </section>

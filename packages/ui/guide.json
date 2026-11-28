@@ -1,0 +1,32 @@
+[
+  [
+    "Jardin",
+    "Formbook visual identity",
+    "A painted fold meets a precise, quiet interface. Use the master mark at its native proportions. Keep one stroke of clear space around it."
+  ],
+  [
+    "Garden palette",
+    "Paper, forest and iris",
+    "Use 60% quiet ground, 30% structural color and 10% emphasis as a composition guide. Forest anchors text and primary actions. Lilac and sage support selection and grouping."
+  ],
+  [
+    "Typography",
+    "A considered conversation",
+    "Instrument Serif sets editorial titles and italic emphasis. DM Sans carries controls, body text and data. Use tabular numerals when comparing performance."
+  ],
+  [
+    "Marks and brushwork",
+    "The painted fold",
+    "Across an entire view, including open popups, show at most 80% of the original canvas and at most 50% at full opacity. Count distinct source regions once. A 30% crop can fill a hero. Two different 30% crops at full opacity exceed the limit. Keep any additional area at 70% opacity or lower."
+  ],
+  [
+    "Software",
+    "From enquiry to booking",
+    "Group actions around the next decision. Show calendar availability, qualification outcomes and booking status explicitly. Give charts a tabular alternative."
+  ],
+  [
+    "Web and accessibility",
+    "Room for the next step",
+    "Use a single clear action in each section. Preserve visible keyboard focus, flexible layout and legible contrast. Respect reduced-motion preferences and customer-selected booking themes."
+  ]
+]
