@@ -1,3 +1,4 @@
+import { Surface } from "@formbook/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, ListFilter, Radio, Split, Workflow, Zap } from "lucide-react";
@@ -28,7 +29,7 @@ export default function HomePage() {
   const plans = publicPlanCards();
 
   return (
-    <div className={`jardin-ui ${styles.home}`}>
+    <Surface className={`jardin-ui ${styles.home}`}>
       <a href="#main" className={styles.skip}>{HOME_COPY.skipLink}</a>
       <header className={styles.header}>
         <div className={`${styles.wrap} ${styles.navbar}`}>
@@ -168,6 +169,6 @@ export default function HomePage() {
         <nav aria-label="Footer">{HOME_COPY.footerLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>
         <div className={styles.footerBottom}><p>{HOME_COPY.footerLine}</p><p>{HOME_COPY.footerContact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></div>
       </footer>
-    </div>
+    </Surface>
   );
 }

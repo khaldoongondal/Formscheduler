@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { siteUrl } from "@/lib/marketing/site";
 import "./globals.css";
+import "@formbook/ui/styles.css";
 
 // Neutral defaults only. Every route inherits these, including customer form
 // pages (/book, /embed, /t), so the FormBook description, Open Graph and

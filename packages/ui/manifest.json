@@ -1,0 +1,2239 @@
+[
+  {
+    "group": "Navigation",
+    "name": "Button",
+    "source": "components.tsx",
+    "component": "Button",
+    "figma": "219:6",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Button"
+  },
+  {
+    "group": "Navigation",
+    "name": "IconButton",
+    "source": "components.tsx",
+    "component": "IconButton",
+    "figma": "219:17",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#IconButton"
+  },
+  {
+    "group": "Navigation",
+    "name": "SplitButton",
+    "source": "components.tsx",
+    "component": "SplitButton",
+    "figma": "219:28",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#SplitButton"
+  },
+  {
+    "group": "Navigation",
+    "name": "Link",
+    "source": "components.tsx",
+    "component": "Link",
+    "figma": "219:33",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Link"
+  },
+  {
+    "group": "Navigation",
+    "name": "ButtonGroup",
+    "source": "components.tsx",
+    "component": "ButtonGroup",
+    "figma": "219:44",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#ButtonGroup"
+  },
+  {
+    "group": "Navigation",
+    "name": "Menu",
+    "source": "components.tsx",
+    "component": "Menu",
+    "figma": "219:57",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Menu"
+  },
+  {
+    "group": "Navigation",
+    "name": "Toolbar",
+    "source": "components.tsx",
+    "component": "Toolbar",
+    "figma": "219:68",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Toolbar"
+  },
+  {
+    "group": "Navigation",
+    "name": "Sidebar",
+    "source": "components.tsx",
+    "component": "Sidebar",
+    "figma": "219:81",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Sidebar"
+  },
+  {
+    "group": "Navigation",
+    "name": "WorkspaceSwitcher",
+    "source": "components.tsx",
+    "component": "WorkspaceSwitcher",
+    "figma": "219:90",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#WorkspaceSwitcher"
+  },
+  {
+    "group": "Navigation",
+    "name": "Header",
+    "source": "components.tsx",
+    "component": "Header",
+    "figma": "219:101",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Header"
+  },
+  {
+    "group": "Navigation",
+    "name": "MobileNavigation",
+    "source": "components.tsx",
+    "component": "MobileNavigation",
+    "figma": "219:114",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#MobileNavigation"
+  },
+  {
+    "group": "Navigation",
+    "name": "Tabs",
+    "source": "components.tsx",
+    "component": "Tabs",
+    "figma": "219:125",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Tabs"
+  },
+  {
+    "group": "Navigation",
+    "name": "Breadcrumbs",
+    "source": "components.tsx",
+    "component": "Breadcrumbs",
+    "figma": "219:136",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Breadcrumbs"
+  },
+  {
+    "group": "Navigation",
+    "name": "Pagination",
+    "source": "components.tsx",
+    "component": "Pagination",
+    "figma": "219:149",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Pagination"
+  },
+  {
+    "group": "Navigation",
+    "name": "Stepper",
+    "source": "components.tsx",
+    "component": "Stepper",
+    "figma": "219:160",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Stepper"
+  },
+  {
+    "group": "Navigation",
+    "name": "CommandPalette",
+    "source": "components.tsx",
+    "component": "CommandPalette",
+    "figma": "219:173",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#CommandPalette"
+  },
+  {
+    "group": "Navigation",
+    "name": "Search",
+    "source": "components.tsx",
+    "component": "Search",
+    "figma": "219:182",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Search"
+  },
+  {
+    "group": "Forms",
+    "name": "Field",
+    "source": "components.tsx",
+    "component": "Field",
+    "figma": "219:201",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Field"
+  },
+  {
+    "group": "Forms",
+    "name": "Label",
+    "source": "components.tsx",
+    "component": "Label",
+    "figma": "219:208",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Label"
+  },
+  {
+    "group": "Forms",
+    "name": "Help",
+    "source": "components.tsx",
+    "component": "Help",
+    "figma": "219:215",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Help"
+  },
+  {
+    "group": "Forms",
+    "name": "Validation",
+    "source": "components.tsx",
+    "component": "Validation",
+    "figma": "219:222",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Validation"
+  },
+  {
+    "group": "Forms",
+    "name": "TextInput",
+    "source": "components.tsx",
+    "component": "TextInput",
+    "figma": "219:235",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#TextInput"
+  },
+  {
+    "group": "Forms",
+    "name": "EmailInput",
+    "source": "components.tsx",
+    "component": "EmailInput",
+    "figma": "219:248",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#EmailInput"
+  },
+  {
+    "group": "Forms",
+    "name": "PhoneInput",
+    "source": "components.tsx",
+    "component": "PhoneInput",
+    "figma": "219:261",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#PhoneInput"
+  },
+  {
+    "group": "Forms",
+    "name": "UrlInput",
+    "source": "components.tsx",
+    "component": "UrlInput",
+    "figma": "219:274",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#UrlInput"
+  },
+  {
+    "group": "Forms",
+    "name": "NumberInput",
+    "source": "components.tsx",
+    "component": "NumberInput",
+    "figma": "219:287",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#NumberInput"
+  },
+  {
+    "group": "Forms",
+    "name": "PasswordInput",
+    "source": "components.tsx",
+    "component": "PasswordInput",
+    "figma": "219:300",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#PasswordInput"
+  },
+  {
+    "group": "Forms",
+    "name": "SearchInput",
+    "source": "components.tsx",
+    "component": "SearchInput",
+    "figma": "219:313",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#SearchInput"
+  },
+  {
+    "group": "Forms",
+    "name": "Textarea",
+    "source": "components.tsx",
+    "component": "Textarea",
+    "figma": "219:326",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Textarea"
+  },
+  {
+    "group": "Forms",
+    "name": "Checkbox",
+    "source": "components.tsx",
+    "component": "Checkbox",
+    "figma": "219:336",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Checkbox"
+  },
+  {
+    "group": "Forms",
+    "name": "Radio",
+    "source": "components.tsx",
+    "component": "Radio",
+    "figma": "219:352",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Radio"
+  },
+  {
+    "group": "Forms",
+    "name": "Switch",
+    "source": "components.tsx",
+    "component": "Switch",
+    "figma": "219:362",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Switch"
+  },
+  {
+    "group": "Forms",
+    "name": "SingleSelect",
+    "source": "components.tsx",
+    "component": "SingleSelect",
+    "figma": "219:375",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#SingleSelect"
+  },
+  {
+    "group": "Forms",
+    "name": "MultiSelect",
+    "source": "components.tsx",
+    "component": "MultiSelect",
+    "figma": "219:394",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#MultiSelect"
+  },
+  {
+    "group": "Forms",
+    "name": "Combobox",
+    "source": "components.tsx",
+    "component": "Combobox",
+    "figma": "219:407",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Combobox"
+  },
+  {
+    "group": "Forms",
+    "name": "Tags",
+    "source": "components.tsx",
+    "component": "Tags",
+    "figma": "219:426",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Tags"
+  },
+  {
+    "group": "Forms",
+    "name": "SegmentedControl",
+    "source": "components.tsx",
+    "component": "SegmentedControl",
+    "figma": "219:442",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#SegmentedControl"
+  },
+  {
+    "group": "Forms",
+    "name": "Slider",
+    "source": "components.tsx",
+    "component": "Slider",
+    "figma": "219:458",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Slider"
+  },
+  {
+    "group": "Forms",
+    "name": "DatePicker",
+    "source": "components.tsx",
+    "component": "DatePicker",
+    "figma": "219:471",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#DatePicker"
+  },
+  {
+    "group": "Forms",
+    "name": "DateRangePicker",
+    "source": "components.tsx",
+    "component": "DateRangePicker",
+    "figma": "219:484",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#DateRangePicker"
+  },
+  {
+    "group": "Forms",
+    "name": "TimePicker",
+    "source": "components.tsx",
+    "component": "TimePicker",
+    "figma": "219:497",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#TimePicker"
+  },
+  {
+    "group": "Forms",
+    "name": "TimezonePicker",
+    "source": "components.tsx",
+    "component": "TimezonePicker",
+    "figma": "219:510",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#TimezonePicker"
+  },
+  {
+    "group": "Forms",
+    "name": "FileUpload",
+    "source": "components.tsx",
+    "component": "FileUpload",
+    "figma": "219:523",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#FileUpload"
+  },
+  {
+    "group": "Forms",
+    "name": "Signature",
+    "source": "components.tsx",
+    "component": "Signature",
+    "figma": "219:536",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#Signature"
+  },
+  {
+    "group": "Forms",
+    "name": "VerificationCode",
+    "source": "components.tsx",
+    "component": "VerificationCode",
+    "figma": "219:549",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#VerificationCode"
+  },
+  {
+    "group": "Forms",
+    "name": "EditableFieldRow",
+    "source": "components.tsx",
+    "component": "EditableFieldRow",
+    "figma": "219:562",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#EditableFieldRow"
+  },
+  {
+    "group": "Forms",
+    "name": "ReorderableFieldRows",
+    "source": "components.tsx",
+    "component": "ReorderableFieldRows",
+    "figma": "219:578",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled",
+      "Error"
+    ],
+    "preview": "catalog.html#ReorderableFieldRows"
+  },
+  {
+    "group": "Feedback",
+    "name": "Badge",
+    "source": "components.tsx",
+    "component": "Badge",
+    "figma": "219:583",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Badge"
+  },
+  {
+    "group": "Feedback",
+    "name": "Chip",
+    "source": "components.tsx",
+    "component": "Chip",
+    "figma": "219:588",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Chip"
+  },
+  {
+    "group": "Feedback",
+    "name": "Banner",
+    "source": "components.tsx",
+    "component": "Banner",
+    "figma": "219:597",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Banner"
+  },
+  {
+    "group": "Feedback",
+    "name": "InlineNotice",
+    "source": "components.tsx",
+    "component": "InlineNotice",
+    "figma": "219:606",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#InlineNotice"
+  },
+  {
+    "group": "Feedback",
+    "name": "Tooltip",
+    "source": "components.tsx",
+    "component": "Tooltip",
+    "figma": "219:615",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Tooltip"
+  },
+  {
+    "group": "Feedback",
+    "name": "Popover",
+    "source": "components.tsx",
+    "component": "Popover",
+    "figma": "219:626",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Popover"
+  },
+  {
+    "group": "Feedback",
+    "name": "Dialog",
+    "source": "components.tsx",
+    "component": "Dialog",
+    "figma": "219:635",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Dialog"
+  },
+  {
+    "group": "Feedback",
+    "name": "Confirmation",
+    "source": "components.tsx",
+    "component": "Confirmation",
+    "figma": "219:644",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Confirmation"
+  },
+  {
+    "group": "Feedback",
+    "name": "Drawer",
+    "source": "components.tsx",
+    "component": "Drawer",
+    "figma": "219:653",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Drawer"
+  },
+  {
+    "group": "Feedback",
+    "name": "MobileSheet",
+    "source": "components.tsx",
+    "component": "MobileSheet",
+    "figma": "219:662",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#MobileSheet"
+  },
+  {
+    "group": "Feedback",
+    "name": "Toast",
+    "source": "components.tsx",
+    "component": "Toast",
+    "figma": "219:667",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Toast"
+  },
+  {
+    "group": "Feedback",
+    "name": "Progress",
+    "source": "components.tsx",
+    "component": "Progress",
+    "figma": "219:678",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Progress"
+  },
+  {
+    "group": "Feedback",
+    "name": "Spinner",
+    "source": "components.tsx",
+    "component": "Spinner",
+    "figma": "219:685",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Spinner"
+  },
+  {
+    "group": "Feedback",
+    "name": "Skeleton",
+    "source": "components.tsx",
+    "component": "Skeleton",
+    "figma": "219:696",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Skeleton"
+  },
+  {
+    "group": "Feedback",
+    "name": "Empty",
+    "source": "components.tsx",
+    "component": "Empty",
+    "figma": "219:705",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Empty"
+  },
+  {
+    "group": "Feedback",
+    "name": "NoResults",
+    "source": "components.tsx",
+    "component": "NoResults",
+    "figma": "219:714",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#NoResults"
+  },
+  {
+    "group": "Feedback",
+    "name": "Offline",
+    "source": "components.tsx",
+    "component": "Offline",
+    "figma": "219:723",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Offline"
+  },
+  {
+    "group": "Feedback",
+    "name": "Permission",
+    "source": "components.tsx",
+    "component": "Permission",
+    "figma": "219:732",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Permission"
+  },
+  {
+    "group": "Feedback",
+    "name": "ErrorState",
+    "source": "components.tsx",
+    "component": "ErrorState",
+    "figma": "219:741",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#ErrorState"
+  },
+  {
+    "group": "Feedback",
+    "name": "SuccessState",
+    "source": "components.tsx",
+    "component": "SuccessState",
+    "figma": "219:750",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#SuccessState"
+  },
+  {
+    "group": "Data",
+    "name": "Card",
+    "source": "components.tsx",
+    "component": "Card",
+    "figma": "219:759",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Card"
+  },
+  {
+    "group": "Data",
+    "name": "KpiTile",
+    "source": "components.tsx",
+    "component": "KpiTile",
+    "figma": "219:768",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#KpiTile"
+  },
+  {
+    "group": "Data",
+    "name": "Sparkline",
+    "source": "components.tsx",
+    "component": "Sparkline",
+    "figma": "219:779",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Sparkline"
+  },
+  {
+    "group": "Data",
+    "name": "LineChart",
+    "source": "components.tsx",
+    "component": "LineChart",
+    "figma": "219:790",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#LineChart"
+  },
+  {
+    "group": "Data",
+    "name": "AreaChart",
+    "source": "components.tsx",
+    "component": "AreaChart",
+    "figma": "219:801",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#AreaChart"
+  },
+  {
+    "group": "Data",
+    "name": "BarChart",
+    "source": "components.tsx",
+    "component": "BarChart",
+    "figma": "219:818",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#BarChart"
+  },
+  {
+    "group": "Data",
+    "name": "StackedBarChart",
+    "source": "components.tsx",
+    "component": "StackedBarChart",
+    "figma": "219:835",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#StackedBarChart"
+  },
+  {
+    "group": "Data",
+    "name": "DonutChart",
+    "source": "components.tsx",
+    "component": "DonutChart",
+    "figma": "219:844",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#DonutChart"
+  },
+  {
+    "group": "Data",
+    "name": "FunnelChart",
+    "source": "components.tsx",
+    "component": "FunnelChart",
+    "figma": "219:861",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#FunnelChart"
+  },
+  {
+    "group": "Data",
+    "name": "Legend",
+    "source": "components.tsx",
+    "component": "Legend",
+    "figma": "219:872",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Legend"
+  },
+  {
+    "group": "Data",
+    "name": "ChartTooltip",
+    "source": "components.tsx",
+    "component": "ChartTooltip",
+    "figma": "219:881",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#ChartTooltip"
+  },
+  {
+    "group": "Data",
+    "name": "DateFilter",
+    "source": "components.tsx",
+    "component": "DateFilter",
+    "figma": "219:890",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#DateFilter"
+  },
+  {
+    "group": "Data",
+    "name": "Timeline",
+    "source": "components.tsx",
+    "component": "Timeline",
+    "figma": "219:901",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Timeline"
+  },
+  {
+    "group": "Data",
+    "name": "Avatar",
+    "source": "components.tsx",
+    "component": "Avatar",
+    "figma": "219:906",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#Avatar"
+  },
+  {
+    "group": "Data",
+    "name": "List",
+    "source": "components.tsx",
+    "component": "List",
+    "figma": "219:919",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#List"
+  },
+  {
+    "group": "Data",
+    "name": "DataTable",
+    "source": "components.tsx",
+    "component": "DataTable",
+    "figma": "219:940",
+    "states": [
+      "Default",
+      "Focus",
+      "Disabled"
+    ],
+    "preview": "catalog.html#DataTable"
+  },
+  {
+    "group": "Workflows",
+    "name": "FunnelList",
+    "source": "components.tsx",
+    "component": "FunnelList",
+    "figma": "215:369",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#FunnelList"
+  },
+  {
+    "group": "Workflows",
+    "name": "FunnelBuilder",
+    "source": "components.tsx",
+    "component": "FunnelBuilder",
+    "figma": "215:375",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#FunnelBuilder"
+  },
+  {
+    "group": "Workflows",
+    "name": "QuestionPalette",
+    "source": "components.tsx",
+    "component": "QuestionPalette",
+    "figma": "215:380",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#QuestionPalette"
+  },
+  {
+    "group": "Workflows",
+    "name": "BranchingRule",
+    "source": "components.tsx",
+    "component": "BranchingRule",
+    "figma": "215:386",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#BranchingRule"
+  },
+  {
+    "group": "Workflows",
+    "name": "QualificationOutcome",
+    "source": "components.tsx",
+    "component": "QualificationOutcome",
+    "figma": "215:390",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#QualificationOutcome"
+  },
+  {
+    "group": "Workflows",
+    "name": "StepPreview",
+    "source": "components.tsx",
+    "component": "StepPreview",
+    "figma": "215:394",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#StepPreview"
+  },
+  {
+    "group": "Workflows",
+    "name": "BookingCalendar",
+    "source": "components.tsx",
+    "component": "BookingCalendar",
+    "figma": "215:399",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#BookingCalendar"
+  },
+  {
+    "group": "Workflows",
+    "name": "SlotSelection",
+    "source": "components.tsx",
+    "component": "SlotSelection",
+    "figma": "215:403",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#SlotSelection"
+  },
+  {
+    "group": "Workflows",
+    "name": "BookingConfirmation",
+    "source": "components.tsx",
+    "component": "BookingConfirmation",
+    "figma": "215:409",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#BookingConfirmation"
+  },
+  {
+    "group": "Workflows",
+    "name": "Rescheduling",
+    "source": "components.tsx",
+    "component": "Rescheduling",
+    "figma": "215:413",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Rescheduling"
+  },
+  {
+    "group": "Workflows",
+    "name": "EmbedShell",
+    "source": "components.tsx",
+    "component": "EmbedShell",
+    "figma": "215:417",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#EmbedShell"
+  },
+  {
+    "group": "Workflows",
+    "name": "PopupShell",
+    "source": "components.tsx",
+    "component": "PopupShell",
+    "figma": "215:421",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#PopupShell"
+  },
+  {
+    "group": "Workflows",
+    "name": "LeadRecord",
+    "source": "components.tsx",
+    "component": "LeadRecord",
+    "figma": "215:425",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#LeadRecord"
+  },
+  {
+    "group": "Workflows",
+    "name": "Connections",
+    "source": "components.tsx",
+    "component": "Connections",
+    "figma": "215:431",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Connections"
+  },
+  {
+    "group": "Workflows",
+    "name": "DeliveryLog",
+    "source": "components.tsx",
+    "component": "DeliveryLog",
+    "figma": "215:437",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#DeliveryLog"
+  },
+  {
+    "group": "Workflows",
+    "name": "TrackingEvents",
+    "source": "components.tsx",
+    "component": "TrackingEvents",
+    "figma": "215:447",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#TrackingEvents"
+  },
+  {
+    "group": "Workflows",
+    "name": "SplitTest",
+    "source": "components.tsx",
+    "component": "SplitTest",
+    "figma": "215:452",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#SplitTest"
+  },
+  {
+    "group": "Workflows",
+    "name": "WorkspaceSettings",
+    "source": "components.tsx",
+    "component": "WorkspaceSettings",
+    "figma": "215:460",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#WorkspaceSettings"
+  },
+  {
+    "group": "Workflows",
+    "name": "PlanUsage",
+    "source": "components.tsx",
+    "component": "PlanUsage",
+    "figma": "215:464",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#PlanUsage"
+  },
+  {
+    "group": "Workflows",
+    "name": "Onboarding",
+    "source": "components.tsx",
+    "component": "Onboarding",
+    "figma": "215:469",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Onboarding"
+  },
+  {
+    "group": "Web",
+    "name": "WebNavigation",
+    "source": "components.tsx",
+    "component": "WebNavigation",
+    "figma": "215:475",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#WebNavigation"
+  },
+  {
+    "group": "Web",
+    "name": "Footer",
+    "source": "components.tsx",
+    "component": "Footer",
+    "figma": "215:481",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Footer"
+  },
+  {
+    "group": "Web",
+    "name": "Hero",
+    "source": "components.tsx",
+    "component": "Hero",
+    "figma": "215:487",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Hero"
+  },
+  {
+    "group": "Web",
+    "name": "ProductDemo",
+    "source": "components.tsx",
+    "component": "ProductDemo",
+    "figma": "215:491",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#ProductDemo"
+  },
+  {
+    "group": "Web",
+    "name": "FeatureGrid",
+    "source": "components.tsx",
+    "component": "FeatureGrid",
+    "figma": "215:496",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#FeatureGrid"
+  },
+  {
+    "group": "Web",
+    "name": "EditorialSplit",
+    "source": "components.tsx",
+    "component": "EditorialSplit",
+    "figma": "215:501",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#EditorialSplit"
+  },
+  {
+    "group": "Web",
+    "name": "Integrations",
+    "source": "components.tsx",
+    "component": "Integrations",
+    "figma": "215:505",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Integrations"
+  },
+  {
+    "group": "Web",
+    "name": "Testimonial",
+    "source": "components.tsx",
+    "component": "Testimonial",
+    "figma": "215:510",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Testimonial"
+  },
+  {
+    "group": "Web",
+    "name": "LogoStrip",
+    "source": "components.tsx",
+    "component": "LogoStrip",
+    "figma": "215:514",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#LogoStrip"
+  },
+  {
+    "group": "Web",
+    "name": "PricingCard",
+    "source": "components.tsx",
+    "component": "PricingCard",
+    "figma": "215:519",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#PricingCard"
+  },
+  {
+    "group": "Web",
+    "name": "PricingComparison",
+    "source": "components.tsx",
+    "component": "PricingComparison",
+    "figma": "215:523",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#PricingComparison"
+  },
+  {
+    "group": "Web",
+    "name": "FAQ",
+    "source": "components.tsx",
+    "component": "FAQ",
+    "figma": "215:531",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#FAQ"
+  },
+  {
+    "group": "Web",
+    "name": "CallToAction",
+    "source": "components.tsx",
+    "component": "CallToAction",
+    "figma": "215:535",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#CallToAction"
+  },
+  {
+    "group": "Web",
+    "name": "Signup",
+    "source": "components.tsx",
+    "component": "Signup",
+    "figma": "215:537",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Signup"
+  },
+  {
+    "group": "Web",
+    "name": "Contact",
+    "source": "components.tsx",
+    "component": "Contact",
+    "figma": "215:541",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#Contact"
+  },
+  {
+    "group": "Web",
+    "name": "LegalLayout",
+    "source": "components.tsx",
+    "component": "LegalLayout",
+    "figma": "215:545",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#LegalLayout"
+  },
+  {
+    "group": "Web",
+    "name": "ArticleLayout",
+    "source": "components.tsx",
+    "component": "ArticleLayout",
+    "figma": "215:549",
+    "states": [
+      "Default"
+    ],
+    "preview": "catalog.html#ArticleLayout"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Plus",
+    "source": "assets/icons/Plus.svg",
+    "figma": "216:3",
+    "preview": "assets/icons/Plus.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Menu",
+    "source": "assets/icons/Menu.svg",
+    "figma": "216:7",
+    "preview": "assets/icons/Menu.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Split",
+    "source": "assets/icons/Split.svg",
+    "figma": "216:12",
+    "preview": "assets/icons/Split.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ChevronRight",
+    "source": "assets/icons/ChevronRight.svg",
+    "figma": "216:18",
+    "preview": "assets/icons/ChevronRight.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "success",
+    "source": "assets/art/success.svg",
+    "figma": "216:21",
+    "preview": "assets/art/success.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ShieldCheck",
+    "source": "assets/icons/ShieldCheck.svg",
+    "figma": "216:25",
+    "preview": "assets/icons/ShieldCheck.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Upload",
+    "source": "assets/icons/Upload.svg",
+    "figma": "216:29",
+    "preview": "assets/icons/Upload.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Copy",
+    "source": "assets/icons/Copy.svg",
+    "figma": "216:34",
+    "preview": "assets/icons/Copy.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Pencil",
+    "source": "assets/icons/Pencil.svg",
+    "figma": "216:38",
+    "preview": "assets/icons/Pencil.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Lock",
+    "source": "assets/icons/Lock.svg",
+    "figma": "216:42",
+    "preview": "assets/icons/Lock.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "GripVertical",
+    "source": "assets/icons/GripVertical.svg",
+    "figma": "216:46",
+    "preview": "assets/icons/GripVertical.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "CalendarCheck",
+    "source": "assets/icons/CalendarCheck.svg",
+    "figma": "216:54",
+    "preview": "assets/icons/CalendarCheck.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Workflow",
+    "source": "assets/icons/Workflow.svg",
+    "figma": "216:61",
+    "preview": "assets/icons/Workflow.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Phone",
+    "source": "assets/icons/Phone.svg",
+    "figma": "216:66",
+    "preview": "assets/icons/Phone.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "willow-stroke",
+    "source": "assets/art/willow-stroke.svg",
+    "figma": "216:69",
+    "preview": "assets/art/willow-stroke.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ArrowRight",
+    "source": "assets/icons/ArrowRight.svg",
+    "figma": "216:73",
+    "preview": "assets/icons/ArrowRight.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Bell",
+    "source": "assets/icons/Bell.svg",
+    "figma": "216:77",
+    "preview": "assets/icons/Bell.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Link",
+    "source": "assets/icons/Link.svg",
+    "figma": "216:81",
+    "preview": "assets/icons/Link.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "CalendarDays",
+    "source": "assets/icons/CalendarDays.svg",
+    "figma": "216:85",
+    "preview": "assets/icons/CalendarDays.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "empty",
+    "source": "assets/art/empty.svg",
+    "figma": "216:97",
+    "preview": "assets/art/empty.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Home",
+    "source": "assets/icons/Home.svg",
+    "figma": "216:102",
+    "preview": "assets/icons/Home.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Eye",
+    "source": "assets/icons/Eye.svg",
+    "figma": "216:106",
+    "preview": "assets/icons/Eye.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Radio",
+    "source": "assets/icons/Radio.svg",
+    "figma": "216:110",
+    "preview": "assets/icons/Radio.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "fold-corner",
+    "source": "assets/art/fold-corner.svg",
+    "figma": "216:117",
+    "preview": "assets/art/fold-corner.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ChartColumn",
+    "source": "assets/icons/ChartColumn.svg",
+    "figma": "216:121",
+    "preview": "assets/icons/ChartColumn.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Trash2",
+    "source": "assets/icons/Trash2.svg",
+    "figma": "216:127",
+    "preview": "assets/icons/Trash2.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ArrowLeft",
+    "source": "assets/icons/ArrowLeft.svg",
+    "figma": "216:134",
+    "preview": "assets/icons/ArrowLeft.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Download",
+    "source": "assets/icons/Download.svg",
+    "figma": "216:138",
+    "preview": "assets/icons/Download.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "section-divider",
+    "source": "assets/art/section-divider.svg",
+    "figma": "216:143",
+    "preview": "assets/art/section-divider.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ExternalLink",
+    "source": "assets/icons/ExternalLink.svg",
+    "figma": "216:147",
+    "preview": "assets/icons/ExternalLink.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Info",
+    "source": "assets/icons/Info.svg",
+    "figma": "216:152",
+    "preview": "assets/icons/Info.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "CheckCheck",
+    "source": "assets/icons/CheckCheck.svg",
+    "figma": "216:157",
+    "preview": "assets/icons/CheckCheck.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Users",
+    "source": "assets/icons/Users.svg",
+    "figma": "216:161",
+    "preview": "assets/icons/Users.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "iris-stroke",
+    "source": "assets/art/iris-stroke.svg",
+    "figma": "216:167",
+    "preview": "assets/art/iris-stroke.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "User",
+    "source": "assets/icons/User.svg",
+    "figma": "216:171",
+    "preview": "assets/icons/User.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Plug",
+    "source": "assets/icons/Plug.svg",
+    "figma": "216:175",
+    "preview": "assets/icons/Plug.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Search",
+    "source": "assets/icons/Search.svg",
+    "figma": "216:181",
+    "preview": "assets/icons/Search.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "CircleAlert",
+    "source": "assets/icons/CircleAlert.svg",
+    "figma": "216:185",
+    "preview": "assets/icons/CircleAlert.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "EyeOff",
+    "source": "assets/icons/EyeOff.svg",
+    "figma": "216:190",
+    "preview": "assets/icons/EyeOff.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Mail",
+    "source": "assets/icons/Mail.svg",
+    "figma": "216:196",
+    "preview": "assets/icons/Mail.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Send",
+    "source": "assets/icons/Send.svg",
+    "figma": "216:200",
+    "preview": "assets/icons/Send.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "error",
+    "source": "assets/art/error.svg",
+    "figma": "216:204",
+    "preview": "assets/art/error.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "LogOut",
+    "source": "assets/icons/LogOut.svg",
+    "figma": "216:208",
+    "preview": "assets/icons/LogOut.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ChevronDown",
+    "source": "assets/icons/ChevronDown.svg",
+    "figma": "216:213",
+    "preview": "assets/icons/ChevronDown.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ChartLine",
+    "source": "assets/icons/ChartLine.svg",
+    "figma": "216:216",
+    "preview": "assets/icons/ChartLine.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "GitBranch",
+    "source": "assets/icons/GitBranch.svg",
+    "figma": "216:220",
+    "preview": "assets/icons/GitBranch.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "CircleCheck",
+    "source": "assets/icons/CircleCheck.svg",
+    "figma": "216:226",
+    "preview": "assets/icons/CircleCheck.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "FileText",
+    "source": "assets/icons/FileText.svg",
+    "figma": "216:230",
+    "preview": "assets/icons/FileText.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "X",
+    "source": "assets/icons/X.svg",
+    "figma": "216:237",
+    "preview": "assets/icons/X.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Minus",
+    "source": "assets/icons/Minus.svg",
+    "figma": "216:241",
+    "preview": "assets/icons/Minus.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "fold-mask",
+    "source": "assets/art/fold-mask.svg",
+    "figma": "216:244",
+    "preview": "assets/art/fold-mask.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Globe",
+    "source": "assets/icons/Globe.svg",
+    "figma": "216:247",
+    "preview": "assets/icons/Globe.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Video",
+    "source": "assets/icons/Video.svg",
+    "figma": "216:252",
+    "preview": "assets/icons/Video.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Layers",
+    "source": "assets/icons/Layers.svg",
+    "figma": "216:256",
+    "preview": "assets/icons/Layers.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Filter",
+    "source": "assets/icons/Filter.svg",
+    "figma": "216:261",
+    "preview": "assets/icons/Filter.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Check",
+    "source": "assets/icons/Check.svg",
+    "figma": "216:264",
+    "preview": "assets/icons/Check.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "MapPin",
+    "source": "assets/icons/MapPin.svg",
+    "figma": "216:267",
+    "preview": "assets/icons/MapPin.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "MousePointerClick",
+    "source": "assets/icons/MousePointerClick.svg",
+    "figma": "216:271",
+    "preview": "assets/icons/MousePointerClick.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "RefreshCw",
+    "source": "assets/icons/RefreshCw.svg",
+    "figma": "216:278",
+    "preview": "assets/icons/RefreshCw.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Clock",
+    "source": "assets/icons/Clock.svg",
+    "figma": "216:284",
+    "preview": "assets/icons/Clock.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Settings",
+    "source": "assets/icons/Settings.svg",
+    "figma": "216:288",
+    "preview": "assets/icons/Settings.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "ListFilter",
+    "source": "assets/icons/ListFilter.svg",
+    "figma": "216:292",
+    "preview": "assets/icons/ListFilter.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Sidebar",
+    "source": "assets/icons/Sidebar.svg",
+    "figma": "216:297",
+    "preview": "assets/icons/Sidebar.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "welcome",
+    "source": "assets/art/welcome.svg",
+    "figma": "216:301",
+    "preview": "assets/art/welcome.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "garden-wash",
+    "source": "assets/art/garden-wash.svg",
+    "figma": "216:305",
+    "preview": "assets/art/garden-wash.svg"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Painted F",
+    "source": "assets/painted-f-master.png",
+    "figma": "216:308",
+    "preview": "assets/painted-f-master.png"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Lockup",
+    "source": "assets/formbook-lockup.png",
+    "figma": "216:309",
+    "preview": "assets/formbook-lockup.png"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Inverse lockup",
+    "source": "assets/lockup-inverse.png",
+    "figma": "216:310",
+    "preview": "assets/lockup-inverse.png"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Social preview",
+    "source": "assets/social-preview.png",
+    "figma": "216:311",
+    "preview": "assets/social-preview.png"
+  },
+  {
+    "group": "Brand assets",
+    "name": "Brushwork",
+    "source": "assets/jardin-brushwork.webp",
+    "figma": "216:312",
+    "preview": "assets/jardin-brushwork.webp"
+  },
+  {
+    "group": "Brand assets",
+    "name": "App icon",
+    "source": "assets/icon-512.png",
+    "figma": "216:313",
+    "preview": "assets/icon-512.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "Paper surface",
+    "source": "styles.css",
+    "figma": "222:4",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Forest surface",
+    "source": "styles.css",
+    "figma": "222:6",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Container",
+    "source": "styles.css",
+    "figma": "222:8",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Grid",
+    "source": "styles.css",
+    "figma": "222:10",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Stack",
+    "source": "styles.css",
+    "figma": "222:14",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Cluster",
+    "source": "styles.css",
+    "figma": "222:18",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Divider",
+    "source": "styles.css",
+    "figma": "222:22",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Focus ring",
+    "source": "styles.css",
+    "figma": "222:23",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Raised card",
+    "source": "styles.css",
+    "figma": "222:25",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "Tabular numerals",
+    "source": "styles.css",
+    "figma": "222:27",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 16",
+    "source": "assets/icon-16.png",
+    "figma": "222:29",
+    "preview": "assets/icon-16.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 32",
+    "source": "assets/icon-32.png",
+    "figma": "222:31",
+    "preview": "assets/icon-32.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 48",
+    "source": "assets/icon-48.png",
+    "figma": "222:33",
+    "preview": "assets/icon-48.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 64",
+    "source": "assets/icon-64.png",
+    "figma": "222:35",
+    "preview": "assets/icon-64.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 128",
+    "source": "assets/icon-128.png",
+    "figma": "222:37",
+    "preview": "assets/icon-128.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 180",
+    "source": "assets/icon-180.png",
+    "figma": "222:39",
+    "preview": "assets/icon-180.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 192",
+    "source": "assets/icon-192.png",
+    "figma": "222:41",
+    "preview": "assets/icon-192.png"
+  },
+  {
+    "group": "Foundations",
+    "name": "App icon / 512",
+    "source": "assets/icon-512.png",
+    "figma": "222:43",
+    "preview": "assets/icon-512.png"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 1 / Jardin",
+    "figma": "218:25",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 2 / Garden palette",
+    "figma": "218:31",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 3 / Typography",
+    "figma": "218:43",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 4 / Marks and brushwork",
+    "figma": "218:52",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 5 / Software",
+    "figma": "218:61",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Guide",
+    "name": "Guide 6 / Web and accessibility",
+    "figma": "218:70",
+    "source": "guide.html",
+    "preview": "guide.html"
+  },
+  {
+    "group": "Templates",
+    "name": "website / 390",
+    "figma": "218:77",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "website / 920",
+    "figma": "218:97",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "dashboard / 390",
+    "figma": "218:117",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "dashboard / 920",
+    "figma": "218:138",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "builder / 390",
+    "figma": "218:159",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "builder / 920",
+    "figma": "218:176",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "booking / 390",
+    "figma": "218:193",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  },
+  {
+    "group": "Templates",
+    "name": "booking / 920",
+    "figma": "218:209",
+    "source": "template.tsx",
+    "preview": "catalog.html"
+  }
+]

@@ -1,3 +1,4 @@
+import { Metric as JardinMetric } from "@formbook/ui";
 import Link from "next/link";
 import { formReadinessError, funnelReadinessInput, readinessConnectionFrom } from "@/lib/connections/readiness";
 import { SETUP_COPY, readinessFixHref } from "@/lib/connections/setup-state";
@@ -1784,11 +1785,7 @@ function Metric({
   value: number | string;
 }) {
   return (
-    <div className="workspace-metric">
-      <div className="workspace-metric-value">{value}</div>
-      <div className="mt-2 text-sm font-semibold">{label}</div>
-      <div className="mt-1 text-xs leading-5 text-slate-500">{helper}</div>
-    </div>
+    <div><JardinMetric label={label} value={value} /><p className="mt-1 text-xs leading-5 text-slate-500">{helper}</p></div>
   );
 }
 

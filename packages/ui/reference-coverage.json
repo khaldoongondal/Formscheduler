@@ -1,0 +1,704 @@
+[
+  {
+    "view": "homepage",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Hero"
+  },
+  {
+    "view": "dpa",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "LegalLayout"
+  },
+  {
+    "view": "login",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "EmailInput"
+  },
+  {
+    "view": "privacy",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "LegalLayout"
+  },
+  {
+    "view": "signup",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Signup"
+  },
+  {
+    "view": "terms",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "LegalLayout"
+  },
+  {
+    "view": "auth_reset-password",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PasswordInput"
+  },
+  {
+    "view": "auth_set-password",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PasswordInput"
+  },
+  {
+    "view": "auth_verify",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PasswordInput"
+  },
+  {
+    "view": "book_slug",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "embed_slug",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "EmbedShell"
+  },
+  {
+    "view": "help_connections",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "report_slug",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "KpiTile"
+  },
+  {
+    "view": "signup_check-email",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Signup"
+  },
+  {
+    "view": "t_slug",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "StepPreview"
+  },
+  {
+    "view": "admin_clients",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "WorkspaceSettings"
+  },
+  {
+    "view": "admin_connections",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_funnels",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "admin_pixels",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "admin_plan",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PlanUsage"
+  },
+  {
+    "view": "admin_split-tests",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "admin_welcome",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Onboarding"
+  },
+  {
+    "view": "embed_t_slug",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "EmbedShell"
+  },
+  {
+    "view": "preview_forms_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "StepPreview"
+  },
+  {
+    "view": "admin_clients_tenantId",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "WorkspaceSettings"
+  },
+  {
+    "view": "admin_connections_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_funnels_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "admin_leads_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "LeadRecord"
+  },
+  {
+    "view": "admin_pixels_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "admin_split-tests_id",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "admin_connections_new_calcom",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_connections_new_calendly",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_connections_new_hubspot",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_connections_new_webhook",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "admin_connections_id_deliveries",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "DeliveryLog"
+  },
+  {
+    "view": "admin_pixels_id_events",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "admin_pixels_id_quality",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "dialog-delete-option",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "dialog-delete-question",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "dialog-delete-funnel",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "dialog-delete-pixel",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "dialog-delete-test",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "dialog-delete-ghl",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "dialog-delete-connection",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "dialog-lead-events",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "dialog-orphan-events",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "dialog-pixel-held",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "TrackingEvents"
+  },
+  {
+    "view": "dialog-lead-held",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "LeadRecord"
+  },
+  {
+    "view": "workspace-menu",
+    "widths": [
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "funnels-create",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "builder-preview",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "builder-country-picker",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "builder-question",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "builder-browser-tracking",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "FunnelBuilder"
+  },
+  {
+    "view": "split-start",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "split-running",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "connection-google_calendar",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "connection-calcom",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "connection-calendly",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "connection-hubspot",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Connections"
+  },
+  {
+    "view": "home-faq",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Hero"
+  },
+  {
+    "view": "home-example-times",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Hero"
+  },
+  {
+    "view": "home-example-finished",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Hero"
+  },
+  {
+    "view": "auth-reset-sent",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PasswordInput"
+  },
+  {
+    "view": "auth-verify-signup",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Signup"
+  },
+  {
+    "view": "auth-verify-recovery",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PasswordInput"
+  },
+  {
+    "view": "auth-check-email-address",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "Signup"
+  },
+  {
+    "view": "report-sent",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "KpiTile"
+  },
+  {
+    "view": "booking-question",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-slots",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-slots-empty",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-complete",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-disqualified",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-consent",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "hosted-popup-window",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PopupShell"
+  },
+  {
+    "view": "error-boundary",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "ErrorState"
+  },
+  {
+    "view": "not-found",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "NoResults"
+  },
+  {
+    "view": "public-setup",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "split-loading",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "SplitTest"
+  },
+  {
+    "view": "account-suspended",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "PlanUsage"
+  },
+  {
+    "view": "delivery-error-details",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "DeliveryLog"
+  },
+  {
+    "view": "hosted-popup-window-native",
+    "widths": [
+      520
+    ],
+    "relatedExample": "PopupShell"
+  },
+  {
+    "view": "booking-question-text",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-question-email",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-question-phone",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-question-url",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-question-number",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  },
+  {
+    "view": "booking-question-multi_select",
+    "widths": [
+      1440,
+      390
+    ],
+    "relatedExample": "BookingCalendar"
+  }
+]
