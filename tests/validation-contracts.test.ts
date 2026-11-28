@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
+import { defaultFormAppearance, formButtonInk, formTextOnWhite } from "@/lib/booking/appearance";
 import { fail, failPublic } from "@/lib/api/responses";
 import { defaultContactFieldOrder, defaultContactFieldSettings } from "@/lib/funnels/contact-fields";
 import { analyticsEventSchema } from "@/lib/validation/analytics";
@@ -28,6 +29,19 @@ describe("validation contracts", () => {
     const update = { id, browser_tracking: { gtm_container_id: "GTM-ABCDE" } };
     assert.deepEqual(updateFunnelSchema.parse(update), update);
     assert.deepEqual(updateFunnelSchema.parse({ id, phone_pulse_enabled: false }), { id, phone_pulse_enabled: false });
+  });
+
+  it("gives new forms a neutral theme and preserves customer palette values", () => {
+    const base = { tenant_id: id, name: "New form", slug: "new-form" };
+    assert.deepEqual(createFunnelSchema.parse(base).theme, defaultFormAppearance);
+    const theme = { ...defaultFormAppearance, primary_color: "#111827", accent_color: "#2563eb", button_color: "#3b82f6" };
+    assert.deepEqual(createFunnelSchema.parse({ ...base, theme }).theme, theme);
+    assert.deepEqual(updateFunnelSchema.parse({ id, theme }).theme, theme);
+    assert.equal(updateFunnelSchema.parse({ id, name: "A different title" }).theme, undefined);
+    assert.equal(formButtonInk("#ffee00"), "#000000");
+    assert.equal(formButtonInk("#123456"), "#ffffff");
+    assert.equal(formTextOnWhite("#213448"), "#213448");
+    assert.equal(formTextOnWhite("#ffffff"), "#666666");
   });
 
   it("keeps question and CRM connection creation defaults out of partial edits", () => {

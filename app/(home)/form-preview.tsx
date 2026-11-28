@@ -1,7 +1,8 @@
 "use client";
 
+import { ArtworkSurface } from "@formbook/ui";
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, MousePointer2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Expand, X } from "lucide-react";
 import styles from "./home.module.css";
 
 const projectOptions = ["A new project", "An existing project", "Just exploring"];
@@ -23,7 +24,6 @@ export function FormPreview() {
 
   return (
     <aside className={styles.previewStage} aria-label="Interactive example form">
-      <div className={styles.previewTop}><span>Example form</span><MousePointer2 size={15} aria-hidden="true" /></div>
       <div className={styles.previewPaper}>
         <div className={styles.previewHeader}>
           <span className={styles.clientMark} aria-hidden="true">S.</span>
@@ -67,5 +67,38 @@ export function FormPreview() {
         {step === "done" && <Check className={styles.demoCheck} size={22} aria-hidden="true" />}
       </div>
     </aside>
+  );
+}
+
+export function PopupPreview() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [version, setVersion] = useState(0);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.popupTrigger}
+        onClick={() => dialog.current?.showModal()}
+        aria-haspopup="dialog"
+      >
+        <Expand size={16} aria-hidden="true" /> Open popup example
+      </button>
+      <dialog
+        ref={dialog}
+        className={styles.popup}
+        aria-label="Booking popup example"
+        onClose={() => setVersion((value) => value + 1)}
+      >
+        <ArtworkSurface motif="folded-petals" placement="popup" className={styles.popupArt}>
+          <form method="dialog" className={styles.popupActions}>
+            <button type="submit" aria-label="Close popup example" autoFocus>
+              <X size={19} aria-hidden="true" />
+            </button>
+          </form>
+          <FormPreview key={version} />
+        </ArtworkSurface>
+      </dialog>
+    </>
   );
 }

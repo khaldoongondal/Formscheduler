@@ -73,11 +73,15 @@ export default async function ClientsPage({
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-sm font-semibold text-emerald-700">Owner</p>
+      <header className="workspace-heading">
+        <div>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Client Management</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Every FormBook account, its plan and usage.</p>
-      </div>
+        </div>
+        <nav aria-label="Client management sections" className="workspace-editor-index">
+          <a href="#client-directory">Client directory</a><a href="#activation-funnel-title">Activation</a>
+        </nav>
+      </header>
 
       <OwnerNotices
         saved={typeof query.saved === "string" ? query.saved : undefined}
@@ -91,7 +95,7 @@ export default async function ClientsPage({
 
       {reports.length > 0 ? <OpenReports reports={reports} /> : null}
 
-      <section className="space-y-3">
+      <section id="client-directory" className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-950">Clients ({clients.length})</h2>
         {clients.length === 0 ? (
           <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-sm text-slate-600">No accounts yet.</p>

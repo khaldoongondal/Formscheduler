@@ -53,14 +53,16 @@ export default async function PixelsPage({
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-sm font-semibold text-emerald-700">Meta Pixels</p>
+      <header className="workspace-heading">
+        <div>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">{PIXEL_COPY.heading}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{PIXEL_COPY.subheading}</p>
         {plan ? (
           <p className="mt-3 text-sm font-medium text-slate-700">{usageLine(unfrozenCount, plan.maxPixels, plan.name)}</p>
         ) : null}
-      </div>
+        </div>
+        {!unavailable && <a className="workspace-action-link" href="#add-pixel">Add pixel</a>}
+      </header>
 
       {actionError ? <ActionError message={actionError} /> : null}
       {actionSuccess ? <ActionSuccess message={actionSuccess} /> : null}

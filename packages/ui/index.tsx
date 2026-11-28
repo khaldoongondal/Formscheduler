@@ -38,3 +38,4 @@ export { Container, Grid, Divider, FieldGroup } from "./layout";
 export { default as brandAssets } from "./brand-assets.json";
 
 export {PublisherCatalog} from "./publisher-catalog";
+export { ArtworkSurface, type JardinMotif } from "./artwork-surface";

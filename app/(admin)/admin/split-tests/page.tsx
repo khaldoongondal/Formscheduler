@@ -56,11 +56,13 @@ export default async function SplitTestsPage({
 
   return (
     <div className="space-y-8">
-      <div>
-        <p className="text-sm font-semibold text-emerald-700">Split Tests</p>
+      <header className="workspace-heading">
+        <div>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">{SPLIT_TEST_COPY.listHeading}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{SPLIT_TEST_COPY.listSubheading}</p>
-      </div>
+        </div>
+        <a className="workspace-action-link" href="#create-test">Create split test</a>
+      </header>
 
       {actionError ? <ActionError message={actionError} /> : null}
       {actionSuccess ? <ActionSuccess message={actionSuccess} /> : null}

@@ -107,12 +107,17 @@ export default async function ConnectionsPage({
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
-      <section>
-        <div className="mb-5">
+    <div className="workspace-connections grid gap-6">
+      <header className="workspace-heading">
+        <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-950">{CONNECTIONS_COPY.heading}</h1>
           <p className="mt-1 text-sm text-slate-600">{CONNECTIONS_COPY.subheading}</p>
         </div>
+        <nav aria-label="Connection sections" className="workspace-editor-index">
+          <a href="#calendars">Calendars</a><a href="#crms">CRMs</a><a href="#add-ghl">Connect GoHighLevel</a>
+        </nav>
+      </header>
+      <section className="min-w-0">
         {actionSuccess ? <ActionSuccess message={actionSuccess} /> : null}
         {actionError ? <ActionError message={actionError} /> : null}
 

@@ -1,3 +1,4 @@
+import { ArtworkSurface } from "@formbook/ui";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -7,11 +8,11 @@ export function AuthShell({ title, description, children }: { title: string; des
   return (
     <main className={`jardin-ui ${styles.page}`}>
       <div className={styles.spread}>
-        <div className={styles.cover}>
+        <ArtworkSurface motif="folded-petals" placement="section" className={styles.cover}>
           <Link className={styles.brand} href="/" aria-label="FormBook home">
             <BrandLogo className={styles.logo} />
           </Link>
-        </div>
+        </ArtworkSurface>
         <section className={styles.formPage} aria-labelledby="auth-title">
           <header className={styles.heading}>
             <h1 id="auth-title">{title}</h1>

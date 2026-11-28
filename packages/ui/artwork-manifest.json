@@ -1,0 +1,190 @@
+{
+  "sourceSize": [
+    480,
+    428
+  ],
+  "maximumVisibleFraction": 0.8,
+  "maximumOpaqueFraction": 0.5,
+  "assets": [
+    {
+      "file": "iris-bank.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1560,
+        700
+      ],
+      "figma": "242:6"
+    },
+    {
+      "file": "iris-bank-mobile.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        740,
+        900
+      ],
+      "figma": "242:7"
+    },
+    {
+      "file": "willow-canopy.webp",
+      "sourceRect": [
+        196,
+        20,
+        338,
+        146
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1560,
+        700
+      ],
+      "figma": "242:9"
+    },
+    {
+      "file": "willow-canopy-mobile.webp",
+      "sourceRect": [
+        196,
+        20,
+        338,
+        146
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        740,
+        900
+      ],
+      "figma": "242:10"
+    },
+    {
+      "file": "garden-at-dusk.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1560,
+        700
+      ],
+      "figma": "242:12"
+    },
+    {
+      "file": "garden-at-dusk-mobile.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        740,
+        900
+      ],
+      "figma": "242:13"
+    },
+    {
+      "file": "folded-petals.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1000,
+        720
+      ],
+      "figma": "242:15"
+    },
+    {
+      "file": "folded-petals-mobile.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        720,
+        840
+      ],
+      "figma": "242:16"
+    },
+    {
+      "file": "iris-veil.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1560,
+        700
+      ],
+      "figma": "242:18"
+    },
+    {
+      "file": "iris-veil-mobile.webp",
+      "sourceRect": [
+        72,
+        215,
+        286,
+        376
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        740,
+        900
+      ],
+      "figma": "242:19"
+    },
+    {
+      "file": "willow-edge.webp",
+      "sourceRect": [
+        196,
+        20,
+        338,
+        146
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        1560,
+        700
+      ],
+      "figma": "242:21"
+    },
+    {
+      "file": "willow-edge-mobile.webp",
+      "sourceRect": [
+        196,
+        20,
+        338,
+        146
+      ],
+      "maximumPaintingOpacity": 0.62,
+      "dimensions": [
+        740,
+        900
+      ],
+      "figma": "242:22"
+    }
+  ]
+}

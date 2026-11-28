@@ -11,12 +11,22 @@
 .masthead {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: clamp(4.75rem, 8vw, 6.4rem);
   border-bottom: 1px solid var(--doc-rule);
 }
 .masthead a { display: inline-flex; }
 .masthead .logo { display: block; width: 10rem; height: auto; }
-.hero { padding: clamp(2.3rem, 6vw, 4.6rem) 0 clamp(1.8rem, 4vw, 3.4rem); }
+
+.signin { align-items: center; min-height: 2.75rem; padding-inline: 1rem; border: 1px solid var(--doc-rule); border-radius: .3rem; font-size: .9rem; }
+.hero { position: relative; isolation: isolate; margin-block: 1.2rem; }
+.heroCopy { position: relative; min-height: clamp(12rem, 24vw, 21rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(1.4rem, 4vw, 3rem); background: linear-gradient(90deg, #f5f5ed, rgba(245,245,237,.95) 45%, rgba(245,245,237,0) 85%); }
+.heroCopy > * { max-width: 70%; }
+@media (max-width: 48rem) {
+  .heroCopy { background: linear-gradient(90deg, #f5f5ed, rgba(245,245,237,.93) 65%, rgba(245,245,237,.38)); }
+  .heroCopy > * { max-width: 100%; }
+}
+
 .hero h1 {
   max-width: 19ch;
   font: 400 clamp(2.8rem, 6.8vw, 5.25rem) / 1.02 var(--font-display, Georgia, serif);

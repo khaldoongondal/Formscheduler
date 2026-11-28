@@ -44,6 +44,7 @@ import {
   updateBrowserTrackingAction,
   updateContactFieldsAction,
   updateFunnelAction,
+  updateFormAppearanceAction,
   updateFunnelMetaAction,
   uploadLogoAction,
   upsertQuestionAction,
@@ -68,6 +69,8 @@ import {
   resolveAnalyticsTargetCountryCodes,
   resolveAnalyticsTrafficSources
 } from "@/lib/analytics/country-filter";
+import { AppearanceColorField } from "@/components/admin/appearance-color-field";
+import { getPlatformOwner } from "@/lib/auth/owner-server";
 import { getAdminTenantId } from "@/lib/auth/tenant";
 import { reactivateFrozenFormAction } from "@/app/(admin)/admin/plan/actions";
 import { FREEZE_COPY } from "@/lib/billing/freeze";
@@ -173,7 +176,7 @@ export default async function FunnelDetailPage({
     to: query.to
   });
   const analyticsState: { error: string | null } = { error: null };
-  const [connections, analytics, planSummary, runningTests, spendEntries, pixels, testsUsingForm, genericConnections] = await Promise.all([
+  const [connections, analytics, planSummary, runningTests, spendEntries, pixels, testsUsingForm, genericConnections, platformOwner] = await Promise.all([
     listGhlConnections(funnel.tenant_id),
     getFunnelAnalytics(funnel.id, analyticsRange).catch((error: unknown): FunnelPerformanceRow | null => {
       const message = error instanceof Error ? error.message : "";
@@ -204,7 +207,8 @@ export default async function FunnelDetailPage({
     listConnections(funnel.tenant_id).catch((error: unknown): ConnectionSummary[] => {
       console.error("[connections] list failed", error instanceof Error ? error.message : "unknown error");
       return [];
-    })
+    }),
+    getPlatformOwner()
   ]);
   const deleteBlocker = funnelDeleteBlocker(testsUsingForm);
   const runningTest = runningTests.get(funnel.id) ?? null;
@@ -433,448 +437,32 @@ export default async function FunnelDetailPage({
         forceOpen={query.preview === "1"}
         navigation={
           <nav className="workspace-editor-index" aria-label="Funnel sections">
-            <SettingsJump href="#performance" label="Performance" description="Traffic, bookings, and conversion rates." />
-            <SettingsJump href="#handoff" label="Current handoff" description="Calendar, CRM, and pipeline routing." />
-            <SettingsJump href="#settings" label="Funnel settings" description="Public copy, booking, calendar and CRM, routing, and theme." />
-            <SettingsJump href="#questions" label="Question flow" description="Contact fields, qualification questions, and answers." />
-            <SettingsJump href="#logo" label="Logo" description="Optional first-screen logo file." />
-            <SettingsJump href="#embed-links" label="Embed and links" description="Full-page, iframe, and popup snippets." />
-            <SettingsJump href="#meta" label="Server-side Meta events" description="Choose a pixel and configure Meta consent for this form." />
-            <SettingsJump href="#browser-tracking" label="Browser tracking" description="Connect Meta Pixel, Tag Manager, Google Analytics or Clarity." />
+            <div className="editor-group">
+              <h2>Build</h2>
+              <div className="editor-group-links">
+                <SettingsJump href="#questions" label="Question flow" description="Contact fields, qualification questions, and answers." />
+                <SettingsJump href="#settings" label="Form settings" description="Public copy, booking, connections and routing." />
+                <SettingsJump href="#appearance" label="Appearance" description="Form colors, logo and corner radius." />
+              </div>
+            </div>
+            <div className="editor-group">
+              <h2>Publish</h2>
+              <div className="editor-group-links">
+                <SettingsJump href="#handoff" label="Current handoff" description="Calendar, CRM, and pipeline routing." />
+                <SettingsJump href="#embed-links" label="Embed and links" description="Full-page, iframe, and popup snippets." />
+              </div>
+            </div>
+            <div className="editor-group">
+              <h2>Measure</h2>
+              <div className="editor-group-links">
+                <SettingsJump href="#performance" label="Performance" description="Traffic, bookings, and conversion rates." />
+                <SettingsJump href="#browser-tracking" label="Browser tracking" description="Connect Meta Pixel, Tag Manager, Google Analytics or Clarity." />
+                <SettingsJump href="#meta" label="Server-side Meta events" description="Choose a pixel and configure Meta consent for this form." />
+              </div>
+            </div>
           </nav>
         }
       >
-      <Card id="performance" className="scroll-mt-24 overflow-hidden">
-        <CardHeader className="border-b border-slate-100 p-5">
-          <div className="min-w-0">
-            <SectionTitle icon={<BarChart3 className="h-5 w-5" />} title="Performance" />
-            <CardDescription className="mt-2">
-              Filtered funnel results for clean split-test decisions.
-            </CardDescription>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-6 p-5">
-          <AnalyticsControls
-            funnelId={funnel.id}
-            filtersSaved={analyticsFiltersSaved}
-            range={analyticsRange}
-            selectedCountryCodes={targetCountryCodes}
-            selectedTrafficSources={targetTrafficSources}
-          />
-          {analyticsState.error ? (
-            <p className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
-              {analyticsState.error}
-            </p>
-          ) : null}
-          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Metric
-              label="Unique visitors"
-              value={analytics?.uniqueVisitors ?? 0}
-              helper="Filtered traffic"
-            />
-            <Metric
-              label="Leads / opt-ins"
-              value={analytics?.optInCount ?? 0}
-              helper="Reached saved lead status"
-            />
-            <Metric
-              label="Calls booked"
-              value={analytics?.callsBookedCount ?? 0}
-              helper="Booked through this form"
-            />
-            <Metric
-              label="Visitor to booked"
-              value={formatRate(analytics?.visitorToBookedRate ?? 0)}
-              helper="End-to-end conversion"
-            />
-          </section>
-          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Metric
-              label="Form starts"
-              value={analytics?.stageCounts.starts ?? 0}
-              helper="Started filling in the form"
-            />
-            <Metric
-              label="Qualified"
-              value={analytics?.stageCounts.qualified ?? 0}
-              helper="Answered every required question"
-            />
-            <Metric
-              label="Disqualified"
-              value={analytics?.stageCounts.disqualified ?? 0}
-              helper="Stopped by a disqualifying answer"
-            />
-            <Metric
-              label="Calendar shown"
-              value={analytics?.stageCounts.calendarShown ?? 0}
-              helper="Saw available times"
-            />
-          </section>
-          <ConversionPath
-            leadToBookedRate={analytics?.callBookingRate ?? 0}
-            visitorToBookedRate={analytics?.visitorToBookedRate ?? 0}
-            visitorToLeadRate={analytics?.optInRate ?? 0}
-          />
-          <FormSpendCard
-            funnelId={funnel.id}
-            entries={spendEntries}
-            range={analyticsRange}
-            leads={analytics?.optInCount ?? 0}
-            bookings={analytics?.callsBookedCount ?? 0}
-          />
-          <DropOffTable rows={analytics?.dropOffSteps ?? []} />
-          <SplitTestPerformanceTable rows={analytics?.splitVariants ?? []} />
-        </CardContent>
-      </Card>
-
-      <Card id="handoff" className="scroll-mt-24">
-        <CardHeader>
-          <SectionTitle icon={<CalendarClock className="h-5 w-5" />} title="Current handoff" />
-          <CardDescription>This is what the form is using right now for its calendar, its CRM, and pipeline routing.</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-3 text-sm md:grid-cols-2 xl:grid-cols-6">
-          <SummaryRow label="Calendar" value={calendarSummary} />
-          <SummaryRow label="Sends leads to" value={crmSummary} />
-          {calendarKind === "ghl" ? (
-            <SummaryRow label="GoHighLevel calendar" value={funnel.calendar_id ?? selectedConnection?.calendar_id ?? "Not set"} />
-          ) : null}
-          <SummaryRow label="Availability" value={`${funnel.availability_window_days ?? 14} days`} />
-          {sendsToGhl ? (
-            <>
-              <SummaryRow label="Call not booked stage" value={funnel.opt_in_pipeline_stage_id ?? "Not set"} />
-              <SummaryRow label="Call booked stage" value={funnel.booked_pipeline_stage_id ?? "Not set"} />
-              <SummaryRow label="Disqualified stage" value={funnel.disqualified_pipeline_stage_id ?? "Not set"} />
-            </>
-          ) : null}
-        </CardContent>
-      </Card>
-
-      <section className="space-y-6">
-          <Card id="settings" className="overflow-hidden">
-            <CardHeader className="border-b border-slate-100 bg-slate-50/70">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                <div>
-                  <SectionTitle icon={<Settings className="h-5 w-5" />} title="Funnel settings" />
-                  <CardDescription className="mt-2">
-                    These settings save together. Use the groups below to know exactly what each control affects.
-                  </CardDescription>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {settingsSaved ? <SavedBadge label="Funnel settings saved" /> : null}
-                  <Button asChild variant="outline">
-                    <Link href={bookUrl} target="_blank">
-                      <ExternalLink className="h-4 w-4" />
-                      Preview
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <form action={updateFunnelAction} className="space-y-5" data-preview-theme="">
-                <input type="hidden" name="id" value={funnel.id} />
-
-                <SettingsGroup
-                  icon={<Settings className="h-4 w-4" />}
-                  title="1. Public page copy"
-                  description="Controls the top of the public funnel and whether visitors can access it."
-                >
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <Field label="Public title" name="name" defaultValue={funnel.name} required />
-                    <Field label="URL slug" name="slug" defaultValue={funnel.slug} required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="description">First-screen paragraph</Label>
-                    <Textarea id="description" name="description" defaultValue={funnel.description ?? ""} />
-                  </div>
-                  <div className="grid gap-3 md:grid-cols-2">
-                    <ToggleSetting
-                      name="show_intro_headline"
-                      defaultChecked={funnel.show_intro_headline !== false}
-                      title="Show headline on first screen"
-                      description="Displays the public title above the first contact fields."
-                    />
-                    <ToggleSetting
-                      name="show_intro_description"
-                      defaultChecked={funnel.show_intro_description !== false}
-                      title="Show paragraph on first screen"
-                      description="Displays the paragraph under the headline on the first step."
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <ToggleSetting
-                      name="is_published"
-                      defaultChecked={funnel.is_published}
-                      title="Active"
-                      description="Active forms are live on their /book and /embed links. Drafts are only visible to you."
-                    />
-                    {activeLimitHint ? (
-                      <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
-                        <p>{activeLimitHint}</p>
-                        <UpgradeHint message={activeLimitHint} />
-                      </div>
-                    ) : null}
-                    {runningTest ? (
-                      <p className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm leading-6 text-indigo-900">
-                        {runningTestEditorNote(runningTest.name)}
-                      </p>
-                    ) : null}
-                  </div>
-                </SettingsGroup>
-
-                <SettingsGroup
-                  icon={<CalendarClock className="h-4 w-4" />}
-                  title="2. Booking result"
-                  description="Controls what happens after someone chooses a time and how the booking appears in your calendar and CRM."
-                >
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <Field
-                        label="Post-booking Redirect URL"
-                        name="redirect_url"
-                        type="url"
-                        defaultValue={funnel.redirect_url ?? ""}
-                      />
-                      <p className="text-xs leading-5 text-slate-500">
-                        Optional. The whole parent page redirects here after a successful booking.
-                      </p>
-                    </div>
-                    <div className="space-y-2">
-                      <Field
-                        label="Appointment title override"
-                        name="appointment_title"
-                        defaultValue={funnel.appointment_title}
-                        placeholder="Use the calendar's own meeting title"
-                      />
-                      <p className="text-xs leading-5 text-slate-500">
-                        Leave blank to use the meeting title set on the calendar.
-                      </p>
-                    </div>
-                  </div>
-                  {sendsToGhl ? (
-                    <div className="ghl-only space-y-2">
-                      <Field
-                        label="GoHighLevel Opportunity Name Template"
-                        name="opportunity_name_template"
-                        defaultValue={funnel.opportunity_name_template}
-                        required
-                      />
-                      <p className="text-xs leading-5 text-slate-500">
-                        Use <code className="rounded bg-slate-100 px-1 py-0.5">{"{{lead_name}}"}</code> to show only the lead name in GoHighLevel. Other tokens: {"{{first_name}}"}, {"{{last_name}}"}, {"{{email}}"}, {"{{phone}}"}, {"{{funnel_name}}"}.
-                      </p>
-                    </div>
-                  ) : (
-                    <input type="hidden" name="opportunity_name_template" value={funnel.opportunity_name_template} />
-                  )}
-                </SettingsGroup>
-
-                <SettingsGroup
-                  icon={<Plug className="h-4 w-4" />}
-                  title={CONNECTIONS_COPY.editorSectionTitle}
-                  description={CONNECTIONS_COPY.editorSectionDescription}
-                >
-                  {formReadiness ? (
-                    <div
-                      className="flex flex-col gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between"
-                      role="status"
-                    >
-                      <p>{formReadiness}</p>
-                      <a
-                        href={readinessFixHref(
-                          formReadiness,
-                          funnel,
-                          { hasCalendarChoices: calendarPickerOptions.length > 0, hasCrmChoices: crmPickerOptions.length > 0 }
-                        )}
-                        className="shrink-0 font-semibold underline underline-offset-2"
-                      >
-                        {SETUP_COPY.fixThis}
-                      </a>
-                    </div>
-                  ) : (
-                    <p className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">
-                      <CheckCircle2 className="h-4 w-4" />
-                      {SETUP_COPY.ready}
-                    </p>
-                  )}
-                  <ConnectionPickers
-                    calendarOptions={calendarPickerOptions}
-                    crmOptions={crmPickerOptions}
-                    calendarValue={savedCalendarValue}
-                    crmValue={savedCrmValue}
-                    savedCalendarValue={savedCalendarValue}
-                    savedCrmValue={savedCrmValue}
-                    panels={{
-                      ghl: (
-                        <>
-                          <div className="grid gap-4 md:grid-cols-[1.5fr_0.75fr_0.75fr]">
-                            <Field label="GoHighLevel calendar ID" name="calendar_id" defaultValue={funnel.calendar_id ?? ""} />
-                            <Field
-                              label="Slot Minutes"
-                              name="slot_duration_minutes"
-                              type="number"
-                              defaultValue={funnel.slot_duration_minutes}
-                              min={15}
-                              max={240}
-                            />
-                            <Field
-                              label="Availability Days"
-                              name="availability_window_days"
-                              type="number"
-                              defaultValue={funnel.availability_window_days ?? 14}
-                              min={1}
-                              max={60}
-                            />
-                          </div>
-                          <p className="text-xs leading-5 text-slate-500">
-                            Smaller availability windows load faster and create more urgency. This does not change the GoHighLevel calendar itself.
-                          </p>
-                        </>
-                      ),
-                      google_calendar: (
-                        <GoogleCalendarPanel
-                          connectionId={calendarKind === "google_calendar" ? funnel.calendar_connection_id ?? null : null}
-                          meet={calendarKind === "google_calendar" && savedCalendarSettings.google_meet === true}
-                        />
-                      ),
-                      calcom: (
-                        <CalcomPanel
-                          eventTypes={calcomEventTypes ? (calcomEventTypes.ok ? calcomEventTypes.eventTypes : null) : []}
-                          selectedId={Number.isInteger(savedCalcomEventTypeId) && savedCalcomEventTypeId > 0 ? savedCalcomEventTypeId : null}
-                          windowDays={funnel.availability_window_days ?? 14}
-                        />
-                      ),
-                      calendly: (
-                        <CalendlyPanel
-                          eventTypes={calendlyEventTypes ? (calendlyEventTypes.ok ? calendlyEventTypes.eventTypes : null) : []}
-                          selectedUri={savedCalendlyEventTypeUri}
-                        />
-                      ),
-                      hubspot: (
-                        <HubspotPanel
-                          pipelines={hubspotPipelines ? (hubspotPipelines.ok ? hubspotPipelines.pipelines : null) : []}
-                          settings={savedHubspotSettings}
-                          dealNameTemplate={funnel.opportunity_name_template}
-                        />
-                      ),
-                      webhook: <WebhookPanel connectionId={crmKind === "webhook" ? funnel.crm_connection_id ?? null : null} />
-                    }}
-                    panelsNeedingSave={["calcom", "calendly", "hubspot"]}
-                  />
-                </SettingsGroup>
-
-                {sendsToGhl ? (
-                  <div className="ghl-only">
-                    <SettingsGroup
-                      icon={<ListChecks className="h-4 w-4" />}
-                      title="4. Pipeline routing"
-                      description="Controls where leads move in GoHighLevel when they opt in, book, or are disqualified."
-                    >
-                      <div className="grid gap-4 lg:grid-cols-3">
-                        <PipelineRoutingGroup
-                          title="Call not booked"
-                          description="Lead submitted the form but has not booked."
-                        >
-                          <Field label="Pipeline ID" name="opt_in_pipeline_id" defaultValue={funnel.opt_in_pipeline_id ?? ""} />
-                          <Field label="Stage ID" name="opt_in_pipeline_stage_id" defaultValue={funnel.opt_in_pipeline_stage_id ?? ""} />
-                        </PipelineRoutingGroup>
-                        <PipelineRoutingGroup
-                          title="Call booked"
-                          description="Appointment was created."
-                        >
-                          <Field label="Pipeline ID" name="booked_pipeline_id" defaultValue={funnel.booked_pipeline_id ?? ""} />
-                          <Field label="Stage ID" name="booked_pipeline_stage_id" defaultValue={funnel.booked_pipeline_stage_id ?? ""} />
-                        </PipelineRoutingGroup>
-                        <PipelineRoutingGroup
-                          title="Disqualified"
-                          description="A selected answer blocks calendar access."
-                        >
-                          <Field label="Pipeline ID" name="disqualified_pipeline_id" defaultValue={funnel.disqualified_pipeline_id ?? ""} />
-                          <Field label="Stage ID" name="disqualified_pipeline_stage_id" defaultValue={funnel.disqualified_pipeline_stage_id ?? ""} />
-                        </PipelineRoutingGroup>
-                      </div>
-                    </SettingsGroup>
-                  </div>
-                ) : (
-                  <>
-                    <input type="hidden" name="opt_in_pipeline_id" value={funnel.opt_in_pipeline_id ?? ""} />
-                    <input type="hidden" name="opt_in_pipeline_stage_id" value={funnel.opt_in_pipeline_stage_id ?? ""} />
-                    <input type="hidden" name="booked_pipeline_id" value={funnel.booked_pipeline_id ?? ""} />
-                    <input type="hidden" name="booked_pipeline_stage_id" value={funnel.booked_pipeline_stage_id ?? ""} />
-                    <input type="hidden" name="disqualified_pipeline_id" value={funnel.disqualified_pipeline_id ?? ""} />
-                    <input type="hidden" name="disqualified_pipeline_stage_id" value={funnel.disqualified_pipeline_stage_id ?? ""} />
-                    <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
-                      {CONNECTIONS_COPY.ghlPipelinesOnly}
-                    </p>
-                  </>
-                )}
-
-                <SettingsGroup
-                  icon={<Brush className="h-4 w-4" />}
-                  title="5. Visual theme"
-                  description="Controls the public funnel colors, radius, logo URL, and first-field pulse."
-                >
-                  <div className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_120px]">
-                    <ColorField label="Primary" name="primary_color" value={funnel.primary_color} />
-                    <ColorField label="Accent" name="accent_color" value={funnel.accent_color} />
-                    <ColorField label="Button" name="button_color" value={funnel.button_color} />
-                    <Field label="Radius" name="border_radius" type="number" defaultValue={funnel.border_radius} min={0} max={32} />
-                  </div>
-                  <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
-                    <ToggleSetting
-                      name="phone_pulse_enabled"
-                      defaultChecked={funnel.phone_pulse_enabled}
-                      title="Pulse first contact field"
-                      description="Adds the attention-grabbing border pulse to whichever contact field appears first."
-                    />
-                    <div className="space-y-2">
-                      <Field label="Logo URL" name="logo_url" defaultValue={funnel.logo_url ?? ""} />
-                      <p className="text-xs leading-5 text-slate-500">
-                        Use this for a hosted logo URL, or upload a logo in the separate Logo card below.
-                      </p>
-                    </div>
-                  </div>
-                  <fieldset className="space-y-2">
-                    <legend className="text-sm font-medium leading-none text-slate-950">Logo position</legend>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm transition hover:border-slate-300 hover:bg-slate-50">
-                        <input
-                          type="radio"
-                          name="logo_alignment"
-                          value="left"
-                          defaultChecked={(funnel.logo_alignment ?? "left") === "left"}
-                          className="mt-1"
-                        />
-                        <span>
-                          <span className="block font-semibold text-slate-950">Left</span>
-                          <span className="mt-1 block leading-5 text-slate-500">Aligns the logo with the form fields.</span>
-                        </span>
-                      </label>
-                      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm transition hover:border-slate-300 hover:bg-slate-50">
-                        <input
-                          type="radio"
-                          name="logo_alignment"
-                          value="center"
-                          defaultChecked={funnel.logo_alignment === "center"}
-                          className="mt-1"
-                        />
-                        <span>
-                          <span className="block font-semibold text-slate-950">Centered</span>
-                          <span className="mt-1 block leading-5 text-slate-500">Centers the logo inside the first-screen header area.</span>
-                        </span>
-                      </label>
-                    </div>
-                  </fieldset>
-                </SettingsGroup>
-
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                  <SaveSubmitButton label="Save all funnel settings" />
-                  {settingsSaved ? <SavedBadge label="Funnel settings saved" /> : null}
-                  <p className="text-sm text-slate-500">Saves public copy, booking, calendar and CRM, routing, and theme settings together.</p>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-
           <Card id="questions">
             <CardHeader>
               <SectionTitle icon={<ListChecks className="h-5 w-5" />} title="Question flow" />
@@ -1155,32 +743,482 @@ export default async function FunnelDetailPage({
 
             </CardContent>
           </Card>
-          <Card id="logo">
-            <CardHeader>
-              <CardTitle>Logo</CardTitle>
-              <CardDescription>Optional. Drop in a logo file and it will render above the first-screen headline at a fixed max size.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-5 md:grid-cols-[220px_minmax(0,1fr)] md:items-start">
-                {funnel.logo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={funnel.logo_url} alt="" className="max-h-16 max-w-48 object-contain" />
-                ) : (
-                  <div className="rounded-md border border-dashed border-slate-300 p-4 text-sm text-slate-500">No logo uploaded.</div>
-                )}
-                <form action={uploadLogoAction} className="space-y-3">
-                  <input type="hidden" name="tenant_id" value={funnel.tenant_id} />
-                  <input type="hidden" name="funnel_id" value={funnel.id} />
-                  <LogoDropInput />
-                  <p className="text-xs leading-5 text-slate-500">
-                    Use PNG, JPG, WebP, or SVG. Horizontal logos work best; public pages cap display at 140px wide by 36px tall.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <SaveSubmitButton label="Save logo" variant="outline" />
-                    {query.saved === "logo" ? <SavedBadge label="Logo uploaded" /> : null}
-                  </div>
-                </form>
+
+      <Card id="performance" className="scroll-mt-24 overflow-hidden">
+        <CardHeader className="border-b border-slate-100 p-5">
+          <div className="min-w-0">
+            <SectionTitle icon={<BarChart3 className="h-5 w-5" />} title="Performance" />
+            <CardDescription className="mt-2">
+              Filtered funnel results for clean split-test decisions.
+            </CardDescription>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-6 p-5">
+          <AnalyticsControls
+            funnelId={funnel.id}
+            filtersSaved={analyticsFiltersSaved}
+            range={analyticsRange}
+            selectedCountryCodes={targetCountryCodes}
+            selectedTrafficSources={targetTrafficSources}
+          />
+          {analyticsState.error ? (
+            <p className="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+              {analyticsState.error}
+            </p>
+          ) : null}
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <Metric
+              label="Unique visitors"
+              value={analytics?.uniqueVisitors ?? 0}
+              helper="Filtered traffic"
+            />
+            <Metric
+              label="Leads / opt-ins"
+              value={analytics?.optInCount ?? 0}
+              helper="Reached saved lead status"
+            />
+            <Metric
+              label="Calls booked"
+              value={analytics?.callsBookedCount ?? 0}
+              helper="Booked through this form"
+            />
+            <Metric
+              label="Visitor to booked"
+              value={formatRate(analytics?.visitorToBookedRate ?? 0)}
+              helper="End-to-end conversion"
+            />
+          </section>
+          <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <Metric
+              label="Form starts"
+              value={analytics?.stageCounts.starts ?? 0}
+              helper="Started filling in the form"
+            />
+            <Metric
+              label="Qualified"
+              value={analytics?.stageCounts.qualified ?? 0}
+              helper="Answered every required question"
+            />
+            <Metric
+              label="Disqualified"
+              value={analytics?.stageCounts.disqualified ?? 0}
+              helper="Stopped by a disqualifying answer"
+            />
+            <Metric
+              label="Calendar shown"
+              value={analytics?.stageCounts.calendarShown ?? 0}
+              helper="Saw available times"
+            />
+          </section>
+          <ConversionPath
+            leadToBookedRate={analytics?.callBookingRate ?? 0}
+            visitorToBookedRate={analytics?.visitorToBookedRate ?? 0}
+            visitorToLeadRate={analytics?.optInRate ?? 0}
+          />
+          <FormSpendCard
+            funnelId={funnel.id}
+            entries={spendEntries}
+            range={analyticsRange}
+            leads={analytics?.optInCount ?? 0}
+            bookings={analytics?.callsBookedCount ?? 0}
+          />
+          <DropOffTable rows={analytics?.dropOffSteps ?? []} />
+          <SplitTestPerformanceTable rows={analytics?.splitVariants ?? []} />
+        </CardContent>
+      </Card>
+
+      <Card id="handoff" className="scroll-mt-24">
+        <CardHeader>
+          <SectionTitle icon={<CalendarClock className="h-5 w-5" />} title="Current handoff" />
+          <CardDescription>This is what the form is using right now for its calendar, its CRM, and pipeline routing.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-3 text-sm md:grid-cols-2 xl:grid-cols-6">
+          <SummaryRow label="Calendar" value={calendarSummary} />
+          <SummaryRow label="Sends leads to" value={crmSummary} />
+          {calendarKind === "ghl" ? (
+            <SummaryRow label="GoHighLevel calendar" value={funnel.calendar_id ?? selectedConnection?.calendar_id ?? "Not set"} />
+          ) : null}
+          <SummaryRow label="Availability" value={`${funnel.availability_window_days ?? 14} days`} />
+          {sendsToGhl ? (
+            <>
+              <SummaryRow label="Call not booked stage" value={funnel.opt_in_pipeline_stage_id ?? "Not set"} />
+              <SummaryRow label="Call booked stage" value={funnel.booked_pipeline_stage_id ?? "Not set"} />
+              <SummaryRow label="Disqualified stage" value={funnel.disqualified_pipeline_stage_id ?? "Not set"} />
+            </>
+          ) : null}
+        </CardContent>
+      </Card>
+
+      <section className="space-y-6">
+          <Card id="settings" className="overflow-hidden">
+            <CardHeader className="border-b border-slate-100 bg-slate-50/70">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                <div>
+                  <SectionTitle icon={<Settings className="h-5 w-5" />} title="Form settings" />
+                  <CardDescription className="mt-2">
+                    Manage the public form, booking connections and lead routing.
+                  </CardDescription>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {settingsSaved ? <SavedBadge label="Funnel settings saved" /> : null}
+                  <Button asChild variant="outline">
+                    <Link href={bookUrl} target="_blank">
+                      <ExternalLink className="h-4 w-4" />
+                      Preview
+                    </Link>
+                  </Button>
+                </div>
               </div>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <form action={updateFunnelAction} className="space-y-5">
+                <input type="hidden" name="id" value={funnel.id} />
+
+                <SettingsGroup
+                  icon={<Settings className="h-4 w-4" />}
+                  title="1. Public page copy"
+                  description="Controls the top of the public funnel and whether visitors can access it."
+                >
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <Field label="Public title" name="name" defaultValue={funnel.name} required />
+                    <Field label="URL slug" name="slug" defaultValue={funnel.slug} required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="description">First-screen paragraph</Label>
+                    <Textarea id="description" name="description" defaultValue={funnel.description ?? ""} />
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <ToggleSetting
+                      name="show_intro_headline"
+                      defaultChecked={funnel.show_intro_headline !== false}
+                      title="Show headline on first screen"
+                      description="Displays the public title above the first contact fields."
+                    />
+                    <ToggleSetting
+                      name="show_intro_description"
+                      defaultChecked={funnel.show_intro_description !== false}
+                      title="Show paragraph on first screen"
+                      description="Displays the paragraph under the headline on the first step."
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <ToggleSetting
+                      name="is_published"
+                      defaultChecked={funnel.is_published}
+                      title="Active"
+                      description="Active forms are live on their /book and /embed links. Drafts are only visible to you."
+                    />
+                    {activeLimitHint ? (
+                      <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
+                        <p>{activeLimitHint}</p>
+                        <UpgradeHint message={activeLimitHint} />
+                      </div>
+                    ) : null}
+                    {runningTest ? (
+                      <p className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm leading-6 text-indigo-900">
+                        {runningTestEditorNote(runningTest.name)}
+                      </p>
+                    ) : null}
+                  </div>
+                </SettingsGroup>
+
+                <SettingsGroup
+                  icon={<CalendarClock className="h-4 w-4" />}
+                  title="2. Booking result"
+                  description="Controls what happens after someone chooses a time and how the booking appears in your calendar and CRM."
+                >
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="space-y-2">
+                      <Field
+                        label="Post-booking Redirect URL"
+                        name="redirect_url"
+                        type="url"
+                        defaultValue={funnel.redirect_url ?? ""}
+                      />
+                      <p className="text-xs leading-5 text-slate-500">
+                        Optional. The whole parent page redirects here after a successful booking.
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <Field
+                        label="Appointment title override"
+                        name="appointment_title"
+                        defaultValue={funnel.appointment_title}
+                        placeholder="Use the calendar's own meeting title"
+                      />
+                      <p className="text-xs leading-5 text-slate-500">
+                        Leave blank to use the meeting title set on the calendar.
+                      </p>
+                    </div>
+                  </div>
+                  {sendsToGhl ? (
+                    <div className="ghl-only space-y-2">
+                      <Field
+                        label="GoHighLevel Opportunity Name Template"
+                        name="opportunity_name_template"
+                        defaultValue={funnel.opportunity_name_template}
+                        required
+                      />
+                      <p className="text-xs leading-5 text-slate-500">
+                        Use <code className="rounded bg-slate-100 px-1 py-0.5">{"{{lead_name}}"}</code> to show only the lead name in GoHighLevel. Other tokens: {"{{first_name}}"}, {"{{last_name}}"}, {"{{email}}"}, {"{{phone}}"}, {"{{funnel_name}}"}.
+                      </p>
+                    </div>
+                  ) : (
+                    <input type="hidden" name="opportunity_name_template" value={funnel.opportunity_name_template} />
+                  )}
+                </SettingsGroup>
+
+                <SettingsGroup
+                  icon={<Plug className="h-4 w-4" />}
+                  title={CONNECTIONS_COPY.editorSectionTitle}
+                  description={CONNECTIONS_COPY.editorSectionDescription}
+                >
+                  {formReadiness ? (
+                    <div
+                      className="flex flex-col gap-2 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between"
+                      role="status"
+                    >
+                      <p>{formReadiness}</p>
+                      <a
+                        href={readinessFixHref(
+                          formReadiness,
+                          funnel,
+                          { hasCalendarChoices: calendarPickerOptions.length > 0, hasCrmChoices: crmPickerOptions.length > 0 }
+                        )}
+                        className="shrink-0 font-semibold underline underline-offset-2"
+                      >
+                        {SETUP_COPY.fixThis}
+                      </a>
+                    </div>
+                  ) : (
+                    <p className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">
+                      <CheckCircle2 className="h-4 w-4" />
+                      {SETUP_COPY.ready}
+                    </p>
+                  )}
+                  <ConnectionPickers
+                    calendarOptions={calendarPickerOptions}
+                    crmOptions={crmPickerOptions}
+                    calendarValue={savedCalendarValue}
+                    crmValue={savedCrmValue}
+                    savedCalendarValue={savedCalendarValue}
+                    savedCrmValue={savedCrmValue}
+                    panels={{
+                      ghl: (
+                        <>
+                          <div className="grid gap-4 md:grid-cols-[1.5fr_0.75fr_0.75fr]">
+                            <Field label="GoHighLevel calendar ID" name="calendar_id" defaultValue={funnel.calendar_id ?? ""} />
+                            <Field
+                              label="Slot Minutes"
+                              name="slot_duration_minutes"
+                              type="number"
+                              defaultValue={funnel.slot_duration_minutes}
+                              min={15}
+                              max={240}
+                            />
+                            <Field
+                              label="Availability Days"
+                              name="availability_window_days"
+                              type="number"
+                              defaultValue={funnel.availability_window_days ?? 14}
+                              min={1}
+                              max={60}
+                            />
+                          </div>
+                          <p className="text-xs leading-5 text-slate-500">
+                            Smaller availability windows load faster and create more urgency. This does not change the GoHighLevel calendar itself.
+                          </p>
+                        </>
+                      ),
+                      google_calendar: (
+                        <GoogleCalendarPanel
+                          connectionId={calendarKind === "google_calendar" ? funnel.calendar_connection_id ?? null : null}
+                          meet={calendarKind === "google_calendar" && savedCalendarSettings.google_meet === true}
+                        />
+                      ),
+                      calcom: (
+                        <CalcomPanel
+                          eventTypes={calcomEventTypes ? (calcomEventTypes.ok ? calcomEventTypes.eventTypes : null) : []}
+                          selectedId={Number.isInteger(savedCalcomEventTypeId) && savedCalcomEventTypeId > 0 ? savedCalcomEventTypeId : null}
+                          windowDays={funnel.availability_window_days ?? 14}
+                        />
+                      ),
+                      calendly: (
+                        <CalendlyPanel
+                          eventTypes={calendlyEventTypes ? (calendlyEventTypes.ok ? calendlyEventTypes.eventTypes : null) : []}
+                          selectedUri={savedCalendlyEventTypeUri}
+                        />
+                      ),
+                      hubspot: (
+                        <HubspotPanel
+                          pipelines={hubspotPipelines ? (hubspotPipelines.ok ? hubspotPipelines.pipelines : null) : []}
+                          settings={savedHubspotSettings}
+                          dealNameTemplate={funnel.opportunity_name_template}
+                        />
+                      ),
+                      webhook: <WebhookPanel connectionId={crmKind === "webhook" ? funnel.crm_connection_id ?? null : null} />
+                    }}
+                    panelsNeedingSave={["calcom", "calendly", "hubspot"]}
+                  />
+                </SettingsGroup>
+
+                {sendsToGhl ? (
+                  <div className="ghl-only">
+                    <SettingsGroup
+                      icon={<ListChecks className="h-4 w-4" />}
+                      title="4. Pipeline routing"
+                      description="Controls where leads move in GoHighLevel when they opt in, book, or are disqualified."
+                    >
+                      <div className="grid gap-4 lg:grid-cols-3">
+                        <PipelineRoutingGroup
+                          title="Call not booked"
+                          description="Lead submitted the form but has not booked."
+                        >
+                          <Field label="Pipeline ID" name="opt_in_pipeline_id" defaultValue={funnel.opt_in_pipeline_id ?? ""} />
+                          <Field label="Stage ID" name="opt_in_pipeline_stage_id" defaultValue={funnel.opt_in_pipeline_stage_id ?? ""} />
+                        </PipelineRoutingGroup>
+                        <PipelineRoutingGroup
+                          title="Call booked"
+                          description="Appointment was created."
+                        >
+                          <Field label="Pipeline ID" name="booked_pipeline_id" defaultValue={funnel.booked_pipeline_id ?? ""} />
+                          <Field label="Stage ID" name="booked_pipeline_stage_id" defaultValue={funnel.booked_pipeline_stage_id ?? ""} />
+                        </PipelineRoutingGroup>
+                        <PipelineRoutingGroup
+                          title="Disqualified"
+                          description="A selected answer blocks calendar access."
+                        >
+                          <Field label="Pipeline ID" name="disqualified_pipeline_id" defaultValue={funnel.disqualified_pipeline_id ?? ""} />
+                          <Field label="Stage ID" name="disqualified_pipeline_stage_id" defaultValue={funnel.disqualified_pipeline_stage_id ?? ""} />
+                        </PipelineRoutingGroup>
+                      </div>
+                    </SettingsGroup>
+                  </div>
+                ) : (
+                  <>
+                    <input type="hidden" name="opt_in_pipeline_id" value={funnel.opt_in_pipeline_id ?? ""} />
+                    <input type="hidden" name="opt_in_pipeline_stage_id" value={funnel.opt_in_pipeline_stage_id ?? ""} />
+                    <input type="hidden" name="booked_pipeline_id" value={funnel.booked_pipeline_id ?? ""} />
+                    <input type="hidden" name="booked_pipeline_stage_id" value={funnel.booked_pipeline_stage_id ?? ""} />
+                    <input type="hidden" name="disqualified_pipeline_id" value={funnel.disqualified_pipeline_id ?? ""} />
+                    <input type="hidden" name="disqualified_pipeline_stage_id" value={funnel.disqualified_pipeline_stage_id ?? ""} />
+                    <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-600">
+                      {CONNECTIONS_COPY.ghlPipelinesOnly}
+                    </p>
+                  </>
+                )}
+
+
+
+                <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+                  <SaveSubmitButton label="Save all funnel settings" />
+                  {settingsSaved ? <SavedBadge label="Funnel settings saved" /> : null}
+                  <p className="text-sm text-slate-500">Saves public copy, booking connections and routing.</p>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+
+          <Card id="appearance">
+            <CardHeader>
+              <SectionTitle icon={<Brush className="h-5 w-5" />} title="Appearance" />
+              <CardDescription>Style your hosted booking page, embedded form and popup. Open the preview to try colors and corner sizes.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <form key={funnel.updated_at} action={updateFormAppearanceAction} className="space-y-5" data-preview-theme="">
+                <input type="hidden" name="id" value={funnel.id} />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <AppearanceColorField label="Heading" name="primary_color" value={funnel.primary_color} />
+                  <AppearanceColorField label="Accent" name="accent_color" value={funnel.accent_color} />
+                  <AppearanceColorField label="Button" name="button_color" value={funnel.button_color} />
+                  <Field label="Corner radius (px)" name="border_radius" type="number" required defaultValue={funnel.border_radius} min={0} max={32} />
+                </div>
+                <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
+                  <ToggleSetting
+                    name="phone_pulse_enabled"
+                    defaultChecked={funnel.phone_pulse_enabled}
+                    title="Pulse first contact field"
+                    description="Adds the attention-grabbing border pulse to whichever contact field appears first."
+                  />
+                  <div className="space-y-2">
+                    <Field label="Logo URL" name="logo_url" defaultValue={funnel.logo_url ?? ""} />
+                    <p className="text-xs leading-5 text-slate-500">
+                      Enter a hosted image address or upload a logo below.
+                    </p>
+                  </div>
+                </div>
+                <fieldset className="space-y-2">
+                  <legend className="text-sm font-medium leading-none text-slate-950">Logo position</legend>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm transition hover:border-slate-300 hover:bg-slate-50">
+                      <input
+                        type="radio"
+                        name="logo_alignment"
+                        value="left"
+                        defaultChecked={(funnel.logo_alignment ?? "left") === "left"}
+                        className="mt-1"
+                      />
+                      <span>
+                        <span className="block font-semibold text-slate-950">Left</span>
+                        <span className="mt-1 block leading-5 text-slate-500">Aligns the logo with the form fields.</span>
+                      </span>
+                    </label>
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm transition hover:border-slate-300 hover:bg-slate-50">
+                      <input
+                        type="radio"
+                        name="logo_alignment"
+                        value="center"
+                        defaultChecked={funnel.logo_alignment === "center"}
+                        className="mt-1"
+                      />
+                      <span>
+                        <span className="block font-semibold text-slate-950">Centered</span>
+                        <span className="mt-1 block leading-5 text-slate-500">Centers the logo inside the first-screen header area.</span>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div className="flex flex-wrap items-center gap-3">
+                  <SaveSubmitButton label="Save appearance" />
+                  {query.saved === "appearance" ? <SavedBadge label="Appearance saved" /> : null}
+                </div>
+              </form>
+              <section id="logo" aria-labelledby="form-logo-title" className="space-y-3 border-t pt-5">
+                <h3 id="form-logo-title" className="text-base font-semibold">Upload logo</h3>
+                <div className="grid gap-5 md:grid-cols-[220px_minmax(0,1fr)] md:items-start">
+                  {funnel.logo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={funnel.logo_url} alt="" className="max-h-16 max-w-48 object-contain" />
+                  ) : (
+                    <div className="rounded-md border border-dashed border-slate-300 p-4 text-sm text-slate-500">No logo uploaded.</div>
+                  )}
+                  <form action={uploadLogoAction} className="space-y-3">
+                    <input type="hidden" name="tenant_id" value={funnel.tenant_id} />
+                    <input type="hidden" name="funnel_id" value={funnel.id} />
+                    <LogoDropInput />
+                    <p className="text-xs leading-5 text-slate-500">
+                      Use PNG, JPG, WebP, or SVG. Horizontal logos work best; public pages cap display at 140px wide by 36px tall.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <SaveSubmitButton label="Save logo" variant="outline" />
+                      {query.saved === "logo" ? <SavedBadge label="Logo uploaded" /> : null}
+                    </div>
+                  </form>
+                </div>
+              </section>
+              <section aria-labelledby="form-attribution-title" className="space-y-2 border-t pt-5 text-sm">
+                <h3 id="form-attribution-title" className="font-semibold">Powered by FormBook badge</h3>
+                <p className="text-slate-600">
+                  {planSummary.state === "free"
+                    ? "Your workspace badge setting applies to all published forms on the Bootstrapping plan."
+                    : "Forms on the Scaling plan run without a FormBook badge."}
+                </p>
+                {platformOwner && planSummary.state === "free" ? (
+                  <Link className="font-medium underline underline-offset-4" href={`/admin/clients/${funnel.tenant_id}#client-form-badge`}>
+                    Manage workspace badge
+                  </Link>
+                ) : null}
+              </section>
             </CardContent>
           </Card>
 
@@ -1652,18 +1690,6 @@ function Field({
         placeholder={placeholder}
         required={required}
       />
-    </div>
-  );
-}
-
-function ColorField({ label, name, value }: { label: string; name: string; value: string }) {
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={name}>{label}</Label>
-      <div className="grid grid-cols-[48px_1fr] gap-2">
-        <Input id={name} name={name} type="color" defaultValue={value} className="p-1" />
-        <div className="flex items-center rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-600">{value}</div>
-      </div>
     </div>
   );
 }

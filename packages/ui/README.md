@@ -24,3 +24,11 @@ The master painted F is the supplied high-resolution source. The fixed lockup an
 ## Verification
 
 Run npm run typecheck, npm run lint, npm test and npm run build from the root. Rebuild the offline browser bundle with npm run catalog -w @formbook/ui. The optional Python Playwright smoke test accepts a Chromium executable via JARDIN_CHROMIUM. The PDF is the six-page export of the editable Figma guide.
+
+## Painted surfaces
+
+Use ArtworkSurface on Formbook-owned sections, popups and cards. Choose iris-bank, willow-canopy, garden-at-dusk, folded-petals, iris-veil or willow-edge. The component selects a separate composition at 640px and below. Use the dark treatment for Garden at Dusk. Tenant forms use their own Appearance settings.
+
+The artwork manifest records source coordinates in the supplied 480 × 428 reference and the painting layer's maximum opacity. Across the entire visible view, the union of distinct regions must remain at or below 80% of the source canvas, with at most 50% at full opacity. Count backgrounds, open dialogs, drawers, transitions and neighboring sections together. Use 70% opacity or lower for additional source area. The current twelve exports share two disjoint crops covering 52,346 source pixels of 205,440 (25.48%). Both are blended at a maximum of 62%.
+
+The offline assets are in assets/jardin. Serve these files from /brand/jardin when using ArtworkSurface in another application. The publisher collection ZIP includes the authoring script. The original painting remains a separate build input.

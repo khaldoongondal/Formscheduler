@@ -69,5 +69,17 @@
   "Inverse lockup": "assets/lockup-inverse.png",
   "Social preview": "assets/social-preview.png",
   "Brushwork": "assets/jardin-brushwork.webp",
-  "App icon": "assets/icon-512.png"
+  "App icon": "assets/icon-512.png",
+  "Folded Petals Mobile": "assets/jardin/folded-petals-mobile.webp",
+  "Folded Petals": "assets/jardin/folded-petals.webp",
+  "Garden At Dusk Mobile": "assets/jardin/garden-at-dusk-mobile.webp",
+  "Garden At Dusk": "assets/jardin/garden-at-dusk.webp",
+  "Iris Bank Mobile": "assets/jardin/iris-bank-mobile.webp",
+  "Iris Bank": "assets/jardin/iris-bank.webp",
+  "Iris Veil Mobile": "assets/jardin/iris-veil-mobile.webp",
+  "Iris Veil": "assets/jardin/iris-veil.webp",
+  "Willow Canopy Mobile": "assets/jardin/willow-canopy-mobile.webp",
+  "Willow Canopy": "assets/jardin/willow-canopy.webp",
+  "Willow Edge Mobile": "assets/jardin/willow-edge-mobile.webp",
+  "Willow Edge": "assets/jardin/willow-edge.webp"
 }
