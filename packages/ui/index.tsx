@@ -36,3 +36,5 @@ export { Gallery } from "./gallery";
 export { Template } from "./template";
 export { Container, Grid, Divider, FieldGroup } from "./layout";
 export { default as brandAssets } from "./brand-assets.json";
+
+export {PublisherCatalog} from "./publisher-catalog";

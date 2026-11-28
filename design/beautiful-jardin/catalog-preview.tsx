@@ -1,0 +1,21 @@
+import { Button } from "./components/atoms/Button";
+import { Chip } from "./components/atoms/Chip";
+import { EntityChip } from "./components/atoms/EntityChip";
+import { ProgressRing } from "./components/atoms/ProgressRing";
+import { SegmentedControl } from "./components/atoms/SegmentedControl";
+import { Shimmer } from "./components/atoms/Shimmer";
+import { StatusPill } from "./components/atoms/StatusPill";
+import { StreamText } from "./components/atoms/StreamText";
+import { Switch } from "./components/atoms/Switch";
+import { TextRow } from "./components/atoms/TextRow";
+import { ValuePill } from "./components/atoms/ValuePill";
+import GlideMenu from "./components/primitives/GlideMenu";
+import {createRoot} from "react-dom/client";
+import {useState} from "react";
+import {REGISTRY} from "./lib/registry";
+import meta from "../publisher-catalog.json";
+const slug=decodeURIComponent(location.hash.slice(1));
+const entry=REGISTRY.find(x=>x.id===slug);
+function Preview(){const [variant,set]=useState(entry?.variants?.[0]);const [enabled,setEnabled]=useState(true),[segment,setSegment]=useState("Week");
+const atoms:Record<string,()=>React.ReactNode>={"atom-button":()=> <Button onClick={()=>setEnabled(!enabled)}>{enabled?"Save changes":"Saved"}</Button>,"atom-chip":()=> <Chip>booking_id</Chip>,"atom-entity-chip":()=> <EntityChip name="Studio North"/>,"atom-progress-ring":()=> <ProgressRing progress={0.67}>2</ProgressRing>,"atom-segmented-control":()=> <SegmentedControl options={["Week","Month"]} value={segment} onChange={setSegment}/>,"atom-shimmer":()=> <Shimmer>Preparing slots…</Shimmer>,"atom-status-pill":()=> <StatusPill tone="green">Confirmed</StatusPill>,"atom-stream-text":()=> <StreamText text="Your booking is ready."/>,"atom-switch":()=> <Switch checked={enabled} onChange={setEnabled} label="Accept bookings"/>,"atom-text-row":()=> <TextRow label="Duration" value="30 minutes"/>,"atom-value-pill":()=> <ValuePill>Dec 4</ValuePill>,"atom-glide-menu":()=> <GlideMenu><button data-menu-row>Bookings</button><button data-menu-row>Leads</button></GlideMenu>};if(atoms[slug])return atoms[slug]();if(!entry){const m=meta.find(x=>x.publisher==="Beautiful UI"&&x.slug===slug);return <section><h2>{m?.name}</h2><code>{m?.source}</code></section>}return <section>{entry.variants && <select aria-label="Variant" value={variant} onChange={e=>set(e.target.value)}>{entry.variants.map(v=><option key={v}>{v}</option>)}</select>}<entry.Demo variant={variant}/></section>}
+createRoot(document.getElementById("root")!).render(<Preview/>);

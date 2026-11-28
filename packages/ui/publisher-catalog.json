@@ -1,0 +1,1217 @@
+[
+  {
+    "publisher": "BoardUI",
+    "slug": "agent-chat",
+    "name": "Agent Chat",
+    "description": "A working chat app: app sidebar, streaming replies, thinking indicator, a composer pill with stop control, a chat-history rail with local thread switching, and a setup notice when no provider key is set.",
+    "source": "https://www.boardui.com/components/chat-starter",
+    "previewAlias": "chat-starter"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "agent-log",
+    "name": "Agent Log",
+    "description": "Shared streaming-log machinery: the reveal ticker, the blur-in with its soft clipping edge, and the curved tree guide that draws itself. Behind Task List and Web Search.",
+    "source": "components/application/agent-log/agent-log.tsx",
+    "previewAlias": "agent-log"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "agent-thinking",
+    "name": "Agent Thinking",
+    "description": "Agent thinking indicator for chat composers \u2014 dot wave, dot spin, stars, and infinity variants with a shimmering label and elapsed timer.",
+    "source": "https://www.boardui.com/components/agent-thinking",
+    "previewAlias": "agent-thinking"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "app-shell",
+    "name": "App Shell",
+    "description": "Page frame for the chat starter: the sidebar, a phone drawer, and a titled content card, carrying the starter's own navigation so the sidebar only links to pages the app has.",
+    "source": "components/application/app-shell/app-shell.tsx",
+    "previewAlias": "app-shell"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "auth-card",
+    "name": "Auth Card",
+    "description": "Sign-in and sign-up cards with social providers stacked with labels or inline as icons, plus email fields and a CTA.",
+    "source": "https://www.boardui.com/components/auth-card",
+    "previewAlias": "auth-card"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "composer-loader",
+    "name": "Composer Loader",
+    "description": "Loading state that wraps a chat composer \u2014 an iridescent light band orbiting the rim with a soft inward bloom, fading in while the agent works.",
+    "source": "https://www.boardui.com/components/composer-loader",
+    "previewAlias": "composer-loader"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "data-grid",
+    "name": "Data Grid",
+    "description": "Virtualized spreadsheet with editable cells, range selection, filters, resizable columns, undo and redo, summaries, and CSV export.",
+    "source": "https://www.boardui.com/components/data-grid",
+    "previewAlias": "data-grid"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "data-table",
+    "name": "Data Table",
+    "description": "TanStack-powered data table with sorting, selection, and pagination.",
+    "source": "https://www.boardui.com/components/data-table",
+    "previewAlias": "data-table"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "important-alerts-card",
+    "name": "Important Alerts Card",
+    "description": "Scrollable alert feed with tinted icon circles and date pills.",
+    "source": "https://www.boardui.com/components/medical-profile",
+    "previewAlias": "medical-profile"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "notification-center",
+    "name": "Notification Center",
+    "description": "Tabbed activity inbox with grouped notifications, unread state, avatars, status icons, and inline actions.",
+    "source": "https://www.boardui.com/components/notification-center",
+    "previewAlias": "notification-center"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "orders-chart-card",
+    "name": "Orders Chart Card",
+    "description": "Free chart card: a year of monthly orders as bars, this year beside last year for every month, with a count-up headline, delta chip and hover readout.",
+    "source": "https://www.boardui.com/components/orders-chart-card",
+    "previewAlias": "orders-chart-card"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "patient-info-card",
+    "name": "Patient Info Card",
+    "description": "Profile card with avatar and label/value detail rows.",
+    "source": "https://www.boardui.com/components/medical-profile",
+    "previewAlias": "medical-profile"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "revenue-chart-card",
+    "name": "Revenue Chart Card",
+    "description": "Free chart card: a year of monthly revenue as an area against the year before, with a count-up headline, delta chip and hover readout per month.",
+    "source": "https://www.boardui.com/components/revenue-chart-card",
+    "previewAlias": "revenue-chart-card"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "settings-modal",
+    "name": "Settings Modal",
+    "description": "Controlled multi-page settings dialog with General, Profile, Tools, and Storage views.",
+    "source": "https://www.boardui.com/components/settings-modal",
+    "previewAlias": "settings-modal"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "sidebar",
+    "name": "Sidebar",
+    "description": "The floating dashboard sidebar with team menu, nav, announcement, and user menu.",
+    "source": "https://www.boardui.com/components/sidebar",
+    "previewAlias": "sidebar"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "stat-cards",
+    "name": "Stat Cards",
+    "description": "KPI stat card row with delta chips.",
+    "source": "https://www.boardui.com/components/stat-cards",
+    "previewAlias": "stat-cards"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "theme-toggle",
+    "name": "Theme Toggle",
+    "description": "Manual light/dark control with a click-origin reveal, local persistence, and no system-theme dependency.",
+    "source": "https://www.boardui.com/components/theme-toggle",
+    "previewAlias": "theme-toggle"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "announcement",
+    "name": "Announcement",
+    "description": "Dismissible announcement card used in the sidebar footer.",
+    "source": "https://www.boardui.com/components/announcement",
+    "previewAlias": "announcement"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "avatar",
+    "name": "Avatar",
+    "description": "Image or initials avatar in multiple sizes and tints.",
+    "source": "https://www.boardui.com/components/avatar",
+    "previewAlias": "avatar"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "badge",
+    "name": "Badge",
+    "description": "Counter pills and the Kbd shortcut hint.",
+    "source": "https://www.boardui.com/components/badge",
+    "previewAlias": "badge"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "breadcrumb",
+    "name": "Breadcrumb",
+    "description": "Icon-capable breadcrumb trail.",
+    "source": "https://www.boardui.com/components/breadcrumb",
+    "previewAlias": "breadcrumb"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "button",
+    "name": "Button",
+    "description": "Primary, secondary, ghost, and danger buttons in three sizes with icon support.",
+    "source": "https://www.boardui.com/components/button",
+    "previewAlias": "button"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "button-group",
+    "name": "Button Group",
+    "description": "Row of secondary-style buttons fused into one bordered control with hairline dividers and selectable items.",
+    "source": "https://www.boardui.com/components/button-group",
+    "previewAlias": "button-group"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "carousel",
+    "name": "Carousel",
+    "description": "Gallery carousel built on CSS scroll-snap: swipe, arrows and a position indicator.",
+    "source": "https://www.boardui.com/components/carousel",
+    "previewAlias": "carousel"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "checkbox",
+    "name": "Checkbox",
+    "description": "React Aria checkbox with animated tick and indeterminate state.",
+    "source": "https://www.boardui.com/components/checkbox",
+    "previewAlias": "checkbox"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "checkbox-card",
+    "name": "Checkbox Card",
+    "description": "Bordered selectable card driven by a checkbox.",
+    "source": "https://www.boardui.com/components/checkbox",
+    "previewAlias": "checkbox"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "chip",
+    "name": "Chip",
+    "description": "Status/delta chips in bold and soft variants across the accent palette.",
+    "source": "https://www.boardui.com/components/chip",
+    "previewAlias": "chip"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "close-button",
+    "name": "Close Button",
+    "description": "Compact dismiss button for banners, modals, and chips.",
+    "source": "https://www.boardui.com/components/close-button",
+    "previewAlias": "close-button"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "date-picker",
+    "name": "Date Picker",
+    "description": "Single-date picker with month navigation, built on React Aria.",
+    "source": "https://www.boardui.com/components/date-picker",
+    "previewAlias": "date-picker"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "date-range-picker",
+    "name": "Date Range Picker",
+    "description": "Two-month range picker sharing the date-picker chrome.",
+    "source": "https://www.boardui.com/components/date-picker",
+    "previewAlias": "date-picker"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "divider",
+    "name": "Divider",
+    "description": "Horizontal content divider with single-line, double-line, filled, and aligned variants.",
+    "source": "https://www.boardui.com/components/divider",
+    "previewAlias": "divider"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "dropdown",
+    "name": "Dropdown",
+    "description": "Composable popover menu (trigger, panel, groups, rows, dividers) built on React Aria \u2014 the recipe behind the sidebar team/account menus.",
+    "source": "https://www.boardui.com/components/dropdown",
+    "previewAlias": "dropdown"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "file-upload",
+    "name": "File Upload",
+    "description": "Drag-and-drop file upload with validation, animated progress, and a completion callback.",
+    "source": "https://www.boardui.com/components/file-upload",
+    "previewAlias": "file-upload"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "icon-button",
+    "name": "Icon Button",
+    "description": "Square icon-only button in two sizes.",
+    "source": "https://www.boardui.com/components/icon-button",
+    "previewAlias": "icon-button"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "input",
+    "name": "Input",
+    "description": "Text input with label, hint text, error states, and leading icon support.",
+    "source": "https://www.boardui.com/components/input",
+    "previewAlias": "input"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "input-otp",
+    "name": "Input OTP",
+    "description": "One-time-code field with a monospace box per digit, paste distribution and autofill support.",
+    "source": "https://www.boardui.com/components/input-otp",
+    "previewAlias": "input-otp"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "kbd",
+    "name": "Kbd",
+    "description": "Keyboard shortcut hint pill.",
+    "source": "https://www.boardui.com/components/badge",
+    "previewAlias": "badge"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "link-button",
+    "name": "Link Button",
+    "description": "Inline text action styled like a link \u2014 primary/secondary variants, three sizes, icon support, renders <a> or <button>.",
+    "source": "https://www.boardui.com/components/link-button",
+    "previewAlias": "link-button"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "meeting-scheduler",
+    "name": "Meeting Scheduler",
+    "description": "Date + time-slot scheduler popover.",
+    "source": "https://www.boardui.com/components/date-picker",
+    "previewAlias": "date-picker"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "notification",
+    "name": "Notification",
+    "description": "Dismissible notification with status icons, avatars, action buttons, and timed countdown.",
+    "source": "https://www.boardui.com/components/notification",
+    "previewAlias": "notification"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "pagination",
+    "name": "Pagination",
+    "description": "Numbered pagination with prev/next and ellipsis collapsing.",
+    "source": "https://www.boardui.com/components/pagination",
+    "previewAlias": "pagination"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "radio",
+    "name": "Radio",
+    "description": "React Aria radio group with the gradient selected dot, two sizes, and the bare RadioDot glyph for menu rows.",
+    "source": "https://www.boardui.com/components/radio",
+    "previewAlias": "radio"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "radio-card",
+    "name": "Radio Card",
+    "description": "Bordered selectable card driven by a radio \u2014 the radio flavor of Checkbox Card.",
+    "source": "https://www.boardui.com/components/radio",
+    "previewAlias": "radio"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "segmented-control",
+    "name": "Segmented Control",
+    "description": "Pill-style segmented control (Weekly / Monthly / Yearly switchers).",
+    "source": "https://www.boardui.com/components/segmented-control",
+    "previewAlias": "segmented-control"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "select",
+    "name": "Select",
+    "description": "React Aria select with styled trigger, non-modal popover, and free-form item content.",
+    "source": "https://www.boardui.com/components/select",
+    "previewAlias": "select"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "slider",
+    "name": "Slider",
+    "description": "Single-value and min/max range sliders with exact-value bubbles and keyboard controls.",
+    "source": "https://www.boardui.com/components/slider",
+    "previewAlias": "slider"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "social-button",
+    "name": "Social Button",
+    "description": "Sign-in buttons for 24 providers, with brand logos, three colour treatments and an icon-only form.",
+    "source": "https://www.boardui.com/components/social-button",
+    "previewAlias": "social-button"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "status-dot",
+    "name": "Status Dot",
+    "description": "Colored status indicator dot used inside selects and tables.",
+    "source": "https://www.boardui.com/components/chip",
+    "previewAlias": "chip"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "switch",
+    "name": "Switch",
+    "description": "Skeuomorphic toggle switch in two sizes.",
+    "source": "https://www.boardui.com/components/switch",
+    "previewAlias": "switch"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "switch-card",
+    "name": "Switch Card",
+    "description": "Bordered settings row driven by a switch.",
+    "source": "https://www.boardui.com/components/switch",
+    "previewAlias": "switch"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "table",
+    "name": "Table",
+    "description": "Static table primitives matching the dashboard tables.",
+    "source": "https://www.boardui.com/components/table",
+    "previewAlias": "table"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "tabs",
+    "name": "Tabs",
+    "description": "Underline and pill tab variants built on React Aria.",
+    "source": "https://www.boardui.com/components/tabs",
+    "previewAlias": "tabs"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "textarea",
+    "name": "Textarea",
+    "description": "Multiline text field with auto-grow, character count, and Input's label, hint and states.",
+    "source": "https://www.boardui.com/components/textarea",
+    "previewAlias": "textarea"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "tooltip",
+    "name": "Tooltip",
+    "description": "Light-surface tooltip built on React Aria.",
+    "source": "https://www.boardui.com/components/tooltip",
+    "previewAlias": "tooltip"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "tree-view",
+    "name": "Tree View",
+    "description": "Nested folders and structured content with expandable branches, selection, guide lines, and keyboard navigation.",
+    "source": "https://www.boardui.com/components/tree-view",
+    "previewAlias": "tree-view"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "agent-rules",
+    "name": "Agent rules",
+    "description": "Always-on design rules for AI agents (semantic tokens, type scale, conventions), installed as a Cursor rule file.",
+    "source": ".cursor/rules/boardui.mdc",
+    "previewAlias": "agent-rules"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "agent-runtime",
+    "name": "Agent runtime",
+    "description": "Streaming chat endpoint for agent templates: one AI_API_KEY from OpenAI, Anthropic, Google, OpenRouter, Groq, xAI or Vercel AI Gateway (or any OpenAI-compatible server by URL), a config probe for unconfigured deploys, and the message contract the BoardUI chat UI installs against.",
+    "source": "https://www.boardui.com/components/chat-starter",
+    "previewAlias": "chat-starter"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "chevron-icons",
+    "name": "Chevron icons",
+    "description": "Custom chevron glyphs (select caret, sortable table headers) matching the Figma strokes.",
+    "source": "https://www.boardui.com/components/dropdown",
+    "previewAlias": "dropdown"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "cx-utility",
+    "name": "cx utility",
+    "description": "tailwind-merge wrapper aware of BoardUI's composite text styles, plus the sortCx helper.",
+    "source": "utils/cx.ts",
+    "previewAlias": "cx-utility"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "direction-provider",
+    "name": "Direction Provider",
+    "description": "Locale and layout direction for RTL and LTR regions, React Aria interactions, and portals.",
+    "source": "https://www.boardui.com/rtl#direction-provider",
+    "previewAlias": "rtl#direction-provider"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "directional-icons",
+    "name": "Directional icons",
+    "description": "Mirrors navigation arrows and sidebar glyphs in RTL while preserving non-directional icons.",
+    "source": "utils/directional-icon.ts",
+    "previewAlias": "directional-icons"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "directional-scrolling",
+    "name": "Directional scrolling",
+    "description": "Logical horizontal scroll offsets and item alignment for RTL and LTR carousels and tab strips.",
+    "source": "utils/scroll-direction.ts",
+    "previewAlias": "directional-scrolling"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "global-styles",
+    "name": "Global styles",
+    "description": "Tailwind entry css: dark-mode variant, base resets, component animations, and table styling. Imports theme.css and typography.css.",
+    "source": "styles/globals.css",
+    "previewAlias": "global-styles"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "logo",
+    "name": "Logo",
+    "description": "BoardUI brand mark placeholder \u2014 swap with your own logo component.",
+    "source": "components/foundations/brand/logo.tsx",
+    "previewAlias": "logo"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "template-copy",
+    "name": "Template copy",
+    "description": "Optional application translations for template labels, sample content, and accessible names, preserving identifiers and input values.",
+    "source": "components/foundations/template-copy/template-copy.tsx",
+    "previewAlias": "template-copy"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "theme-tokens",
+    "name": "Theme tokens",
+    "description": "Color primitives, semantic tokens (text/background/border/foreground/chart), radii, shadows, and button gradient utilities.",
+    "source": "https://www.boardui.com/components/color",
+    "previewAlias": "color"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "typography-tokens",
+    "name": "Typography tokens",
+    "description": "The full Figma type scale as composite text-{family}-{weight} Tailwind utilities.",
+    "source": "https://www.boardui.com/components/typography",
+    "previewAlias": "typography"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "usecountup-hook",
+    "name": "useCountUp hook",
+    "description": "Animated rolling number hook used by chart headline figures.",
+    "source": "hooks/use-count-up.ts",
+    "previewAlias": "usecountup-hook"
+  },
+  {
+    "publisher": "BoardUI",
+    "slug": "usedismissonoutsidepress-hook",
+    "name": "useDismissOnOutsidePress hook",
+    "description": "Closes React Aria popovers on outside press without swallowing the outside click.",
+    "source": "utils/use-dismiss-on-outside-press.ts",
+    "previewAlias": "usedismissonoutsidepress-hook"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "ascii-wake",
+    "name": "ASCII wake",
+    "source": "blocks/ascii-wake"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "card-swap",
+    "name": "Card swap",
+    "source": "blocks/card-swap"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "asset-swap",
+    "name": "Asset swap",
+    "source": "blocks/asset-swap"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "stacked-bars",
+    "name": "Stacked bars",
+    "source": "blocks/stacked-bars"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "wake-slider",
+    "name": "Wake slider",
+    "source": "blocks/wake-slider"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "context-meter",
+    "name": "Context meter",
+    "source": "blocks/context-meter"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "slingshot",
+    "name": "Slingshot",
+    "source": "blocks/slingshot"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "rolling-counter",
+    "name": "Rolling counter",
+    "source": "blocks/rolling-counter"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "card-stack",
+    "name": "Card stack",
+    "source": "blocks/card-stack"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "toast-stack",
+    "name": "Toast stack",
+    "source": "blocks/toast-stack"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "folding-bill",
+    "name": "Folding bill",
+    "source": "blocks/folding-bill"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "emoji-reactions",
+    "name": "Emoji reactions",
+    "source": "blocks/emoji-reactions"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "huddle",
+    "name": "Huddle",
+    "source": "blocks/huddle"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "heat-word",
+    "name": "Heat map",
+    "source": "blocks/heat-word"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "image-compare",
+    "name": "Image compare",
+    "source": "blocks/image-compare"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "like",
+    "name": "Like",
+    "source": "blocks/like"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "signature",
+    "name": "Signature pad",
+    "source": "blocks/signature"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "voice-note",
+    "name": "Voice note",
+    "source": "blocks/voice-note"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "eye-tracker",
+    "name": "Eye tracker",
+    "source": "blocks/eye-tracker"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "dynamic-island",
+    "name": "Dynamic island",
+    "source": "blocks/dynamic-island"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "time-scrubber",
+    "name": "Time scrubber",
+    "source": "blocks/time-scrubber"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "upload-dropzone",
+    "name": "Upload dropzone",
+    "source": "blocks/upload-dropzone"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "particles",
+    "name": "Particles",
+    "source": "blocks/particles"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "label-input",
+    "name": "Label input",
+    "source": "blocks/label-input"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "one-time-code",
+    "name": "One-time code",
+    "source": "blocks/one-time-code"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "generate",
+    "name": "Generate",
+    "source": "blocks/generate"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "step-player",
+    "name": "Step player",
+    "source": "blocks/step-player"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "todo-tower",
+    "name": "Todo tower",
+    "source": "blocks/todo-tower"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "image-accordion",
+    "name": "Image accordion",
+    "source": "blocks/image-accordion"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "glass-bubble",
+    "name": "Glass bubble",
+    "source": "blocks/glass-bubble"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "action-node",
+    "name": "Action node",
+    "source": "blocks/action-node"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "magnet-select",
+    "name": "Magnetic select",
+    "source": "blocks/magnet-select"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "slide-confirm",
+    "name": "Slide to confirm",
+    "source": "blocks/slide-confirm"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "picker",
+    "name": "Assignees",
+    "source": "blocks/picker"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "checklist",
+    "name": "Checklist",
+    "source": "blocks/checklist"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "carousel",
+    "name": "Carousel",
+    "source": "blocks/carousel"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "palette",
+    "name": "Palette",
+    "source": "blocks/palette"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "liq-toggle",
+    "name": "Liquid toggle",
+    "source": "blocks/liq-toggle"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "dock",
+    "name": "Magnifying dock",
+    "source": "blocks/dock"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "sound",
+    "name": "Now playing",
+    "source": "blocks/sound"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "pull",
+    "name": "Pull to refresh",
+    "source": "blocks/pull"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "escape",
+    "name": "Escape button",
+    "source": "blocks/escape"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "aspect",
+    "name": "Aspect ratio",
+    "source": "blocks/aspect"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "tilt",
+    "name": "Tilt card",
+    "source": "blocks/tilt"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "drag-ball",
+    "name": "Dragging ball",
+    "source": "blocks/drag-ball"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "seek",
+    "name": "Search",
+    "source": "blocks/seek"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "slosh",
+    "name": "Slosh slider",
+    "source": "blocks/slosh"
+  },
+  {
+    "publisher": "Bencho",
+    "slug": "liq-create",
+    "name": "Create menu",
+    "source": "blocks/liq-create"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "loading-state",
+    "name": "Loading State",
+    "description": "Pixel-grid loader with shimmer and elapsed time.",
+    "source": "components/primitives/LoadingState.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "thinking-state",
+    "name": "Thinking",
+    "description": "Expandable traces \u2014 steps, reasoning, search, coding.",
+    "source": "components/primitives/ThinkingState.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "streaming-text",
+    "name": "Streaming Text",
+    "description": "Streamed answer with inline sources, actions, and follow-ups.",
+    "source": "components/primitives/StreamingText.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "approval-card",
+    "name": "Approval Card",
+    "description": "Human-in-the-loop questions the agent asks before acting.",
+    "source": "components/primitives/ApprovalCard.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "tool-chips",
+    "name": "Tool Chips",
+    "description": "Code edits and tool calls as compact chips.",
+    "source": "components/primitives/ToolChips.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "task-rows",
+    "name": "Task Rows",
+    "description": "Live agent task status \u2014 running, failed, completed.",
+    "source": "components/primitives/TaskRows.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "chat-composer",
+    "name": "Chat",
+    "description": "Tabbed chat panel with reasoning replies and a composer.",
+    "source": "components/primitives/ChatComposer.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "prompt-bar",
+    "name": "Prompt Bar",
+    "description": "Composer with @ sources, / commands, model picker, and dictation.",
+    "source": "components/primitives/PromptBar.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "recommendation-card",
+    "name": "Recommendation Card",
+    "description": "Agent suggestion with a confidence meter and actions.",
+    "source": "components/primitives/RecommendationCard.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "context-cards",
+    "name": "Context Cards",
+    "description": "Retrieved knowledge chunks with their sources.",
+    "source": "components/primitives/ContextCards.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "diff-table",
+    "name": "Diff Table",
+    "description": "AI-proposed edits sweeping through tabular data.",
+    "source": "components/primitives/DiffTable.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "records-table",
+    "name": "Records Table",
+    "description": "CRM-style grid with tags, sorting, and relationship status.",
+    "source": "components/primitives/RecordsTable.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "filter-table",
+    "name": "Filter Table",
+    "description": "Status chips that reorganize live data.",
+    "source": "components/primitives/FilterTable.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "sidebar-nav",
+    "name": "Sidebar Nav",
+    "description": "Collapsible workspace and chat navigation with gliding hover states.",
+    "source": "components/primitives/SidebarNav.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "search",
+    "name": "Search",
+    "description": "Command search with live filtering and an empty state.",
+    "source": "components/primitives/SearchList.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "flowchart",
+    "name": "Flowchart",
+    "description": "Workflow trigger and condition steps on a dotted canvas.",
+    "source": "components/primitives/Flowchart.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "insight-cards",
+    "name": "Insight Cards",
+    "description": "Paged agent insights with scrub-ready live charts.",
+    "source": "components/primitives/InsightCards.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "code-block",
+    "name": "Code Block",
+    "description": "A line-numbered listing and a unified diff.",
+    "source": "components/primitives/CodeBlock.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "fine-tune-card",
+    "name": "Fine-tune Card",
+    "description": "The agent adjusts design properties in an inspector.",
+    "source": "components/primitives/FineTuneCard.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "selection-actions",
+    "name": "Selection Actions",
+    "description": "Highlight a passage and hand it to the agent to rewrite.",
+    "source": "components/primitives/SelectionActions.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "agent-screen",
+    "name": "Agent Screen",
+    "description": "Watch an agent's screen \u2014 open, teach a task, record.",
+    "source": "components/primitives/AgentScreen.tsx"
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-button",
+    "name": "Button",
+    "source": "components/atoms/Button.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-chip",
+    "name": "Chip",
+    "source": "components/atoms/Chip.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-entity-chip",
+    "name": "EntityChip",
+    "source": "components/atoms/EntityChip.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-progress-ring",
+    "name": "ProgressRing",
+    "source": "components/atoms/ProgressRing.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-segmented-control",
+    "name": "SegmentedControl",
+    "source": "components/atoms/SegmentedControl.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-shimmer",
+    "name": "Shimmer",
+    "source": "components/atoms/Shimmer.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-status-pill",
+    "name": "StatusPill",
+    "source": "components/atoms/StatusPill.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-stream-text",
+    "name": "StreamText",
+    "source": "components/atoms/StreamText.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-switch",
+    "name": "Switch",
+    "source": "components/atoms/Switch.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-text-row",
+    "name": "TextRow",
+    "source": "components/atoms/TextRow.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-value-pill",
+    "name": "ValuePill",
+    "source": "components/atoms/ValuePill.tsx",
+    "sourceOnly": true
+  },
+  {
+    "publisher": "Beautiful UI",
+    "slug": "atom-glide-menu",
+    "name": "GlideMenu",
+    "source": "components/primitives/GlideMenu.tsx",
+    "sourceOnly": true
+  },
+  {
+    "name": "Paid sound",
+    "publisher": "Bencho",
+    "slug": "sound-paid",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Landed sound",
+    "publisher": "Bencho",
+    "slug": "sound-landed",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Plop sound",
+    "publisher": "Bencho",
+    "slug": "sound-plop",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Beacon sound",
+    "publisher": "Bencho",
+    "slug": "sound-beacon",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Drift sound",
+    "publisher": "Bencho",
+    "slug": "sound-drift",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Hush sound",
+    "publisher": "Bencho",
+    "slug": "sound-hush",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Wisp sound",
+    "publisher": "Bencho",
+    "slug": "sound-wisp",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Sigh sound",
+    "publisher": "Bencho",
+    "slug": "sound-sigh",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Perk sound",
+    "publisher": "Bencho",
+    "slug": "sound-perk",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Purr sound",
+    "publisher": "Bencho",
+    "slug": "sound-purr",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Lull sound",
+    "publisher": "Bencho",
+    "slug": "sound-lull",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Whisk sound",
+    "publisher": "Bencho",
+    "slug": "sound-whisk",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Buzz sound",
+    "publisher": "Bencho",
+    "slug": "sound-buzz",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Bump sound",
+    "publisher": "Bencho",
+    "slug": "sound-bump",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Float sound",
+    "publisher": "Bencho",
+    "slug": "sound-float",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Glide sound",
+    "publisher": "Bencho",
+    "slug": "sound-glide",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Step sound",
+    "publisher": "Bencho",
+    "slug": "sound-step",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Wander sound",
+    "publisher": "Bencho",
+    "slug": "sound-wander",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Tick sound",
+    "publisher": "Bencho",
+    "slug": "sound-tick",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Latch sound",
+    "publisher": "Bencho",
+    "slug": "sound-latch",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Hail sound",
+    "publisher": "Bencho",
+    "slug": "sound-hail",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Drape sound",
+    "publisher": "Bencho",
+    "slug": "sound-drape",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Boot sound",
+    "publisher": "Bencho",
+    "slug": "sound-boot",
+    "source": "sounds/sounds.ts"
+  },
+  {
+    "name": "Drone sound",
+    "publisher": "Bencho",
+    "slug": "sound-drone",
+    "source": "sounds/sounds.ts"
+  }
+]

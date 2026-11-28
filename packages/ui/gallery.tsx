@@ -1,4 +1,5 @@
 "use client";
+import {PublisherCatalog} from "./publisher-catalog";
 import brandAssets from "./brand-assets.json";
 import { Template } from "./template";
 import { useState } from "react";
@@ -21,6 +22,7 @@ export function Gallery({ assetBase = "" }: { assetBase?: string } = {}) {
           />
         </label>
       </header>
+      <PublisherCatalog assetBase={assetBase}/>
       <details>
         <summary>Brand, artwork and icons</summary>
         <div className="fb-catalog-art">

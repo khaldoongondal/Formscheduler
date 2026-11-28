@@ -1,0 +1,114 @@
+/* ── Bencho tokens ─────────────────────────────────────────
+   The custom properties the free blocks read, at the values
+   bencho.dev draws them with. Light by default; dark under
+   [data-theme="dark"] on any ancestor, or automatically with
+   the system setting unless [data-theme="light"] says otherwise.
+
+   Map these to your own theme rather than keeping two: a block
+   only ever reads the names, never the values. */
+:root {
+  --font-ui: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bg: #fffefa;
+  --board: #fffefa;
+  --card: #f5f5ed;
+  --surface: #f5f5ed;
+  --surface-2: #e8ecdf;
+  --surface-3: #d9e1d1;
+  --ink: #193c35;
+  --ink-rgb: 25, 60, 53;
+  --ink-2: #37584b;
+  --ink-3: #4e6759;
+  --ink-4: #5d7165;
+  --ink-5: #617368;
+  --on-ink: #fffefa;
+  --on-ink-rgb: 255, 255, 255;
+  --slab: #193c35;
+  --on-slab: #fffefa;
+  --slab-dark: #0e0f11;
+  --fill-slab: #fffefa;
+  --fill-on: #193c35;
+  --fill-on-rgb: 25, 60, 53;
+  --pane: var(--fill-slab);
+  --pane-edge: rgba(25, 60, 53, 0.08);
+  --pane-thumb: rgba(25, 60, 53, 0.07);
+  --inlay: rgba(255, 255, 255, 0.55);
+  --inlay-hi: rgba(25, 60, 53, 0.09);
+  --elev-rgb: 255, 255, 255;
+  --glass-rgb: 255, 255, 255;
+  --shadow-rgb: 25, 60, 53;
+  --wash: 0.06;
+  --pick: #806399;
+  --signal: #705286;
+  --focus: #705286;
+  --ok: #456645;
+  --ember: #944d38;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #102822;
+  --board: #193c35;
+  --card: #132e27;
+  --surface: #18372e;
+  --surface-2: #213f35;
+  --surface-3: #2d4c3e;
+  --ink: #fffefa;
+  --ink-rgb: 255, 255, 255;
+  --ink-2: #b4b4b4;
+  --ink-3: #9a9a9a;
+  --ink-4: #828282;
+  --ink-5: #6b6b6b;
+  --on-ink: #102822;
+  --on-ink-rgb: 0, 0, 0;
+  --slab: #193c35;
+  --on-slab: #fffefa;
+  --slab-dark: #262626;
+  --fill-slab: #262626;
+  --fill-on: #fffefa;
+  --fill-on-rgb: 255, 255, 255;
+  --pane-edge: rgba(255, 255, 255, 0.08);
+  --pane-thumb: rgba(255, 255, 255, 0.07);
+  --inlay: rgba(255, 255, 255, 0.1);
+  --inlay-hi: rgba(255, 255, 255, 0.09);
+  --elev-rgb: 32, 32, 32;
+  --shadow-rgb: 0, 0, 0;
+  --wash: 0.09;
+  --pick: #3aa9ff;
+  --ok: #34d17a;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #102822;
+    --board: #193c35;
+    --card: #132e27;
+    --surface: #18372e;
+    --surface-2: #213f35;
+    --surface-3: #2d4c3e;
+    --ink: #fffefa;
+    --ink-rgb: 255, 255, 255;
+    --ink-2: #b4b4b4;
+    --ink-3: #9a9a9a;
+    --ink-4: #828282;
+    --ink-5: #6b6b6b;
+    --on-ink: #102822;
+    --on-ink-rgb: 0, 0, 0;
+    --slab: #193c35;
+    --on-slab: #fffefa;
+    --slab-dark: #262626;
+    --fill-slab: #262626;
+    --fill-on: #fffefa;
+    --fill-on-rgb: 255, 255, 255;
+    --pane-edge: rgba(255, 255, 255, 0.08);
+    --pane-thumb: rgba(255, 255, 255, 0.07);
+    --inlay: rgba(255, 255, 255, 0.1);
+    --inlay-hi: rgba(255, 255, 255, 0.09);
+    --elev-rgb: 32, 32, 32;
+    --shadow-rgb: 0, 0, 0;
+    --wash: 0.09;
+    --pick: #3aa9ff;
+    --ok: #34d17a;
+    color-scheme: dark;
+  }
+}

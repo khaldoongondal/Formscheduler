@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Jardin publisher asset review</title><style>body{font:16px system-ui;background:#f5f5ed;color:#193c35}iframe{width:560px;height:480px;border:1px solid #acbd93}</style><h1>Publisher asset review</h1><output>Preparing catalog</output><div id="stage"></div><script type="module">
+const sources={BoardUI:"boardui",Bencho:"bencho","Beautiful UI":"beautiful"};
+const catalog=await (await fetch("publisher-catalog.json")).json();
+const canvas=document.createElement("canvas");canvas.width=canvas.height=1;const ctx=canvas.getContext("2d",{willReadFrequently:true}),colors=new Map();
+function paint(s){if(!s||s==="none"||s==="transparent"||s==="rgba(0, 0, 0, 0)")return "";if(colors.has(s))return colors.get(s);ctx.clearRect(0,0,1,1);ctx.fillStyle=s;ctx.fillRect(0,0,1,1);const a=ctx.getImageData(0,0,1,1).data;const v=a[3]?Array.from(a).map(x=>x.toString(16).padStart(2,"0")).join(""):"";colors.set(s,v);return v}
+function snap(frame){
+ const doc=frame.contentDocument,win=frame.contentWindow,root=doc.getElementById("root"),layers=[];if(!root)return layers;
+ function walk(el){if(layers.length>=220)return;const s=win.getComputedStyle(el),r=el.getBoundingClientRect();if(s.display==="none"||s.visibility==="hidden"||+s.opacity===0||el.tagName==="SCRIPT"||r.right<=0||r.bottom<=0||r.left>=560||r.top>=480)return;
+ const xy={x:Math.max(0,Math.round(r.x)),y:Math.max(0,Math.round(r.y)),w:Math.max(1,Math.min(560,Math.round(r.width))),h:Math.max(1,Math.min(480,Math.round(r.height)))};
+ if(el.tagName.toLowerCase()==="svg"){const v=el.cloneNode(true);const src=[el,...el.querySelectorAll("*")],dst=[v,...v.querySelectorAll("*")];src.forEach((node,i)=>{const st=win.getComputedStyle(node);for(const k of ["fill","stroke","color","stroke-width"]){let val=st.getPropertyValue(k);if(val&&val!=="none"&&!val.includes("url(")&&!val.includes("var("))dst[i].setAttribute(k,val)}});v.setAttribute("width",String(xy.w));v.setAttribute("height",String(xy.h));const svg=new XMLSerializer().serializeToString(v);if(svg.length<9000)layers.push({...xy,t:"svg",svg});return}
+ if(el.tagName==="IMG" && el.complete && el.naturalWidth){const src=el.currentSrc;if(src.startsWith("data:image/svg+xml,")){const svg=decodeURIComponent(src.substring(src.indexOf(",")+1));if(svg.length<18000)layers.push({...xy,t:"svg",svg});}else{layers.push({...xy,t:"art",name:el.alt||"Illustration",src:src.split("/").pop().split("?")[0].slice(0,80)})}}
+ if(el.tagName==="CANVAS" && xy.w>4&&xy.h>4){try{const sample=document.createElement("canvas");sample.width=36;sample.height=24;const painter=sample.getContext("2d");painter.drawImage(el,0,0,36,24);const pix=painter.getImageData(0,0,36,24).data;const paths={};for(let j=0;j<864;j++){const n=j*4;if(pix[n+3]<36)continue;const color=Array.from(pix.slice(n,n+3)).map(v=>Math.min(255,Math.round(v/32)*32).toString(16).padStart(2,"0")).join("");paths[color]=(paths[color]||"")+"M"+j%36+" "+Math.floor(j/36)+"h1v1h-1z"}const svg='<svg xmlns="http://www.w3.org/2000/svg" width="36" height="24">'+Object.entries(paths).map(([c,d])=>'<path fill="#'+c+'" d="'+d+'"/>').join("")+'</svg>';if(Object.keys(paths).length)layers.push({...xy,t:"svg",svg})}catch{}}
+ const fill=paint(s.backgroundColor),border=parseFloat(s.borderTopWidth)>0?paint(s.borderTopColor):"";
+ if(el!==root&&r.width>1&&r.height>1&&(fill||border))layers.push({...xy,t:"box",fill,border,r:Math.min(100,parseFloat(s.borderTopLeftRadius)||0)});
+ for(const child of el.childNodes){if(child.nodeType===1){walk(child);continue}if(child.nodeType!==3||!child.textContent.trim())continue;const range=doc.createRange();range.selectNodeContents(child);const b=range.getBoundingClientRect();if(b.width&&b.height&&b.x<560&&b.y<480&&b.right>0&&b.bottom>0)layers.push({t:"text",x:Math.max(0,Math.round(b.x)),y:Math.max(0,Math.round(b.y)),w:Math.min(560,Math.ceil(b.width)+3),h:Math.ceil(b.height),text:child.textContent.trim().slice(0,280),size:parseFloat(s.fontSize)||14,fill:paint(s.color),display:s.fontFamily.includes("Instrument Serif")})}
+ if(["INPUT","TEXTAREA"].includes(el.tagName)&&el.placeholder)layers.push({...xy,t:"text",text:el.placeholder,size:14,fill:"647767ff"});
+ }
+ walk(root);for(const child of doc.body.children){if(child!==root && !["SCRIPT","STYLE"].includes(child.tagName))walk(child)}return layers
+}
+const filter=new URLSearchParams(location.search).get("only");
+for(const [i,asset] of catalog.entries()){
+ const dir=sources[asset.publisher],key=dir+"-"+asset.slug;if(filter&&!key.includes(filter))continue;
+ document.querySelector("output").textContent=(i+1)+" / "+catalog.length+" · "+asset.name;
+ const frame=document.createElement("iframe");const loaded=new Promise(ok=>frame.onload=ok);frame.src="collections/"+dir+"/index.html#"+asset.slug;document.getElementById("stage").replaceChildren(frame);await loaded;await Promise.race([frame.contentDocument.fonts.ready,new Promise(ok=>setTimeout(ok,800))]);await new Promise(ok=>setTimeout(ok,950));const layers=snap(frame);
+ await fetch("/review",{method:"POST",body:JSON.stringify({key,publisher:asset.publisher,name:asset.name,layers})});
+}
+document.querySelector("output").textContent="Review complete";
+</script>
