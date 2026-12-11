@@ -23,6 +23,7 @@ import { startBrowserTracking } from "@/components/booking/browser-tracking";
 import { forgetGaClientId } from "@/lib/tracking/attribution";
 import { postMetaEvents, rememberFbclidSeenAt, type BrowserMetaEvent } from "@/components/booking/meta-bridge";
 import { PhoneInput } from "@/components/booking/phone-input";
+import { isSafeHttpUrl } from "@/lib/security/safe-url";
 import { CalendlyInline } from "@/components/booking/calendly-inline";
 import {
   PREVIEW_COPY,
@@ -231,6 +232,8 @@ function formatCalendarMonth(date: Date) {
 }
 
 function redirectAfterBooking(redirectUrl: string) {
+  // A stored value that is not plain http(s) (for example javascript:) is never navigated to or posted.
+  if (!isSafeHttpUrl(redirectUrl)) return;
   const redirectMessage = { type: "leadder:redirect", url: redirectUrl };
 
   try {

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { defaultFormAppearance } from "@/lib/booking/appearance";
 import { databaseIdSchema, urlStringSchema } from "@/lib/validation/fields";
+import { isSafeHttpUrl } from "@/lib/security/safe-url";
 import { browserTrackingSettingsSchema } from "@/lib/tracking/settings";
 import type { Json } from "@/lib/types/database";
 import {
@@ -49,10 +50,7 @@ const funnelSchema = z.object({
   show_intro_headline: z.boolean(),
   show_intro_description: z.boolean(),
   redirect_url: urlStringSchema
-    .refine(
-      (url) => url.startsWith("http://") || url.startsWith("https://"),
-      "Redirect URL must start with http:// or https://."
-    )
+    .refine(isSafeHttpUrl, "Redirect URL must start with http:// or https://.")
     .optional(),
   ghl_connection_id: databaseIdSchema.optional().or(z.literal("")),
   calendar_id: z.string().optional(),

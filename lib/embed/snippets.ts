@@ -50,7 +50,9 @@ function buildParentRedirectListener(embedUrl: string) {
     if (event.origin !== leadderOrigin) return;
     var data = event.data || {};
     if (data.type === "leadder:redirect" && typeof data.url === "string") {
-      window.location.href = data.url;
+      var target;
+      try { target = new URL(data.url); } catch (e) { return; }
+      if (target.protocol === "http:" || target.protocol === "https:") window.location.href = target.href;
     }
   });
 })();
@@ -163,7 +165,9 @@ function buildGhlSafeIframeSnippet(embedUrl: string) {
     if (event.origin !== leadderOrigin) return;
     var data = event.data || {};
     if (data.type === \`leadder:redirect\` && typeof data.url === \`string\`) {
-      window.location.href = data.url;
+      var target;
+      try { target = new URL(data.url); } catch (e) { return; }
+      if (target.protocol === \`http:\` || target.protocol === \`https:\`) window.location.href = target.href;
     }
   });
 
