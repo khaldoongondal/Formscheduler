@@ -116,6 +116,7 @@ export default async function PlanPage({
       {actionSuccess ? <ActionSuccess message={actionSuccess} /> : null}
 
       <PlanUsage
+        layout="row"
         state={summary.state}
         plan={summary.plan}
         usage={summary.usage}

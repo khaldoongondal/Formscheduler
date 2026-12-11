@@ -67,6 +67,23 @@ export function FormPreviewPanel({
   const [open, setOpen] = useState(forceOpen);
   const [nonce, setNonce] = useState(0);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+
+  // Marks the section index link for the section in view, so the sticky index works like tabs.
+  useEffect(() => {
+    const links = Array.from(toolbarRef.current?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? []);
+    const sections = links.map((link) => document.getElementById(link.hash.slice(1))).filter((el): el is HTMLElement => !!el);
+    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+    const mark = (id: string) => links.forEach((link) => {
+      if (link.hash === `#${id}`) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+    });
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) mark(visible.target.id);
+    }, { rootMargin: "-140px 0px -60% 0px" });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (forceOpen) return;
@@ -132,13 +149,13 @@ export function FormPreviewPanel({
   // forms (typed but unsaved values stay).
   return (
     <div className="space-y-8">
-      <div className="workspace-builder-toolbar">{navigation}{toggleButton}</div>
+      <div ref={toolbarRef} className="workspace-builder-toolbar is-sticky">{navigation}{toggleButton}</div>
       <div className={open ? "grid gap-8 xl:grid-cols-[minmax(0,1fr)_420px] xl:items-start" : ""}>
         {open ? (
         <aside
           id="form-preview-panel"
           aria-label={PREVIEW_COPY.title}
-          className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 xl:sticky xl:top-24 xl:order-2"
+          className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 xl:sticky xl:top-36 xl:order-2"
         >
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-slate-950">{PREVIEW_COPY.title}</h2>

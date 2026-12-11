@@ -10,19 +10,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const BADGE_STYLES: Record<ConnectionStatus, { label: string; className: string }> = {
-  connected: { label: CONNECTIONS_COPY.badgeConnected, className: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
-  needs_attention: { label: CONNECTIONS_COPY.badgeNeedsAttention, className: "bg-amber-50 text-amber-800 ring-amber-200" },
-  disabled: { label: CONNECTIONS_COPY.badgeDisabled, className: "bg-slate-100 text-slate-600 ring-slate-200" }
+const BADGES: Record<ConnectionStatus, { label: string; tone: "good" | "warn" | "neutral" }> = {
+  connected: { label: CONNECTIONS_COPY.badgeConnected, tone: "good" },
+  needs_attention: { label: CONNECTIONS_COPY.badgeNeedsAttention, tone: "warn" },
+  disabled: { label: CONNECTIONS_COPY.badgeDisabled, tone: "neutral" }
 };
 
+/** Same chip as the rest of the workspace (workspace.css .workspace-chip): colour carries the state. */
 export function ConnectionStatusBadge({ status }: { status: ConnectionStatus }) {
-  const style = BADGE_STYLES[status] ?? BADGE_STYLES.disabled;
-  return (
-    <span className={`inline-flex items-center rounded-md px-2 py-1 text-xs font-semibold ring-1 ${style.className}`}>
-      {style.label}
-    </span>
-  );
+  const badge = BADGES[status] ?? BADGES.disabled;
+  return <span className="workspace-chip" data-tone={badge.tone}>{badge.label}</span>;
 }
 
 /** Summary card for a calendar or CRM connection other than GoHighLevel. No secrets reach this component. */
