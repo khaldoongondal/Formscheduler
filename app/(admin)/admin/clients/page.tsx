@@ -3,6 +3,7 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 import { dismissReportAction, sendLifecycleTestAction, takeDownFormAction } from "@/app/(admin)/admin/clients/actions";
 import { OwnerNotices, PlanPill, ownerInputClass } from "@/app/(admin)/admin/clients/notices";
 import { requirePlatformOwner } from "@/lib/auth/owner-server";
+import { pendingScalingReviews } from "@/lib/billing/grants";
 import { getMissingSupabaseAdminEnv } from "@/lib/env";
 import {
   defaultTakedownReason,
@@ -58,12 +59,13 @@ export default async function ClientsPage({
     );
   }
 
-  const [clients, reports, activationRows, pendingSignups, lifecycleStatus] = await Promise.all([
+  const [clients, reports, activationRows, pendingSignups, lifecycleStatus, pendingReviews] = await Promise.all([
     listClients(),
     listOpenReports(),
     listActivationRows(),
     listPendingSignupDates(),
-    getLifecycleStatus()
+    getLifecycleStatus(),
+    pendingScalingReviews()
   ]);
   const query = searchParams ? await searchParams : {};
   const period = parsePeriod(query.period);
@@ -97,6 +99,18 @@ export default async function ClientsPage({
 
       <section id="client-directory" className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-950">Clients ({clients.length})</h2>
+        {pendingReviews.length > 0 ? (
+          <details className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
+            <summary className="cursor-pointer font-medium">Review existing Scaling access</summary>
+            <ul className="mt-2 space-y-1">
+              {pendingReviews.map(id => (
+                <li key={id}><Link className="underline" href={`/admin/clients/${id}`}>
+                  {clients.find(client => client.tenantId === id)?.tenantName || "Review client"}
+                </Link></li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
         {clients.length === 0 ? (
           <p className="rounded-lg border border-slate-200 bg-white px-4 py-6 text-sm text-slate-600">No accounts yet.</p>
         ) : (

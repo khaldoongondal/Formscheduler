@@ -13,6 +13,7 @@ import { hitRateLimit } from "@/lib/security/rate-limit";
 import { ownerBadgeSchema, ownerPlanSchema, planChangeParams, type PlanChangeCounts } from "@/lib/owner/format";
 import {
   restoreForm,
+  reviewLegacyScaling,
   restoreTenant,
   resolveReport,
   setTenantBadge,
@@ -72,6 +73,16 @@ export async function setClientPlanAction(formData: FormData) {
   await runOwnerAction(formData, "plan", async (actor) => {
     const plan = ownerPlanSchema.parse(field(formData, "plan"));
     return setTenantPlan(actor, field(formData, "tenant_id"), plan);
+  });
+}
+
+export async function reviewScalingGrantAction(formData: FormData) {
+  await runOwnerAction(formData, "grant-reviewed", async (actor) => {
+    const resolution = field(formData, "resolution");
+    if (resolution !== "agency" && resolution !== "complimentary" && resolution !== "end") {
+      throw new Error("Choose how to resolve this grant.");
+    }
+    return reviewLegacyScaling(actor, field(formData, "tenant_id"), resolution);
   });
 }
 

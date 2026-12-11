@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: commonSecurityHeaders },
+      {
+        source: "/admin/plan/upgrade",
+        headers: [{ key: "Permissions-Policy", value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://cdn.whop.com")' }]
+      },
       // Everything except /embed/* and /preview/* refuses to be framed. Embed
       // snippets use /embed/* (iframe) or window.open (popup), so they keep working.
       {

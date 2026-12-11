@@ -76,6 +76,24 @@ export type PlanLinkEnv = {
   NODE_ENV?: string;
 };
 
+/** A Whop subscription can be managed while new checkouts are paused.
+ * Older installations can still use their own external billing portal or contact email.
+ */
+export function showPlanBilling(
+  portalUrl: string | null,
+  grants: readonly string[] | null,
+  role: string,
+  whopInstalled: boolean
+): boolean {
+  if (grants === null && !whopInstalled) return true; // The original schema has no grant records.
+  const host = portalUrl ? new URL(portalUrl).hostname : "";
+  const whopPortal = host === "whop.com" || host.endsWith(".whop.com");
+  if (grants?.includes("whop")) return role === "owner";
+  if (whopPortal || (!portalUrl && whopInstalled)) return false;
+  // A complimentary grant is new to FormBook and has no billing relationship of its own.
+  return !(grants?.length === 1 && grants[0] === "complimentary");
+}
+
 /**
  * The Plan page links from env values (pass process.env). http://localhost is
  * accepted only outside production. Each link is null when unset or invalid;

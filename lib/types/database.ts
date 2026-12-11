@@ -1,4 +1,5 @@
 import type { BrowserTrackingSettings } from "@/lib/tracking/settings";
+import type { WhopClaimEventRpc, WhopFinishEventRpc, WhopRecordEventRpc } from "@/lib/whop/webhook-storage";
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
@@ -76,6 +77,14 @@ export interface TenantPlanChange {
   ended_split_tests: number;
   details: Json;
   created_at: string;
+}
+
+export interface TenantScalingGrant {
+  tenant_id: string;
+  source: "agency" | "complimentary" | "legacy" | "whop";
+  grant_key: string;
+  active: boolean;
+  updated_at: string;
 }
 
 /** Onboarding steps without another trace and the two dismissals (migration 0033). */
@@ -717,6 +726,12 @@ export interface Database {
   public: {
     Tables: {
       tenants: Table<Tenant>;
+      whop_checkout_bindings: Table<{
+        id: string; tenant_id: string; owner_user_id: string; owner_email: string; account_ref: string;
+        environment: string; seller_account_id: string; variant_id: string; return_url: string; tab_id: string;
+        configuration_id: string | null; payment_id: string | null; payment_status: "paid" | "failed" | null;
+        open: boolean; created_at: string; lease_expires_at: string;
+      }>;
       tenant_members: Table<TenantMember>;
       ghl_connections: Table<GhlConnection>;
       funnels: Table<Funnel>;
@@ -740,6 +755,7 @@ export interface Database {
       connections: Table<Connection>;
       crm_event_deliveries: Table<CrmEventDelivery>;
       tenant_plan_changes: Table<TenantPlanChange>;
+      tenant_scaling_grants: Table<TenantScalingGrant>;
       tenant_onboarding: Table<TenantOnboarding>;
       lifecycle_event_deliveries: Table<LifecycleEventDelivery>;
     };
@@ -748,6 +764,14 @@ export interface Database {
       rate_limit_hit: {
         Args: { p_bucket_key: string; p_window_seconds: number };
         Returns: number;
+      };
+      reserve_whop_checkout: {
+        Args: { p_tenant_id: string; p_user_id: string; p_environment: string; p_tab_id: string; p_seller: string; p_variant: string; p_return_url: string };
+        Returns: string;
+      };
+      attach_whop_checkout: {
+        Args: { p_binding: string; p_configuration: string };
+        Returns: boolean;
       };
       rate_limit_hit_capped: {
         Args: { p_bucket_key: string; p_window_seconds: number; p_limit: number };
@@ -855,6 +879,9 @@ export interface Database {
         Args: { p_tenant_id: string; p_test_id: string; p_funnel_ids: string[] };
         Returns: undefined;
       };
+      record_whop_event: WhopRecordEventRpc;
+      claim_whop_event: WhopClaimEventRpc;
+      finish_whop_event: WhopFinishEventRpc;
       apply_tenant_plan_change: {
         Args: {
           p_tenant_id: string;
@@ -870,6 +897,18 @@ export interface Database {
           p_actor: string | null;
           p_note: string | null;
         };
+        Returns: Json;
+      };
+      set_scaling_grant: {
+        Args: { p_tenant_id: string; p_source: TenantScalingGrant["source"]; p_active: boolean; p_actor: string; p_restorable_form_ids?: string[] | null; p_grant_key?: string };
+        Returns: Json;
+      };
+      review_legacy_scaling: {
+        Args: { p_tenant_id: string; p_resolution: "agency" | "complimentary" | "end"; p_actor: string; p_restorable_form_ids: string[] | null };
+        Returns: Json;
+      };
+      reconcile_scaling_grants: {
+        Args: { p_tenant_id: string; p_origin: "owner" | "provision"; p_actor: string; p_restorable_form_ids: string[] | null; p_restore: boolean };
         Returns: Json;
       };
       swap_frozen_form: {

@@ -145,6 +145,11 @@ export async function readyFrozenFormIds(tenantId: string, forms: FormActivity[]
   return ready;
 }
 
+export async function getRestorableFormIds(tenantId: string): Promise<string[]> {
+  const forms = await loadFormActivity(tenantId);
+  return rankRestorableForms(forms, await readyFrozenFormIds(tenantId, forms));
+}
+
 async function readPlanFields(tenantId: string): Promise<TenantPlanFields> {
   const supabase = createServiceClient();
   const { data, error } = await supabase

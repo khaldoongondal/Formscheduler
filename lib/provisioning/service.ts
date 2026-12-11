@@ -1,6 +1,7 @@
 import { PublicError } from "@/lib/api/responses";
 import { findUserIdByEmail } from "@/lib/auth/users";
 import { normalizeAccountRef } from "@/lib/billing/account-ref";
+import { applyGrantRequest } from "@/lib/billing/grants";
 import { applyPlanChange, type AppliedPlanChange } from "@/lib/billing/plan-change-service";
 import { parsePlanState, type PlanState } from "@/lib/billing/plans";
 import { resolveProvisionPlanChange } from "@/lib/provisioning/plan-change";
@@ -228,6 +229,16 @@ async function applyProvisionPlan(
   tenantId: string,
   requested: PlanState
 ): Promise<{ plan: PlanState; planChange: ProvisionPlanChangeSummary | null }> {
+  if (requested !== "suspended") {
+    const granted = await applyGrantRequest(tenantId, PROVISION_ACTOR, {
+      kind: "set", source: "agency", active: requested === "scaling"
+    });
+    if (granted) {
+      const { historyId: _historyId, ...summary } = granted;
+      void _historyId;
+      return { plan: granted.to, planChange: granted.changed ? summary : null };
+    }
+  }
   let resultingPlan: PlanState = requested;
   let keptOwnerSuspension = false;
   const applied = await applyPlanChange({

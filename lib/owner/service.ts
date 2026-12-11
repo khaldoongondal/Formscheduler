@@ -1,5 +1,6 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { normalizeAccountRef } from "@/lib/billing/account-ref";
+import { applyGrantRequest, type LegacyResolution } from "@/lib/billing/grants";
 import type { FormActivity, PixelActivity } from "@/lib/billing/freeze";
 import {
   applyPlanChange,
@@ -269,8 +270,23 @@ export async function setTenantPlan(actor: string, tenantIdInput: string, planIn
     return suspendTenant(actor, tenantId);
   }
 
-  const change = await ownerChange(actor, tenantId, { kind: "set", plan }, null);
-  await writeAudit(actor, "set_plan", "tenant", tenantId, { from: change.from, to: plan, ...changeDetails(change) });
+  const granted = await applyGrantRequest(tenantId, actor, {
+    kind: "set", source: "complimentary", active: plan === "scaling"
+  });
+  const change = granted ?? await ownerChange(actor, tenantId, { kind: "set", plan }, null);
+  await writeAudit(actor, "set_plan", "tenant", tenantId, {
+    from: change.from, to: change.to, ...(granted ? { complimentary: plan === "scaling" } : {}), ...changeDetails(change)
+  });
+  return change;
+}
+
+export async function reviewLegacyScaling(actor: string, tenantIdInput: string, resolution: LegacyResolution) {
+  const tenantId = ownerUuidSchema.parse(tenantIdInput);
+  const change = await applyGrantRequest(tenantId, actor, { kind: "review", resolution });
+  if (!change) throw new Error("Scaling grant review is not available yet.");
+  await writeAudit(actor, "set_plan", "tenant", tenantId, {
+    from: change.from, to: change.to, legacy_resolution: resolution, ...changeDetails(change)
+  });
   return change;
 }
 
@@ -294,22 +310,25 @@ export async function suspendTenant(actor: string, tenantIdInput: string, reason
 
   const resolution = resolveOwnerPlanChange(current, { kind: "suspend", reason }, new Date().toISOString());
   if (resolution.reasonOnly) {
-    // Already suspended: keep the saved plan and the original date, update the reason (no history row).
+    // A concurrent restore must not leave an active account with suspension fields.
     const supabase = createServiceClient();
-    const { error } = await supabase.from("tenants").update(resolution.update ?? {}).eq("id", tenantId);
+    const { data, error } = await supabase.from("tenants").update(resolution.update ?? {})
+      .eq("id", tenantId).eq("plan", "suspended").select("id").maybeSingle();
     if (error) throw new Error(error.message);
-    await writeAudit(actor, "suspend", "tenant", tenantId, { from: current.plan, reason });
-    return {
-      changed: false,
-      historyId: null,
-      from: "suspended",
-      to: "suspended",
-      frozenForms: 0,
-      frozenPixels: 0,
-      restoredForms: 0,
-      restoredPixels: 0,
-      endedSplitTests: 0
-    };
+    if (data) {
+      await writeAudit(actor, "suspend", "tenant", tenantId, { from: current.plan, reason });
+      return {
+        changed: false,
+        historyId: null,
+        from: "suspended",
+        to: "suspended",
+        frozenForms: 0,
+        frozenPixels: 0,
+        restoredForms: 0,
+        restoredPixels: 0,
+        endedSplitTests: 0
+      };
+    }
   }
 
   const change = await ownerChange(actor, tenantId, { kind: "suspend", reason }, reason);
@@ -319,7 +338,8 @@ export async function suspendTenant(actor: string, tenantIdInput: string, reason
 
 export async function restoreTenant(actor: string, tenantIdInput: string): Promise<AppliedPlanChange> {
   const tenantId = ownerUuidSchema.parse(tenantIdInput);
-  const change = await ownerChange(actor, tenantId, { kind: "restore" }, null);
+  const change = await applyGrantRequest(tenantId, actor, { kind: "restore" })
+    ?? await ownerChange(actor, tenantId, { kind: "restore" }, null);
   await writeAudit(actor, "restore", "tenant", tenantId, { to: change.to, ...changeDetails(change) });
   return change;
 }

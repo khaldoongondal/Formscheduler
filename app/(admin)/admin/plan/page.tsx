@@ -11,8 +11,9 @@ import { PlanUsage } from "@/components/admin/plan-usage";
 import { SetupRequired } from "@/components/setup/setup-required";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getAdminTenantId } from "@/lib/auth/tenant";
-import { planLinks } from "@/lib/billing/account-ref";
+import { getAdminTenantContext } from "@/lib/auth/tenant";
+import { planLinks, showPlanBilling } from "@/lib/billing/account-ref";
+import { listScalingGrants } from "@/lib/billing/grants";
 import {
   FREEZE_COPY,
   canReactivateForm,
@@ -35,6 +36,8 @@ import { SUSPENDED_MESSAGE } from "@/lib/billing/plans";
 import { getMissingSupabaseAdminEnv } from "@/lib/env";
 import { SETUP_CALL_COPY } from "@/lib/onboarding/checklist";
 import { getSetupCallUrl } from "@/lib/onboarding/service";
+import { getWhopConfig, getWhopReceiverConfig, planUpgradeHref, WHOP_UPGRADE_PATH } from "@/lib/whop/config";
+import { SCALING_PRICE } from "@/lib/whop/checkout";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +67,7 @@ export default async function PlanPage({
     );
   }
 
-  const tenantId = await getAdminTenantId();
+  const { tenantId, role } = await getAdminTenantContext();
   const query = searchParams ? await searchParams : {};
   const actionError = typeof query.error === "string" ? query.error : null;
   const actionSuccess = typeof query.saved === "string" ? SAVED_MESSAGES[query.saved] ?? null : null;
@@ -76,14 +79,20 @@ export default async function PlanPage({
   ]);
   const frozenForms = forms.filter(isFrozenForm);
   const frozenPixels = pixels.filter((pixel) => Boolean(pixel.frozenAt));
-  const [readyIds, slugs] = await Promise.all([
+  const anyFrozen = frozenForms.length > 0 || frozenPixels.length > 0;
+  const [readyIds, slugs, grants] = await Promise.all([
     readyFrozenFormIds(tenantId, forms),
     loadFormSlugs(
       tenantId,
       frozenForms.map((form) => form.id)
-    )
+    ),
+    summary.state === "scaling" || (summary.state === "free" && anyFrozen) ? listScalingGrants(tenantId) : null
   ]);
-  const { upgradeUrl, billingPortalUrl } = planLinks(process.env, summary.accountRef);
+  const links = planLinks(process.env, summary.accountRef);
+  const whopConfigured = Boolean(getWhopConfig());
+  const upgradeUrl = planUpgradeHref(whopConfigured, role, links.upgradeUrl);
+  const showBilling = showPlanBilling(links.billingPortalUrl, grants, role, Boolean(getWhopReceiverConfig()));
+  const billingPortalUrl = showBilling ? links.billingPortalUrl : null;
   const setupCallUrl = getSetupCallUrl();
 
   const header = (
@@ -107,7 +116,6 @@ export default async function PlanPage({
   }
 
   const isFree = summary.state === "free";
-  const anyFrozen = frozenForms.length > 0 || frozenPixels.length > 0;
 
   return (
     <div className="space-y-8">
@@ -124,7 +132,8 @@ export default async function PlanPage({
         frozenPixels={summary.frozen.pixels}
       />
 
-      {isFree ? <UpgradeCard upgradeUrl={upgradeUrl} /> : <BillingCard billingPortalUrl={billingPortalUrl} />}
+      {isFree && <UpgradeCard upgradeUrl={upgradeUrl} ownerOnly={whopConfigured && role !== "owner"} />}
+      {!isFree && showBilling && <BillingCard billingPortalUrl={billingPortalUrl} />}
 
       {setupCallUrl ? (
         <p className="text-sm">
@@ -158,6 +167,9 @@ export default async function PlanPage({
 }
 
 function UpgradeButton({ href }: { href: string }) {
+  if (href === WHOP_UPGRADE_PATH) {
+    return <Button asChild><Link href={href}>{PLAN_COPY.upgradeButton}</Link></Button>;
+  }
   return (
     <Button asChild>
       <a href={href} target="_blank" rel="noopener noreferrer">
@@ -191,14 +203,16 @@ function EmailLine({ lead }: { lead: string }) {
   );
 }
 
-function UpgradeCard({ upgradeUrl }: { upgradeUrl: string | null }) {
+function UpgradeCard({ upgradeUrl, ownerOnly }: { upgradeUrl: string | null; ownerOnly: boolean }) {
   return (
     <Card>
       <CardHeader>
         <CardTitle>{PLAN_COPY.upgradeTitle}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-sm leading-6 text-slate-700">{PLAN_COPY.upgradePrice}</p>
+        <p className="text-sm leading-6 text-slate-700">
+          {upgradeUrl === WHOP_UPGRADE_PATH || ownerOnly ? SCALING_PRICE + " per month." : PLAN_COPY.upgradePrice}
+        </p>
         <div>
           <h2 className="text-sm font-semibold text-slate-950">{PLAN_COPY.addsHeading}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">
@@ -210,8 +224,12 @@ function UpgradeCard({ upgradeUrl }: { upgradeUrl: string | null }) {
         {upgradeUrl ? (
           <div className="space-y-2">
             <UpgradeButton href={upgradeUrl} />
-            <p className="max-w-2xl text-sm leading-6 text-slate-600">{PLAN_COPY.upgradeNote}</p>
+            <p className="max-w-2xl text-sm leading-6 text-slate-600">
+              {upgradeUrl === WHOP_UPGRADE_PATH ? "Pay on FormBook. Your plan changes once Whop confirms the payment." : PLAN_COPY.upgradeNote}
+            </p>
           </div>
+        ) : ownerOnly ? (
+          <p className="text-sm text-slate-600">Ask your account owner to upgrade to Scaling.</p>
         ) : (
           <EmailLine lead={PLAN_COPY.upgradeByEmail} />
         )}

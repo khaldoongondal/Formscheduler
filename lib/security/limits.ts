@@ -7,6 +7,7 @@ export const IP_LIMITS = {
   // Calendly booking confirmations: the browser fast path and Calendly's signed webhook.
   "booking-confirm": { limit: 10, windowSeconds: 60 },
   "calendly-webhook": { limit: 600, windowSeconds: 60 },
+  "whop-invalid": { limit: 60, windowSeconds: 60 },
   "lead-sessions": { limit: 10, windowSeconds: 60 },
   "lead-answers": { limit: 60, windowSeconds: 60 },
   "lead-abandon": { limit: 20, windowSeconds: 60 },

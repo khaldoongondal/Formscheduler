@@ -5,6 +5,7 @@ import { planChangeNotice, planStateLabel, type PlanChangeCounts } from "@/lib/o
 
 const SAVED_MESSAGES: Record<string, string> = {
   plan: "Plan saved.",
+  "grant-reviewed": "Scaling access reviewed.",
   badge: "Badge setting saved.",
   suspended: "Account suspended.",
   restored: "Account restored.",
@@ -25,7 +26,7 @@ export function OwnerNotices({
   counts?: PlanChangeCounts;
 }) {
   const baseMessage = saved ? SAVED_MESSAGES[saved] : undefined;
-  const countLines = baseMessage && counts && (saved === "plan" || saved === "suspended" || saved === "restored")
+  const countLines = baseMessage && counts && (saved === "plan" || saved === "grant-reviewed" || saved === "suspended" || saved === "restored")
     ? planChangeNotice(counts)
     : [];
   const savedMessage = baseMessage ? [baseMessage, ...countLines].join(" ") : undefined;

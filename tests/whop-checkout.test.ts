@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { buildUpgradeUrl } from "@/lib/billing/account-ref";
+import { checkoutReturnState, checkoutReturnUrl } from "@/lib/whop/checkout";
+import { verifyCheckoutConfiguration } from "@/lib/whop/client";
+import { getWhopConfig, getWhopReceiverConfig, planUpgradeHref, WHOP_UPGRADE_PATH, type WhopConfig } from "@/lib/whop/config";
+
+const env = {
+  FORMBOOK_WHOP_ENABLED: "true", WHOP_API_KEY: "fixture", WHOP_WEBHOOK_SECRET: "fixture",
+  WHOP_ACCOUNT_ID: "biz_Example", WHOP_SCALING_PLAN_ID: "plan_Example", WHOP_ENVIRONMENT: "sandbox", VERCEL_ENV: "preview"
+};
+const config = getWhopConfig(env) as WhopConfig;
+
+describe("Whop checkout", () => {
+  it("preserves the legacy external ref URL when incomplete or switched off", () => {
+    const ref = "fba_" + "1".repeat(24);
+    const legacy = buildUpgradeUrl("https://billing.example/start?source=plan", ref);
+    for (const [key] of Object.entries(env).filter(([key]) => key !== "VERCEL_ENV")) {
+      assert.equal(getWhopConfig({ ...env, [key]: "" }), null);
+    }
+    assert.equal(getWhopConfig({ ...env, FORMBOOK_WHOP_ENABLED: "false" }), null);
+    assert.equal(planUpgradeHref(false, "owner", legacy), "https://billing.example/start?source=plan&ref=" + ref);
+    assert.equal(planUpgradeHref(false, "member", legacy), legacy);
+    assert.equal(planUpgradeHref(true, "admin", legacy), null);
+    assert.equal(planUpgradeHref(true, "owner", legacy), WHOP_UPGRADE_PATH);
+  });
+
+  it("keeps verification available when disabled and refuses environment mixups", () => {
+    assert.equal(getWhopReceiverConfig({ ...env, FORMBOOK_WHOP_ENABLED: "" })?.planId, env.WHOP_SCALING_PLAN_ID);
+    assert.equal(getWhopReceiverConfig({ ...env, VERCEL_ENV: "production" }), null);
+    assert.equal(getWhopConfig({ ...env, WHOP_ENVIRONMENT: "production" }), null);
+  });
+
+  it("binds only the correct seller, monthly base offer and variant", () => {
+    const variant = { id: env.WHOP_SCALING_PLAN_ID, currency: "usd", billing_type: "renewal", billing_period: 30,
+      initial_price: 0, renewal_price: 14.47, trial_period_days: null, release_method: "buy_now" };
+    const response = { id: "ch_Example", account_id: env.WHOP_ACCOUNT_ID, mode: "payment", variant };
+    assert.equal(verifyCheckoutConfiguration(response, config), response.id);
+    for (const change of [{ initial_price: 14.47 }, { renewal_price: 15 }, { billing_period: 365 }, { currency: "cad" },
+      { trial_period_days: 7 }, { id: "plan_Other" }, { billing_type: "one_time" }]) {
+      assert.throws(() => verifyCheckoutConfiguration({ ...response, variant: { ...variant, ...change } }, config));
+    }
+    assert.throws(() => verifyCheckoutConfiguration({ ...response, account_id: "biz_Other" }, config));
+  });
+
+  it("uses the configured HTTPS app origin for a clean return URL", () => {
+    assert.equal(checkoutReturnUrl("https://app.example.test/anything?next=wrong"), "https://app.example.test/admin/plan/upgrade/return");
+    for (const url of ["", "http://app.example.test", "https://user:pass@app.example.test"]) assert.throws(() => checkoutReturnUrl(url));
+  });
+
+  it("shows payment received only for a verified paid binding and reads the effective plan separately", () => {
+    assert.equal(checkoutReturnState("free", null), "pending");
+    assert.equal(checkoutReturnState("free", "failed"), "failed");
+    assert.equal(checkoutReturnState("free", "paid"), "received");
+    assert.equal(checkoutReturnState("scaling", null), "scaling");
+    assert.equal(checkoutReturnState("scaling", "paid"), "active");
+    assert.equal(checkoutReturnState("suspended", "paid"), "suspended");
+  });
+});

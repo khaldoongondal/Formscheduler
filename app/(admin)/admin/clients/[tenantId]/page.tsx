@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink } from "lucide-react";
 import {
   restoreClientAction,
   restoreFormAction,
+  reviewScalingGrantAction,
   setClientBadgeAction,
   setClientPlanAction,
   suspendClientAction,
@@ -12,6 +13,7 @@ import {
 import { OwnerNotices, PlanPill, ownerInputClass } from "@/app/(admin)/admin/clients/notices";
 import { requirePlatformOwner } from "@/lib/auth/owner-server";
 import { PLANS, PLAN_IDS, formatPlanPrice, shouldShowBadge } from "@/lib/billing/plans";
+import { listScalingGrants, type GrantSource } from "@/lib/billing/grants";
 import { getMissingSupabaseAdminEnv } from "@/lib/env";
 import { previewFreeze } from "@/lib/billing/freeze";
 import { ACTIVATION_COPY, planHistoryEffect } from "@/lib/owner/activation";
@@ -36,6 +38,10 @@ const SIGNUP_SOURCE_LABELS: Record<string, string> = {
   legacy: "Before self-serve signup",
   provisioned: "Provisioned from GoHighLevel",
   self_serve: "Self-serve signup"
+};
+
+const GRANT_LABELS: Record<GrantSource, string> = {
+  agency: "Agency package", complimentary: "Complimentary access", legacy: "Existing access awaiting review", whop: "Whop membership"
 };
 
 function safeWebsiteHref(value: string | null) {
@@ -74,11 +80,14 @@ export default async function ClientDetailPage({
 
   const { client, tenant, forms, formActivity, pixelActivity, accountRef } = detail;
   const query = searchParams ? await searchParams : {};
-  const [history, milestones] = await Promise.all([listPlanHistory(client.tenantId), getClientMilestones(client.tenantId)]);
+  const [history, milestones, grants] = await Promise.all([
+    listPlanHistory(client.tenantId), getClientMilestones(client.tenantId), listScalingGrants(client.tenantId)
+  ]);
   const returnTo = `/admin/clients/${client.tenantId}`;
   const isSuspended = client.plan === "suspended";
   const currentPlanId = isSuspended ? (tenant.plan_before_suspension ?? "free") : client.plan === "scaling" ? "scaling" : "free";
   const unfrozenPixels = pixelActivity.filter((pixel) => !pixel.frozenAt).length;
+  const canRemoveFinalGrant = grants === null || (grants.length === 1 && (grants[0] === "legacy" || grants[0] === "complimentary"));
   // Downgrade warnings with the names that would freeze (decision D8 ranking).
   const planWarnings = PLAN_IDS.flatMap((id) => {
     const preview = previewFreeze(formActivity, pixelActivity, id);
@@ -148,25 +157,55 @@ export default async function ClientDetailPage({
       </Section>
 
       <Section title="Plan">
-        <form action={setClientPlanAction} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <input type="hidden" name="tenant_id" value={client.tenantId} />
-          <input type="hidden" name="return_to" value={returnTo} />
-          <label className="flex-1 text-sm font-medium text-slate-700">
-            Plan
-            <select name="plan" defaultValue={currentPlanId} className={`${ownerInputClass} mt-1`}>
-              {PLAN_IDS.map((id) => (
-                <option key={id} value={id}>
-                  {PLANS[id].name} ({id === "free" ? "free" : formatPlanPrice(PLANS[id])})
-                </option>
-              ))}
-            </select>
-          </label>
-          <Button type="submit">Save plan</Button>
-        </form>
-        {isSuspended ? (
+        {grants ? (
+          <div className="space-y-4 text-sm">
+            <p>Scaling access: {grants.length ? grants.map(source => GRANT_LABELS[source]).join(", ") : "None"}</p>
+            <p className="text-slate-600">Complimentary access stays active until you revoke it.</p>
+            <form action={setClientPlanAction}>
+              <input type="hidden" name="tenant_id" value={client.tenantId} />
+              <input type="hidden" name="return_to" value={returnTo} />
+              <input type="hidden" name="plan" value={grants.includes("complimentary") ? "free" : "scaling"} />
+              <Button type="submit" variant={grants.includes("complimentary") ? "outline" : "default"}>
+                {grants.includes("complimentary") ? "Revoke complimentary Scaling" : "Grant complimentary Scaling"}
+              </Button>
+            </form>
+            {grants.includes("legacy") ? (
+              <form action={reviewScalingGrantAction} className="space-y-3 rounded-md border border-amber-200 p-4">
+                <input type="hidden" name="tenant_id" value={client.tenantId} />
+                <input type="hidden" name="return_to" value={returnTo} />
+                <p>This account has Scaling from before grant tracking. Confirm what covers its access.</p>
+                <label htmlFor="legacy-grant-source" className="block font-medium">Existing Scaling access</label>
+                <select id="legacy-grant-source" name="resolution" required defaultValue="" className={ownerInputClass}>
+                  <option value="" disabled>Choose a source</option>
+                  <option value="agency">Agency package</option>
+                  <option value="complimentary">Complimentary access</option>
+                  <option value="end">End this existing grant</option>
+                </select>
+                <Button type="submit" variant="outline">Save review</Button>
+              </form>
+            ) : null}
+          </div>
+        ) : (
+          <form action={setClientPlanAction} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <input type="hidden" name="tenant_id" value={client.tenantId} />
+            <input type="hidden" name="return_to" value={returnTo} />
+            <label className="flex-1 text-sm font-medium text-slate-700">
+              Plan
+              <select name="plan" defaultValue={currentPlanId} className={`${ownerInputClass} mt-1`}>
+                {PLAN_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {PLANS[id].name} ({id === "free" ? "free" : formatPlanPrice(PLANS[id])})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <Button type="submit">Save plan</Button>
+          </form>
+        )}
+        {isSuspended && !grants ? (
           <p className="mt-3 text-sm text-slate-600">Saving a plan also restores this suspended account.</p>
         ) : null}
-        {planWarnings.map((warning) => (
+        {canRemoveFinalGrant && planWarnings.map((warning) => (
           <div key={warning.key} className="mt-3 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
             <p>{warning.text}</p>
             {warning.names ? <p className="mt-1 break-words text-xs">{warning.names}</p> : null}

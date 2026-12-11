@@ -4,6 +4,39 @@ FormBook is made by Gondal Tech. Main production address: `https://app.formbook.
 
 Pushing `main` deploys production on Vercel. Production has no staging copy, so follow the checklist below in order and do not skip the backup.
 
+## Whop billing
+
+Use a separate Whop seller account, Scaling variant, least-privilege API key and signed webhook for sandbox and production. Point Development and the feature branch's Preview at sandbox. Configure Production only for a release. Put provider secrets in Vercel as server-only Secrets. A sandbox-only local `.env.local` may be used after `git check-ignore .env.local` confirms the file is ignored.
+
+| Variable | Purpose |
+|---|---|
+| `FORMBOOK_WHOP_ENABLED` | Set to `true` to enable the owner checkout and apply Whop plan updates. |
+| `WHOP_ENVIRONMENT` | Use `sandbox` in Development/Preview and `production` in Production. |
+| `WHOP_ACCOUNT_ID` | Seller ID for the selected environment. |
+| `WHOP_SCALING_PLAN_ID` | Monthly Scaling variant ID for that seller. |
+| `WHOP_API_KEY` | Secret that creates checkout configurations and retrieves current memberships. |
+| `WHOP_WEBHOOK_SECRET` | Secret issued for this webhook. Keep it configured during shutdown so signed notices can be saved. |
+| `FORMBOOK_BILLING_PORTAL_URL` | Use `https://whop.com/@me/settings/orders/` for the production card and cancellation link. |
+| `FORMBOOK_UPGRADE_URL` | Existing external upgrade link used when Whop is disabled or unconfigured. |
+| `NEXT_PUBLIC_APP_URL` | Exact HTTPS origin hosting checkout and its return page. Use the feature Preview origin for sandbox. |
+| `CRON_SECRET` | Existing server secret used by the recovery job. |
+
+1. Use an isolated database with synthetic accounts for Preview. Check that all Supabase connection settings point to the same isolated database before deploying the branch. Use a stable HTTPS alias reachable by Whop for the webhook and return URL.
+2. Apply migrations `0037`, `0038` and `0039` in order in the isolated database. They store source-specific Scaling grants, checkout bindings, membership links and durable receipts. Preserve ambiguous existing Scaling grants, including saved Scaling on suspended accounts, for administrator review. Before a live migration, back up the database, obtain release-owner approval, and coordinate the cutover so older app instances do not write untracked plan changes.
+3. Register `/api/webhooks/whop` at the stable application origin. Subscribe to `membership.updated`, `payment.succeeded` and `payment.failed` with the same API date as the app (`2026-12-09-1`). Enable the minimum permissions for checkout creation, current membership reads, and the buyer email needed to verify the purchase. Keep credentials and payloads out of screenshots and logs. [Whop webhooks](https://docs.whop.com/developer/guides/webhooks)
+4. Serve `/.well-known/apple-developer-merchantid-domain-association` on the checkout origin and register that domain in Whop for Apple Pay and Google Pay. Verify the locked owner email with both a matching and a different existing Whop login before accepting production payments. [Wallet registration](https://docs.whop.com/payments/apple-pay)
+5. A signed notice is recorded before acknowledgement. Recovery uses the protected `/api/cron/whop-events` route. After a shutdown or outage, verify pending receipts are draining and reconcile the current membership before declaring recovery complete. Whop retries delivery for a limited period. Use its delivery history to identify missed events if the receiver was unavailable.
+
+### Disable Whop
+
+From the repository, run the command below with an authenticated Vercel CLI. For rehearsal use `-Environment preview` and the exact stable Preview alias registered with Whop. Supply `-PreviewBranch codex/formbook-whop` when the enable flag is a branch override. Use the same environment scope when restoring it.
+
+```powershell
+.\scripts\disable-whop.ps1 -Environment production -Address https://app.formbook.ca
+```
+
+The command removes only the Whop enable flag, redeploys the previously deployed source, and checks the canonical webhook's mode. Checkout returns to the external upgrade flow. New signed notices are retained while Whop plan updates are paused. Requests already running on the previous deployment can finish. An immutable deployment URL keeps its previous environment settings.
+
 ## Sprint 4 release checklist
 
 Sprint 4 adds the Plan page and upgrade path (checkout and billing on a GoHighLevel payment page in the owner's account, never in the app), the downgrade freeze and restore, plan history, the onboarding checklist, starter templates and in-editor preview, account lifecycle events sent to the owner's GoHighLevel account, the owner activation funnel, and the new public product page with SEO metadata. Follow the steps in order.

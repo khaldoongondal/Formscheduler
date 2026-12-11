@@ -29,9 +29,9 @@ export const PLAN_COPY = {
   upgradePrice: `${formatPlanPrice(scaling)}, billed monthly through a secure payment page.`,
   addsHeading: "What Scaling adds",
   addsItems: [
-    `Up to ${scaling.maxActiveForms} active forms (you have ${free.maxActiveForms} now)`,
-    `Up to ${scaling.maxDraftForms} drafts (${free.maxDraftForms} now)`,
-    `Up to ${scaling.maxPixels} Meta pixels (${free.maxPixels} now)`,
+    `Up to ${scaling.maxActiveForms} active forms (${free.maxActiveForms} on Bootstrapping)`,
+    `Up to ${scaling.maxDraftForms} drafts (${free.maxDraftForms} on Bootstrapping)`,
+    `Up to ${scaling.maxPixels} Meta pixels (${free.maxPixels} on Bootstrapping)`,
     'No "Powered by FormBook" badge on your forms'
   ],
   upgradeButton: "Upgrade to Scaling",
@@ -42,7 +42,7 @@ export const PLAN_COPY = {
   onScaling: "You are on the Scaling plan.",
   manageBilling: "Manage billing",
   manageBillingNote:
-    "Update your card, see invoices or cancel. If you cancel, you keep Scaling until the end of the paid period, then your account moves to Bootstrapping.",
+    "Update your card, see invoices or cancel. You keep Scaling until the end of the paid period, or longer if another grant covers your account.",
   billingByEmail: "To change or cancel your plan, email",
   downgradeNote:
     "If your plan moves to Bootstrapping, nothing is deleted. Forms and Meta pixels above the free limits are frozen until you upgrade again or choose which ones stay active.",
