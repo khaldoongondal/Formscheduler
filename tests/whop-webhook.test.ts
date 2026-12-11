@@ -153,4 +153,35 @@ describe("receipt acknowledgement", () => {
       assert.deepEqual(calls, enabled ? ["record", "schedule"] : ["record"]);
     }
   });
+  it("logs an unknown version loudly while journaling it", async () => {
+    const errors: unknown[][] = [];
+    const original = console.error;
+    console.error = (...args: unknown[]) => void errors.push(args);
+    try {
+      const response = await receiveWhopNotice(request(true, "2026-12-09-1"), { config, enabled: true,
+        record: async (_config, event) => event.ignored ?? "pending",
+        schedule: () => assert.fail(), meterInvalid: async () => assert.fail() });
+      assert.equal(response.status, 204);
+    } finally {
+      console.error = original;
+    }
+    assert.match(String(errors[0]?.[0]), /unknown api_version_date/);
+  });
+});
+
+describe("Whop refunds, disputes and unknown versions", () => {
+  it("journals refund and dispute events for review and never as a grant decision", () => {
+    const refund = parse("refund.created", { id: "ref_1", payment: { id: "pay_x", membership: { id: membershipId } }, metadata: { account_ref: accountRef } });
+    assert.equal(refund.ignored, "refund_review");
+    assert.equal(refund.membershipId, membershipId);
+    assert.equal(refund.paymentId, "pay_x");
+    const dispute = parse("dispute.created", { id: "dis_1", payment_id: "pay_y", membership_id: membershipId });
+    assert.equal(dispute.ignored, "dispute_review");
+    assert.equal(dispute.paymentId, "pay_y");
+    assert.equal(parse("dispute.updated", {}).ignored, "dispute_review");
+  });
+  it("still rejects a refund from another seller or an unknown version first", () => {
+    assert.equal(parse("refund.created", {}, { account_id: "biz_other" }).ignored, "wrong_seller");
+    assert.equal(parse("refund.created", {}, { api_version_date: "2000-01-01" }).ignored, "wrong_version");
+  });
 });

@@ -53,6 +53,32 @@ function providerId(value: unknown, pattern: RegExp): string | null {
   return typeof value === "string" && pattern.test(value) ? value : null;
 }
 
+/**
+ * Whop v1 refund and dispute event types. ASSUMED from Whop's naming (no reference in
+ * this repo): verify refund.* and dispute.* against Whop's webhook docs before go-live.
+ * Any type starting with these prefixes is routed to a person, never to a grant change.
+ */
+export const WHOP_REFUND_TYPE_PREFIX = "refund.";
+export const WHOP_DISPUTE_TYPE_PREFIX = "dispute.";
+
+/** Journal outcomes that mean a person must look (read by the hourly alert). */
+export const WHOP_REVIEW_OUTCOMES = {
+  refund: "refund_review",
+  dispute: "dispute_review",
+  wrongVersion: "wrong_version"
+} as const;
+
+/** The payload shape of refunds and disputes is not pinned, so look in the likely places for the ids. */
+function relatedId(data: Record<string, unknown>, field: "membership" | "payment", pattern: RegExp): string | null {
+  const payment = object(data.payment);
+  const candidates = [data[`${field}_id`], object(data[field]).id, payment[`${field}_id`], object(payment[field]).id];
+  for (const candidate of candidates) {
+    const id = providerId(candidate, pattern);
+    if (id) return id;
+  }
+  return null;
+}
+
 export type WhopEvent = {
   eventId: string;
   eventType: string;
@@ -85,9 +111,17 @@ export function parseWhopEvent(
     initialPayment: payment && data.billing_reason === "subscription_create",
     ignored: null
   };
+  const reversal = type.startsWith(WHOP_REFUND_TYPE_PREFIX) ? WHOP_REVIEW_OUTCOMES.refund
+    : type.startsWith(WHOP_DISPUTE_TYPE_PREFIX) ? WHOP_REVIEW_OUTCOMES.dispute : null;
+  if (reversal) {
+    event.membershipId = relatedId(data, "membership", membershipIdPattern);
+    event.paymentId = relatedId(data, "payment", paymentIdPattern);
+  }
   if (envelope.id !== deliveryId) event.ignored = "id_mismatch";
-  else if (envelope.api_version !== "v1" || envelope.api_version_date !== version) event.ignored = "wrong_version";
+  else if (envelope.api_version !== "v1" || envelope.api_version_date !== version) event.ignored = WHOP_REVIEW_OUTCOMES.wrongVersion;
   else if (envelope.account_id !== accountId) event.ignored = "wrong_seller";
+  // Money going back to a buyer is never decided from an unverified payload: journal it and alert.
+  else if (reversal) event.ignored = reversal;
   else if (!membership && !payment) event.ignored = "unknown_type";
   else if (data.variant_id !== planId) event.ignored = "wrong_plan";
   else if (!event.accountRef) event.ignored = "bad_reference";

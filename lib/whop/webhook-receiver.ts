@@ -1,5 +1,5 @@
 import { WHOP_API_VERSION, type WhopConfig } from "@/lib/whop/config";
-import { parseWhopEvent, readWhopBody, verifyWhopSignature, type WhopEvent } from "@/lib/whop/webhook";
+import { parseWhopEvent, readWhopBody, verifyWhopSignature, WHOP_REVIEW_OUTCOMES, type WhopEvent } from "@/lib/whop/webhook";
 
 type Receiver = {
   config: WhopConfig | null;
@@ -38,6 +38,12 @@ export async function receiveWhopNotice(request: Request, receiver: Receiver): P
     outcome = await receiver.record(config, event);
   } catch {
     return new Response(null, { status: 503 });
+  }
+  if (event.ignored === WHOP_REVIEW_OUTCOMES.wrongVersion) {
+    // The event is journaled and grants nothing. The hourly alert counts it so the version pin gets checked.
+    console.error("[whop] unknown api_version_date; event journaled, nothing granted", id, event.eventType);
+  } else if (event.ignored === WHOP_REVIEW_OUTCOMES.refund || event.ignored === WHOP_REVIEW_OUTCOMES.dispute) {
+    console.error("[whop] refund or dispute needs a person to review", id, event.eventType);
   }
   console.info("[whop]", id, event.eventType, outcome);
   if (receiver.enabled && event.membershipId && (outcome === "pending" || outcome === "duplicate")) {
