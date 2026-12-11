@@ -20,10 +20,11 @@ Use a separate Whop seller account, Scaling variant, least-privilege API key and
 | `FORMBOOK_UPGRADE_URL` | Existing external upgrade link used when Whop is disabled or unconfigured. |
 | `NEXT_PUBLIC_APP_URL` | Exact HTTPS origin hosting checkout and its return page. Use the feature Preview origin for sandbox. |
 | `CRON_SECRET` | Existing server secret used by the recovery job. |
+| `FORMBOOK_ALERT_SLACK_WEBHOOK_URL` | Optional Slack incoming webhook. The hourly `/api/cron/alerts` job posts a summary when the last hour had failed CRM deliveries, errored leads or bookings, or Whop notices that need review. Unset means no posting; the route still returns the counts. |
 
 1. Use an isolated database with synthetic accounts for Preview. Check that all Supabase connection settings point to the same isolated database before deploying the branch. Use a stable HTTPS alias reachable by Whop for the webhook and return URL.
 2. Apply migrations `0037`, `0038` and `0039` in order in the isolated database. They store source-specific Scaling grants, checkout bindings, membership links and durable receipts. Preserve ambiguous existing Scaling grants, including saved Scaling on suspended accounts, for administrator review. Before a live migration, back up the database, obtain release-owner approval, and coordinate the cutover so older app instances do not write untracked plan changes.
-3. Register `/api/webhooks/whop` at the stable application origin. Subscribe to `membership.updated`, `payment.succeeded` and `payment.failed` with the same API date as the app (`2026-12-09-3`). Enable the minimum permissions for checkout creation, current membership reads, and the buyer email needed to verify the purchase. Keep credentials and payloads out of screenshots and logs. [Whop webhooks](https://docs.whop.com/developer/guides/webhooks)
+3. Register `/api/webhooks/whop` at the stable application origin. Subscribe to `membership.updated`, `payment.succeeded` and `payment.failed`, plus the refund and dispute events (`refund.created` and `dispute.created` are assumed names: confirm them in Whop's webhook list), with the same API date as the app (`2026-12-09-3`). Refund and dispute notices are saved with a review outcome and counted by the hourly alert; they never change a plan by themselves, so a person ends the grant. Enable the minimum permissions for checkout creation, current membership reads, and the buyer email needed to verify the purchase. Keep credentials and payloads out of screenshots and logs. [Whop webhooks](https://docs.whop.com/developer/guides/webhooks)
 4. Serve `/.well-known/apple-developer-merchantid-domain-association` on the checkout origin and register that domain in Whop for Apple Pay and Google Pay. Verify the locked owner email with both a matching and a different existing Whop login before accepting production payments. [Wallet registration](https://docs.whop.com/payments/apple-pay)
 5. A signed notice is recorded before acknowledgement. Recovery uses the protected `/api/cron/whop-events` route. After a shutdown or outage, verify pending receipts are draining and reconcile the current membership before declaring recovery complete. Whop retries delivery for a limited period. Use its delivery history to identify missed events if the receiver was unavailable.
 
@@ -553,6 +554,8 @@ Send one sample payload to each trigger and map the fields before going live.
 Deploy only after steps 3 to 7 are done. Then re-enable the provisioning workflow and make sure it sends plan values `free` or `scaling` (old `tier1`, `tier2`, `tier3` values still work and become `scaling`).
 
 ### 9. Production smoke test
+
+- `GET /api/health` returns `{ ok: true, db: "ok", version, time }` with status 200 (503 when the database is unreachable). Point an uptime monitor at it.
 
 Use a fresh email address:
 
