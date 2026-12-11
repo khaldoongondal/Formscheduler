@@ -5,6 +5,9 @@
  * booking attempt records `provider: "ghl"` once migration 0029 is applied.
  * Requests, order, statuses, analytics and error messages are as before.
  */
+import { PublicError } from "@/lib/api/responses";
+import { ALREADY_BOOKED_MESSAGE } from "@/lib/bookings/booking-guard";
+import { completeGhlBooking } from "@/lib/bookings/ghl-followup";
 import { trackEvent } from "@/lib/analytics/service";
 import { bookWithContact, ghlCalendarProvider, type GhlCalendarCtx } from "@/lib/connections/ghl-calendar";
 import { getFunnelGhlConfig } from "@/lib/ghl/funnel-config";
@@ -87,11 +90,27 @@ export async function ghlGetAvailableSlots(session: LeadSession, publicFunnel: F
   }
 }
 
+async function existingGhlBooking(session: LeadSession): Promise<{ attempt: BookingAttempt; metaEvents: Array<QueuedMetaEvent | null> }> {
+  const { data } = await createServiceClient()
+    .from("booking_attempts")
+    .select("*")
+    .eq("lead_session_id", session.id)
+    .eq("status", "booked")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!data) throw new PublicError(ALREADY_BOOKED_MESSAGE, 409);
+  return { attempt: data, metaEvents: [] };
+}
+
 export async function ghlBookAppointment(
   session: LeadSession,
   publicFunnel: Funnel,
   parsed: BookAppointmentInput
 ): Promise<{ attempt: BookingAttempt; metaEvents: Array<QueuedMetaEvent | null> }> {
+  // A booked lead never books again; a repeat request gets the booking it already has.
+  if (session.status === "booked") return existingGhlBooking(session);
+
   const supabase = createServiceClient();
   const { funnel, connection, config, calendarId, slotDurationMinutes, availabilityWindowDays } = await getFunnelGhlConfig(session.funnel_id);
   const ctx: GhlCalendarCtx = { config, calendarId, slotDurationMinutes, availabilityWindowDays };
@@ -135,51 +154,64 @@ export async function ghlBookAppointment(
       throw new Error("GHL appointment response did not include an appointment id.");
     }
 
-    const opportunityId = await ensureGhlOpportunity({
-      config,
-      funnel,
-      leadSession: session,
-      contactId: session.ghl_contact_id,
-      stage: "booked"
-    });
-
-    const { data: updatedAttempt, error: updateAttemptError } = await supabase
-      .from("booking_attempts")
-      .update({
-        status: "booked",
-        ghl_appointment_id: appointmentId,
-        ghl_opportunity_id: opportunityId,
-        response_payload: appointment as unknown as Json
-      })
-      .eq("id", attempt.id)
-      .select("*")
-      .single();
-
-    if (updateAttemptError) throw new Error(updateAttemptError.message);
-
-    const { error: sessionUpdateError } = await supabase
-      .from("lead_sessions")
-      .update({
-        ghl_connection_id: connection.id,
-        ghl_opportunity_id: opportunityId
-      })
-      .eq("id", session.id);
-    if (sessionUpdateError) throw new Error(sessionUpdateError.message);
-
-    const bookedSession = await updateLeadSessionStatus(session.id, "booked");
-    await trackEvent({
-      tenantId: session.tenant_id,
-      funnelId: session.funnel_id,
-      leadSessionId: session.id,
-      visitorId: session.visitor_id ?? undefined,
-      splitTestId: session.split_test_id ?? null,
-      eventType: "appointment_booked",
-      metadata: { appointment_id: appointmentId, opportunity_id: opportunityId }
-    });
-
-    // Meta booked call. Never throws, so a Meta problem cannot mark the booking as failed.
-    const bookedEvent = await onLeadStage("booked_call", bookedSession, publicFunnel);
-    return { attempt: updatedAttempt, metaEvents: [bookedEvent] };
+    // The appointment exists now. Nothing below may fail the booking for the visitor.
+    const contactId = session.ghl_contact_id;
+    return await completeGhlBooking(
+      {
+        markAttemptBooked: async ({ appointmentId: id, response }) => {
+          const { data, error } = await supabase
+            .from("booking_attempts")
+            .update({ status: "booked", ghl_appointment_id: id, response_payload: response })
+            .eq("id", attempt.id)
+            .select("*")
+            .single();
+          if (error) throw new Error(error.message);
+          return data;
+        },
+        setLeadBooked: () => updateLeadSessionStatus(session.id, "booked"),
+        ensureOpportunity: () =>
+          ensureGhlOpportunity({ config, funnel, leadSession: session, contactId, stage: "booked" }),
+        saveOpportunity: async (opportunityId) => {
+          const attemptUpdate = await supabase
+            .from("booking_attempts")
+            .update({ ghl_opportunity_id: opportunityId })
+            .eq("id", attempt.id);
+          if (attemptUpdate.error) throw new Error(attemptUpdate.error.message);
+          const { error } = await supabase
+            .from("lead_sessions")
+            .update({ ghl_connection_id: connection.id, ghl_opportunity_id: opportunityId })
+            .eq("id", session.id);
+          if (error) throw new Error(error.message);
+        },
+        trackBooked: (opportunityId) =>
+          trackEvent({
+            tenantId: session.tenant_id,
+            funnelId: session.funnel_id,
+            leadSessionId: session.id,
+            visitorId: session.visitor_id ?? undefined,
+            splitTestId: session.split_test_id ?? null,
+            eventType: "appointment_booked",
+            metadata: { appointment_id: appointmentId, opportunity_id: opportunityId }
+          }),
+        // Meta booked call. Never throws, so a Meta problem cannot mark the booking as failed.
+        metaBooked: (booked) => onLeadStage("booked_call", booked, publicFunnel),
+        flagFollowup: async (message) => {
+          const { error } = await supabase.from("booking_attempts").update({ error_message: message }).eq("id", attempt.id);
+          if (error) throw new Error(error.message);
+        },
+        trackFollowupError: (message) =>
+          trackEvent({
+            tenantId: session.tenant_id,
+            funnelId: session.funnel_id,
+            leadSessionId: session.id,
+            visitorId: session.visitor_id ?? undefined,
+            splitTestId: session.split_test_id ?? null,
+            eventType: "booking_error",
+            metadata: { phase: "post_booking_followup", appointment_id: appointmentId, message }
+          })
+      },
+      { attempt, session, appointmentId, response: appointment as unknown as Json }
+    );
   } catch (error) {
     await supabase
       .from("booking_attempts")
