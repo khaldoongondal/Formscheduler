@@ -6,7 +6,7 @@ import { scheduleMetaDrain, toClientEvents } from "@/lib/meta/hooks";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export async function POST(request: NextRequest) {
-  const limited = await enforceRateLimit(request, "bookings");
+  const limited = await enforceRateLimit(request, "bookings", { onError: "degraded" });
   if (limited) return limited;
 
   try {

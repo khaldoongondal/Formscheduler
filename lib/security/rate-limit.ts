@@ -2,11 +2,15 @@ import { NextResponse } from "next/server";
 import { getClientIp } from "@/lib/security/client-ip";
 import { DAILY_CAPS, EMAIL_SEND_COOLDOWNS, IP_LIMITS, type EmailSendScope, type IpLimitScope } from "@/lib/security/limits";
 import {
+  DEGRADED_LIMIT,
+  DEGRADED_WINDOW_SECONDS,
   buildBucketKey,
   buildDailyCapChecks,
   hashSubject,
+  hitDegradedLimit,
   isOverLimit,
   runCapChecks,
+  type DegradedStore,
   utcDayStartSeconds,
   windowResetSeconds,
   windowStartSeconds
@@ -18,11 +22,29 @@ import { createServiceClient } from "@/lib/supabase/server";
  * Fixed-window rate limiter backed by Postgres (table rate_limit_counters and
  * the atomic RPC rate_limit_hit, migration 0021), so limits hold across
  * serverless instances. If the RPC fails the limiter fails open and logs, so a
- * database hiccup never takes public forms down.
+ * database hiccup never takes public forms down. The public lead-start and
+ * booking routes pass onError "degraded": they then fall back to a small
+ * per-instance in-memory limit instead of going unlimited.
  */
 
+export type RateLimitOnError = "open" | "degraded";
+
+const degradedStore: DegradedStore = new Map();
+let warnedMissingSalt = false;
+
+function degradedHit(scope: string, subject: string, nowMs: number, retryAfterSeconds: number) {
+  const allowed = hitDegradedLimit(degradedStore, `${scope}:${subject}`, nowMs, DEGRADED_LIMIT, DEGRADED_WINDOW_SECONDS);
+  console.error("rate_limit degraded in-memory limiter used", scope);
+  return { allowed, retryAfterSeconds: Math.min(retryAfterSeconds, DEGRADED_WINDOW_SECONDS) };
+}
+
 export function getIpHashSalt(): string {
-  return process.env.FORMBOOK_IP_HASH_SALT ?? "";
+  const salt = process.env.FORMBOOK_IP_HASH_SALT ?? "";
+  if (!salt && process.env.NODE_ENV === "production" && !warnedMissingSalt) {
+    warnedMissingSalt = true;
+    console.error("FORMBOOK_IP_HASH_SALT is empty in production: stored IP hashes can be reversed by guessing addresses. Set it.");
+  }
+  return salt;
 }
 
 /** Hashed client IP, used as the subject of IP limits and stored on reports. */
@@ -36,6 +58,7 @@ export async function hitRateLimit(opts: {
   limit: number;
   windowSeconds: number;
   nowMs?: number;
+  onError?: RateLimitOnError;
 }): Promise<{ allowed: boolean; retryAfterSeconds: number }> {
   const nowMs = opts.nowMs ?? Date.now();
   const retryAfterSeconds = windowResetSeconds(nowMs, opts.windowSeconds);
@@ -49,12 +72,12 @@ export async function hitRateLimit(opts: {
     });
     if (error || typeof data !== "number") {
       console.error("rate_limit_hit failed", opts.scope);
-      return { allowed: true, retryAfterSeconds };
+      return opts.onError === "degraded" ? degradedHit(opts.scope, opts.subject, nowMs, retryAfterSeconds) : { allowed: true, retryAfterSeconds };
     }
     return { allowed: !isOverLimit(data, opts.limit), retryAfterSeconds };
   } catch {
     console.error("rate_limit_hit failed", opts.scope);
-    return { allowed: true, retryAfterSeconds };
+    return opts.onError === "degraded" ? degradedHit(opts.scope, opts.subject, nowMs, retryAfterSeconds) : { allowed: true, retryAfterSeconds };
   }
 }
 
@@ -69,13 +92,18 @@ function tooManyRequests(retryAfterSeconds: number) {
 }
 
 /** Per-IP limit for a route. Returns a 429 response, or null when allowed. */
-export async function enforceRateLimit(request: Request, scope: IpLimitScope): Promise<NextResponse | null> {
+export async function enforceRateLimit(
+  request: Request,
+  scope: IpLimitScope,
+  options: { onError?: RateLimitOnError } = {}
+): Promise<NextResponse | null> {
   const { limit, windowSeconds } = IP_LIMITS[scope];
   const result = await hitRateLimit({
     scope,
     subject: getHashedClientIp(request.headers),
     limit,
-    windowSeconds
+    windowSeconds,
+    onError: options.onError
   });
   return result.allowed ? null : tooManyRequests(result.retryAfterSeconds);
 }

@@ -4,7 +4,7 @@ import { getAvailableSlots } from "@/lib/bookings/service";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 
 export async function POST(request: NextRequest) {
-  const limited = await enforceRateLimit(request, "booking-slots");
+  const limited = await enforceRateLimit(request, "booking-slots", { onError: "degraded" });
   if (limited) return limited;
 
   try {

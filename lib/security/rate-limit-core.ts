@@ -86,3 +86,40 @@ export function buildDailyCapChecks(input: {
   }
   return checks;
 }
+
+/** What a degraded (database unavailable) limiter allows per client and scope. */
+export const DEGRADED_LIMIT = 5;
+export const DEGRADED_WINDOW_SECONDS = 60;
+const DEGRADED_MAX_KEYS = 5000;
+
+export type DegradedStore = Map<string, { windowStart: number; hits: number }>;
+
+/**
+ * In-memory fixed-window counter used when the Postgres limiter fails on a
+ * public entry point. It is per server instance, so the real ceiling is
+ * DEGRADED_LIMIT times the number of warm instances: coarse but not open.
+ * Returns true when the request is allowed. Expired keys are pruned when the
+ * store grows, so memory stays bounded.
+ */
+export function hitDegradedLimit(
+  store: DegradedStore,
+  key: string,
+  nowMs: number,
+  limit = DEGRADED_LIMIT,
+  windowSeconds = DEGRADED_WINDOW_SECONDS
+): boolean {
+  const windowStart = windowStartSeconds(nowMs, windowSeconds);
+  if (store.size >= DEGRADED_MAX_KEYS) {
+    for (const [storedKey, entry] of store) {
+      if (entry.windowStart < windowStart) store.delete(storedKey);
+    }
+    if (store.size >= DEGRADED_MAX_KEYS) store.clear();
+  }
+  const current = store.get(key);
+  if (!current || current.windowStart !== windowStart) {
+    store.set(key, { windowStart, hits: 1 });
+    return true;
+  }
+  current.hits += 1;
+  return !isOverLimit(current.hits, limit);
+}
