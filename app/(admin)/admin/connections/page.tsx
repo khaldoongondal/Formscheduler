@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PlugZap } from "lucide-react";
+import { ChevronDown, PlugZap } from "lucide-react";
 import { WEBHOOK_COPY } from "@/lib/webhooks/copy";
 import {
   createGhlConnectionAction,
@@ -126,22 +126,30 @@ export default async function ConnectionsPage({
         </h2>
         <div className="grid gap-4">
           {connections.map((connection) => (
-            <Card key={connection.id}>
-              <CardContent className="p-5">
+            <details key={connection.id} className="workspace-connection" open={savedConnectionId === connection.id}>
+              <summary>
+                <span className="workspace-connection-name">{connection.name}</span>
+                <span className="workspace-chip" data-tone={connection.is_active ? "good" : "neutral"}>
+                  {connection.is_active ? CONNECTIONS_COPY.badgeConnected : CONNECTIONS_COPY.badgeDisabled}
+                </span>
+                <span className="workspace-connection-meta">
+                  GoHighLevel
+                  {connection.auth_type === "oauth" ? " · signed in with GoHighLevel" : ""}
+                  {formCountOf(connection.id) !== undefined ? ` · ${SETUP_COPY.usedBy(formCountOf(connection.id) ?? 0)}` : ""}
+                </span>
+                <span className="workspace-connection-toggle">Edit<ChevronDown size={16} aria-hidden="true" /></span>
+              </summary>
+              <div className="workspace-connection-body">
                 <form action={updateGhlConnectionAction} className="grid gap-4 md:grid-cols-2">
                   <input type="hidden" name="id" value={connection.id} />
-                  <div className="flex flex-wrap items-center gap-2 md:col-span-2">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">GoHighLevel</span>
-                    {connection.auth_type === "oauth" ? (
+                  {connection.auth_type === "oauth" ? (
+                    <div className="flex flex-wrap items-center gap-2 md:col-span-2">
                       <span className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
                         <PlugZap className="h-3.5 w-3.5" />
                         Connected via GoHighLevel sign-in
                       </span>
-                    ) : null}
-                    {formCountOf(connection.id) !== undefined ? (
-                      <span className="text-xs text-slate-500">{SETUP_COPY.usedBy(formCountOf(connection.id) ?? 0)}</span>
-                    ) : null}
-                  </div>
+                    </div>
+                  ) : null}
                   <Field label="Name" name="name" defaultValue={connection.name} />
                   <Field label="Location ID" name="location_id" defaultValue={connection.location_id} />
                   <Field label="Default Calendar ID" name="calendar_id" defaultValue={connection.calendar_id ?? ""} />
@@ -185,8 +193,8 @@ export default async function ConnectionsPage({
                     size="sm"
                   />
                 </form>
-              </CardContent>
-            </Card>
+              </div>
+            </details>
           ))}
           {calendarConnections.map((connection) => (
             <GenericConnectionCard key={connection.id} connection={connection} formCount={formCountOf(connection.id)} />
@@ -250,7 +258,10 @@ export default async function ConnectionsPage({
               </div>
             </div>
           ) : null}
-          <form action={createGhlConnectionAction} className="space-y-4">
+          {/* The token form is long; it opens on demand unless there is nothing connected yet. */}
+          <details className="workspace-add-manual" open={connections.length === 0 && calendarConnections.length === 0}>
+          <summary>{oauthAvailable ? "Add GoHighLevel with a token" : "Add GoHighLevel"}<ChevronDown size={16} aria-hidden="true" /></summary>
+          <form action={createGhlConnectionAction} className="space-y-4 pt-4">
             <Field label="Name" name="name" placeholder="Client A GoHighLevel" />
             <Field label="Location ID" name="location_id" />
             <Field label="Default Calendar ID" name="calendar_id" />
@@ -266,6 +277,7 @@ export default async function ConnectionsPage({
             </label>
             <SaveSubmitButton className="w-full" label="Create" />
           </form>
+          </details>
 
           {addableProviders.length ? (
             <div className="mt-6 space-y-2 border-t border-slate-100 pt-6">

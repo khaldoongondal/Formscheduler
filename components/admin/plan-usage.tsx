@@ -15,7 +15,8 @@ export function PlanUsage({
   usage,
   pixelCount = null,
   frozenForms = 0,
-  frozenPixels = 0
+  frozenPixels = 0,
+  layout = "card"
 }: {
   state: PlanState;
   plan: PlanDefinition | null;
@@ -24,6 +25,8 @@ export function PlanUsage({
   pixelCount?: number | null;
   frozenForms?: number;
   frozenPixels?: number;
+  /** "row" lays the meters out as a stat row with large numbers (the Plan page); "card" stacks them (sidebars). */
+  layout?: "card" | "row";
 }) {
   if (state === "suspended" || !plan) {
     return (
@@ -39,7 +42,7 @@ export function PlanUsage({
   const anyFrozen = frozenForms > 0 || frozenPixels > 0;
 
   return (
-    <section className="workspace-plan">
+    <section className={layout === "row" ? "workspace-plan is-row" : "workspace-plan"}>
       <div className="workspace-plan-heading">
         <h2>{plan.name} plan</h2>
         <p>{formatPlanPrice(plan)}</p>

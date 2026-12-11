@@ -1,4 +1,3 @@
-import { ArtworkSurface } from "@formbook/ui";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -32,9 +31,9 @@ export function LegalNavigation({ current }: { current?: string }) {
 export function DocumentHero({ children }: { children: ReactNode }) {
   return (
     <header>
-      <ArtworkSurface motif="willow-canopy" className={styles.hero}>
+      <div className={styles.hero}>
         <div className={styles.heroCopy}>{children}</div>
-      </ArtworkSurface>
+      </div>
     </header>
   );
 }
