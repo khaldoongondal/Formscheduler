@@ -1,4 +1,4 @@
-import { ArtworkSurface, Surface } from "@formbook/ui";
+import { Surface } from "@formbook/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, ListFilter, Radio, Split, Workflow, Zap } from "lucide-react";
@@ -46,23 +46,22 @@ export default function HomePage() {
 
       <main id="main">
         <section className={styles.hero} aria-labelledby="hero-title">
-          <ArtworkSurface motif="iris-bank" className={styles.heroArt}>
-            <div className={styles.wrap}>
-              <div className={styles.heroCopy}>
-                <p className={styles.eyebrow}><span className={styles.irisRule} aria-hidden="true" />{HOME_COPY.eyebrow}</p>
-                <h1 id="hero-title">{headline}{ending && <em>{ending}</em>}</h1>
-                <p className={styles.subhead}>{HOME_COPY.subhead}</p>
-                <div className={styles.heroActions}>
-                  <SignupLink />
-                  {videoUrl ? (
-                    <a className={styles.textAction} href={videoUrl} target="_blank" rel="noopener noreferrer">{HOME_COPY.videoCta}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
-                  ) : (
-                    <a className={styles.textAction} href="#demo">Try the form<ArrowDown size={15} aria-hidden="true" /></a>
-                  )}
-                </div>
+          <div className={`${styles.wrap} ${styles.heroGrid}`}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}><span className={styles.irisRule} aria-hidden="true" />{HOME_COPY.eyebrow}</p>
+              <h1 id="hero-title">{headline}{ending && <em>{ending}</em>}</h1>
+              <p className={styles.subhead}>{HOME_COPY.subhead}</p>
+              <div className={styles.heroActions}>
+                <SignupLink />
+                {videoUrl ? (
+                  <a className={styles.textAction} href={videoUrl} target="_blank" rel="noopener noreferrer">{HOME_COPY.videoCta}<ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
+                ) : (
+                  <a className={styles.textAction} href="#demo">Try the form<ArrowDown size={15} aria-hidden="true" /></a>
+                )}
               </div>
             </div>
-          </ArtworkSurface>
+            <HeroCard />
+          </div>
         </section>
         <section className={styles.wrap} aria-label="Interactive FormBook example">
           <div id="demo" className={styles.previewPanel}>
@@ -163,11 +162,9 @@ export default function HomePage() {
         </section>
 
         <section aria-labelledby="final-cta-title" className={styles.closing}>
-          <ArtworkSurface motif="garden-at-dusk" treatment="dark" className={styles.closingArt}>
-            <div className={`${styles.wrap} ${styles.closingInner}`}>
-              <h2 id="final-cta-title" className={styles.display}>{HOME_COPY.finalCtaTitle}</h2><SignupLink light label={HOME_COPY.finalCta} />
-            </div>
-          </ArtworkSurface>
+          <div className={`${styles.wrap} ${styles.closingInner}`}>
+            <h2 id="final-cta-title" className={styles.display}>{HOME_COPY.finalCtaTitle}</h2><SignupLink light label={HOME_COPY.finalCta} />
+          </div>
         </section>
       </main>
 
@@ -177,5 +174,32 @@ export default function HomePage() {
         <div className={styles.footerBottom}><p>{HOME_COPY.footerLine}</p><p>{HOME_COPY.footerContact} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></div>
       </footer>
     </Surface>
+  );
+}
+
+/**
+ * The product itself in place of a picture: one example lead, qualified, booked and sent on.
+ * Decorative (the interactive example sits right below), so it is a single labelled image to screen readers.
+ */
+function HeroCard() {
+  return (
+    <div className={styles.heroCard} role="img" aria-label="Example: a lead answers, books a time and is sent to the CRM">
+      <div className={styles.heroCardBack} aria-hidden="true" />
+      <div className={styles.heroCardPaper} aria-hidden="true">
+        <div className={styles.previewHeader}>
+          <span className={styles.clientMark}>S.</span>
+          <span>Studio consultation</span>
+        </div>
+        <dl className={styles.heroAnswers}>
+          <div><dt>What brings you in?</dt><dd>A new project<Check size={15} /></dd></div>
+          <div><dt>When works for you?</dt><dd>Tuesday morning<CalendarDays size={15} /></dd></div>
+        </dl>
+        <ul className={styles.heroStatus}>
+          <li><span className={styles.heroDot} />Qualified</li>
+          <li><span className={styles.heroDot} />Booked</li>
+          <li><span className={styles.heroDot} />Sent to your CRM</li>
+        </ul>
+      </div>
+    </div>
   );
 }

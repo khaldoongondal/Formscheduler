@@ -1,6 +1,5 @@
 "use client";
 
-import { ArtworkSurface } from "@formbook/ui";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Expand, X } from "lucide-react";
 import styles from "./home.module.css";
@@ -90,14 +89,14 @@ export function PopupPreview() {
         aria-label="Booking popup example"
         onClose={() => setVersion((value) => value + 1)}
       >
-        <ArtworkSurface motif="folded-petals" placement="popup" className={styles.popupArt}>
+        <div className={styles.popupArt}>
           <form method="dialog" className={styles.popupActions}>
             <button type="submit" aria-label="Close popup example" autoFocus>
               <X size={19} aria-hidden="true" />
             </button>
           </form>
           <FormPreview key={version} />
-        </ArtworkSurface>
+        </div>
       </dialog>
     </>
   );

@@ -149,8 +149,8 @@
 .workspace-nav-link:hover { background-color: #e0e5d5; }
 .workspace-nav-link[aria-current] { background: #193c35; color: #fffef7; }
 .workspace-sidebar-foot {
-  margin-top: auto; padding: 6.75rem .85rem 1rem;
-  background: url('/brand/jardin/willow-edge.webp') right top / auto 6.5rem no-repeat;
+  margin-top: auto; padding: 1rem .85rem 1rem;
+  border-top: 1px solid var(--ws-line);
 }
 .workspace-sidebar-foot .workspace-nav-link, .workspace-sidebar-foot form { background-color: #edeee3; }
 .workspace-sidebar-foot .workspace-nav-link:hover { background-color: #e0e5d5; }
@@ -167,8 +167,8 @@ html:has(.workspace-drawer[open]) { overflow: hidden; }
 .workspace-body .bg-card { border-radius: .9rem; background-color: var(--ws-surface); }
 .workspace-welcome, .workspace-dashboard > .workspace-heading {
   border-radius: .9rem; border: 1px solid var(--ws-line); padding: clamp(1.25rem,3.5vw,3rem);
-  background: linear-gradient(90deg, #fffef8 15%,rgb(255 254 248 / .94) 48%,rgb(255 254 248 / .65)),
-              url('/brand/jardin/iris-veil.webp') right center / auto 100% no-repeat, #fffef8;
+  background: #fffef8;
+  box-shadow: 0 1px 2px rgb(25 60 53 / .04), 0 12px 32px -22px rgb(25 60 53 / .22);
 }
 .workspace-welcome p { max-width: 37rem; }
 .workspace-dashboard > .workspace-heading::after { display: none; }
