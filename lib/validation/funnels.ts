@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { defaultFormAppearance } from "@/lib/booking/appearance";
 import { databaseIdSchema, urlStringSchema } from "@/lib/validation/fields";
+import { GHL_BASE_URL_MESSAGE, isAllowedGhlBaseUrl } from "@/lib/ghl/base-url";
 import { isSafeHttpUrl } from "@/lib/security/safe-url";
 import { browserTrackingSettingsSchema } from "@/lib/tracking/settings";
 import type { Json } from "@/lib/types/database";
@@ -153,7 +154,7 @@ const ghlConnectionFields = z.object({
   location_id: z.string().min(2).max(160),
   calendar_id: z.string().max(160).optional(),
   private_token: z.string().max(2000).optional(),
-  api_base_url: urlStringSchema,
+  api_base_url: urlStringSchema.refine(isAllowedGhlBaseUrl, GHL_BASE_URL_MESSAGE),
   api_version: z.string().min(4).max(40),
   is_active: z.boolean()
 });

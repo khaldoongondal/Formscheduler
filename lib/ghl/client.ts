@@ -1,3 +1,5 @@
+import { GHL_BASE_URL_MESSAGE, isAllowedGhlBaseUrl } from "@/lib/ghl/base-url";
+
 export interface GhlRuntimeConfig {
   token: string;
   locationId: string;
@@ -73,6 +75,8 @@ const GHL_REQUEST_TIMEOUT_MS = 12_000;
 async function ghlFetch<T>(config: GhlRuntimeConfig, path: string, init?: RequestInit): Promise<T> {
   if (!config.token) throw new Error("Missing GHL connection token.");
   if (!config.locationId) throw new Error("Missing GHL connection location ID.");
+  // Rows saved before the allowlist existed must not send the token to another host.
+  if (!isAllowedGhlBaseUrl(config.baseUrl)) throw new Error(`GHL connection has a blocked API address. ${GHL_BASE_URL_MESSAGE}`);
 
   const method = init?.method ?? "GET";
   const controller = new AbortController();
@@ -90,7 +94,8 @@ async function ghlFetch<T>(config: GhlRuntimeConfig, path: string, init?: Reques
         "Content-Type": "application/json",
         ...(init?.headers ?? {})
       },
-      cache: "no-store"
+      cache: "no-store",
+      redirect: "manual"
     });
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
@@ -100,6 +105,10 @@ async function ghlFetch<T>(config: GhlRuntimeConfig, path: string, init?: Reques
     throw error;
   } finally {
     clearTimeout(timeoutId);
+  }
+
+  if (response.status >= 300 && response.status < 400) {
+    throw new Error(`GHL request was redirected and not followed (${method} ${path}): ${response.status}`);
   }
 
   if (!response.ok) {
