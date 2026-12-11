@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { buildUpgradeUrl } from "@/lib/billing/account-ref";
 import { checkoutReturnState, checkoutReturnUrl } from "@/lib/whop/checkout";
-import { verifyCheckoutConfiguration } from "@/lib/whop/client";
+import { createWhopCheckout, getWhopMembership, verifyCheckoutConfiguration } from "@/lib/whop/client";
 import { getWhopConfig, getWhopReceiverConfig, planUpgradeHref, WHOP_UPGRADE_PATH, type WhopConfig } from "@/lib/whop/config";
 
 const env = {
@@ -18,6 +18,23 @@ const response = { id: "ch_Example", account_id: env.WHOP_ACCOUNT_ID, mode: "pay
   redirect_url: returnUrl, metadata: { account_ref: accountRef }, variant };
 
 describe("Whop checkout", () => {
+  it("requests checkout and current membership using the sandbox webhook date", async (t) => {
+    const urls: string[] = [];
+    t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+      urls.push(url);
+      assert.equal(new Headers(init.headers).get("Api-Version-Date"), "2026-12-09-3");
+      return Response.json(init.method === "POST" ? response : {
+        id: "mem_Example", variant_id: config.planId, status: "active", cancel_at_period_end: false
+      });
+    });
+    assert.equal(await createWhopCheckout(config, accountRef, returnUrl, "fixture"), response.id);
+    assert.equal((await getWhopMembership(config, "mem_Example")).status, "active");
+    assert.deepEqual(urls, [
+      "https://sandbox-api.whop.com/api/v1/checkout_configurations",
+      "https://sandbox-api.whop.com/api/v1/memberships/mem_Example"
+    ]);
+  });
+
   it("preserves the legacy external ref URL when incomplete or switched off", () => {
     const ref = "fba_" + "1".repeat(24);
     const legacy = buildUpgradeUrl("https://billing.example/start?source=plan", ref);

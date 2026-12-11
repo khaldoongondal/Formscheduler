@@ -8,7 +8,7 @@ export interface WhopConfig {
   webhookSecret: string;
 }
 
-export const WHOP_API_VERSION = "2026-12-09-1";
+export const WHOP_API_VERSION = "2026-12-09-3";
 export const WHOP_UPGRADE_PATH = "/admin/plan/upgrade";
 export const WHOP_RETURN_PATH = "/admin/plan/upgrade/return";
 

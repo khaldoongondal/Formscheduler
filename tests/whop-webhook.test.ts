@@ -7,6 +7,8 @@ import { WHOP_API_VERSION, type WhopConfig } from "@/lib/whop/config";
 
 // Only generated test keys and synthetic provider handles.
 const eventId = "msg_testReceipt";
+// Whop's sandbox webhook form offers this exact version. Keep the provider fixture independent of the app pin.
+const sandboxWebhookDate = "2026-12-09-3";
 const accountId = "biz_testSeller";
 const planId = "plan_testOffer";
 const accountRef = "fba_0123456789abcdef01234567";
@@ -21,7 +23,7 @@ const initial = {
 
 function parse(type: string, data: unknown, extra = {}) {
   return parseWhopEvent(Buffer.from(JSON.stringify({
-    id: eventId, api_version: "v1", api_version_date: WHOP_API_VERSION, type, data, account_id: accountId, ...extra
+    id: eventId, api_version: "v1", api_version_date: sandboxWebhookDate, type, data, account_id: accountId, ...extra
   })), eventId, accountId, planId, WHOP_API_VERSION);
 }
 
@@ -102,9 +104,9 @@ describe("receipt acknowledgement", () => {
     environment: "sandbox", accountId, planId, apiKey: randomBytes(8).toString("hex"),
     webhookSecret: randomBytes(32).toString("hex")
   };
-  function request(valid = true) {
+  function request(valid = true, version = sandboxWebhookDate) {
     const timestamp = String(Math.floor(Date.now() / 1000));
-    const body = JSON.stringify({ id: eventId, api_version: "v1", api_version_date: WHOP_API_VERSION,
+    const body = JSON.stringify({ id: eventId, api_version: "v1", api_version_date: version,
       account_id: accountId, type: "payment.succeeded", data: initial });
     const signature = createHmac("sha256", config.webhookSecret).update([eventId, timestamp, body].join(".")).digest("base64");
     return new Request("https://unit.test/whop", { method: "POST", body,
@@ -126,6 +128,19 @@ describe("receipt acknowledgement", () => {
       meterInvalid: async () => assert.fail()
     });
     assert.equal(response.status, 503);
+  });
+  it("journals a signed receipt on the previous date without applying it", async () => {
+    const recorded: string[] = [];
+    const response = await receiveWhopNotice(request(true, "2026-12-09-1"), { config, enabled: true,
+      record: async (_config, event) => {
+        assert.equal(event.ignored, "wrong_version");
+        recorded.push(event.eventId);
+        return event.ignored;
+      },
+      schedule: () => assert.fail(), meterInvalid: async () => assert.fail()
+    });
+    assert.equal(response.status, 204);
+    assert.deepEqual(recorded, [eventId]);
   });
   it("records while disabled and schedules prompt reconciliation only when enabled", async () => {
     for (const enabled of [false, true]) {
