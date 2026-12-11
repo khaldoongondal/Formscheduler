@@ -732,6 +732,11 @@ export interface Database {
         configuration_id: string | null; payment_id: string | null; payment_status: "paid" | "failed" | null;
         open: boolean; created_at: string; lease_expires_at: string;
       }>;
+      whop_memberships: Table<{
+        environment: string; membership_id: string; seller_id: string; variant_id: string;
+        tenant_id: string; account_ref: string; configuration_id: string;
+        lease_token: string | null; lease_until: string | null;
+      }>;
       tenant_members: Table<TenantMember>;
       ghl_connections: Table<GhlConnection>;
       funnels: Table<Funnel>;

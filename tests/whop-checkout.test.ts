@@ -79,11 +79,28 @@ describe("Whop checkout", () => {
   });
 
   it("shows payment received only for a verified paid binding and reads the effective plan separately", () => {
+    const paid = { payment_status: "paid", open: true } as const;
     assert.equal(checkoutReturnState("free", null), "pending");
-    assert.equal(checkoutReturnState("free", "failed"), "failed");
-    assert.equal(checkoutReturnState("free", "paid"), "received");
+    assert.equal(checkoutReturnState("free", { payment_status: "failed", open: true }), "failed");
+    assert.equal(checkoutReturnState("free", paid), "received");
     assert.equal(checkoutReturnState("scaling", null), "scaling");
-    assert.equal(checkoutReturnState("scaling", "paid"), "active");
-    assert.equal(checkoutReturnState("suspended", "paid"), "suspended");
+    assert.equal(checkoutReturnState("scaling", paid), "active");
+    assert.equal(checkoutReturnState("suspended", paid), "suspended");
+  });
+
+  it("shows a confirmed ended membership and preserves current access from another grant or suspension", () => {
+    const closedPaid = { payment_status: "paid", open: false } as const;
+    assert.equal(checkoutReturnState("free", closedPaid, true), "ended");
+    assert.equal(checkoutReturnState("scaling", closedPaid, true), "endedWithScaling");
+    assert.equal(checkoutReturnState("suspended", closedPaid, true), "suspended");
+  });
+
+  it("separates an unconfirmed closed payment, a failed payment and an abandoned checkout from membership end", () => {
+    const closedPaid = { payment_status: "paid", open: false } as const;
+    assert.equal(checkoutReturnState("free", closedPaid), "closedPaid");
+    assert.equal(checkoutReturnState("scaling", closedPaid), "active");
+    assert.equal(checkoutReturnState("free", { payment_status: "failed", open: false }), "failed");
+    assert.equal(checkoutReturnState("free", { payment_status: null, open: false }), "closed");
+    assert.equal(checkoutReturnState("scaling", { payment_status: null, open: false }), "scaling");
   });
 });

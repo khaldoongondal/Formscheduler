@@ -10,10 +10,16 @@ export function checkoutReturnUrl(appUrl?: string): string {
   return new URL(WHOP_RETURN_PATH, origin.origin).href;
 }
 
-export function checkoutReturnState(plan: PlanState, status: "paid" | "failed" | null) {
+export type CheckoutReturnBinding = { payment_status: "paid" | "failed" | null; open: boolean };
+
+export function checkoutReturnState(plan: PlanState, binding: CheckoutReturnBinding | null, membershipEnded = false) {
   if (plan === "suspended") return "suspended";
-  if (status === "failed") return "failed";
-  if (status === "paid" && plan === "scaling") return "active";
-  if (status === "paid") return "received";
-  return plan === "scaling" ? "scaling" : "pending";
+  if (binding?.payment_status === "failed") return "failed";
+  if (binding?.payment_status === "paid") {
+    if (membershipEnded) return plan === "scaling" ? "endedWithScaling" : "ended";
+    if (plan === "scaling") return "active";
+    return binding.open ? "received" : "closedPaid";
+  }
+  if (plan === "scaling") return "scaling";
+  return binding?.open === false ? "closed" : "pending";
 }
