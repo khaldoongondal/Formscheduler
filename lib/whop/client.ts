@@ -18,6 +18,8 @@ const checkoutConfiguration = z.object({
   id: z.string().regex(/^ch_[a-zA-Z0-9]+$/),
   account_id: z.string(),
   mode: z.literal("payment"),
+  redirect_url: z.string(),
+  metadata: z.record(z.string(), z.unknown()).nullish(),
   variant: z.object({
     id: z.string(),
     currency: z.literal("usd"),
@@ -30,11 +32,16 @@ const checkoutConfiguration = z.object({
   })
 });
 
-export function verifyCheckoutConfiguration(response: unknown, config: WhopConfig): string {
+export function verifyCheckoutConfiguration(response: unknown, config: WhopConfig, accountRef: string, returnUrl: string): string {
   const data = checkoutConfiguration.parse(response);
   if (data.account_id !== config.accountId || data.variant.id !== config.planId ||
       data.variant.renewal_price !== PLANS.scaling.monthlyPriceCents / 100 || (data.variant.trial_period_days ?? 0) !== 0) {
     throw new Error("Whop returned a different offer.");
+  }
+  // A create-only key can receive redacted metadata. The original signed payment
+  // must still match the saved checkout ID and account reference before activation.
+  if (data.redirect_url !== returnUrl || (data.metadata != null && data.metadata.account_ref !== accountRef)) {
+    throw new Error("Whop returned a different checkout binding.");
   }
   return data.id;
 }
@@ -62,7 +69,7 @@ export async function createWhopCheckout(config: WhopConfig, accountRef: string,
     key: requestId,
     body: { account_id: config.accountId, variant_id: config.planId, metadata: { account_ref: accountRef }, redirect_url: returnUrl }
   });
-  return verifyCheckoutConfiguration(response, config);
+  return verifyCheckoutConfiguration(response, config, accountRef, returnUrl);
 }
 
 export async function getWhopMembership(config: WhopConfig, id: string): Promise<WhopMembership> {

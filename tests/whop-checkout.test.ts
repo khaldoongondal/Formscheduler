@@ -10,6 +10,12 @@ const env = {
   WHOP_ACCOUNT_ID: "biz_Example", WHOP_SCALING_PLAN_ID: "plan_Example", WHOP_ENVIRONMENT: "sandbox", VERCEL_ENV: "preview"
 };
 const config = getWhopConfig(env) as WhopConfig;
+const accountRef = "fba_" + "a".repeat(24);
+const returnUrl = "https://app.example.test/admin/plan/upgrade/return";
+const variant = { id: env.WHOP_SCALING_PLAN_ID, currency: "usd", billing_type: "renewal", billing_period: 30,
+  initial_price: 0, renewal_price: 14.47, trial_period_days: null, release_method: "buy_now" };
+const response = { id: "ch_Example", account_id: env.WHOP_ACCOUNT_ID, mode: "payment",
+  redirect_url: returnUrl, metadata: { account_ref: accountRef }, variant };
 
 describe("Whop checkout", () => {
   it("preserves the legacy external ref URL when incomplete or switched off", () => {
@@ -32,15 +38,22 @@ describe("Whop checkout", () => {
   });
 
   it("binds only the correct seller, monthly base offer and variant", () => {
-    const variant = { id: env.WHOP_SCALING_PLAN_ID, currency: "usd", billing_type: "renewal", billing_period: 30,
-      initial_price: 0, renewal_price: 14.47, trial_period_days: null, release_method: "buy_now" };
-    const response = { id: "ch_Example", account_id: env.WHOP_ACCOUNT_ID, mode: "payment", variant };
-    assert.equal(verifyCheckoutConfiguration(response, config), response.id);
+    assert.equal(verifyCheckoutConfiguration(response, config, accountRef, returnUrl), response.id);
     for (const change of [{ initial_price: 14.47 }, { renewal_price: 15 }, { billing_period: 365 }, { currency: "cad" },
       { trial_period_days: 7 }, { id: "plan_Other" }, { billing_type: "one_time" }]) {
-      assert.throws(() => verifyCheckoutConfiguration({ ...response, variant: { ...variant, ...change } }, config));
+      assert.throws(() => verifyCheckoutConfiguration({ ...response, variant: { ...variant, ...change } }, config, accountRef, returnUrl));
     }
-    assert.throws(() => verifyCheckoutConfiguration({ ...response, account_id: "biz_Other" }, config));
+    assert.throws(() => verifyCheckoutConfiguration({ ...response, account_id: "biz_Other" }, config, accountRef, returnUrl));
+  });
+
+  it("checks the returned destination and any visible account binding before opening the payment form", () => {
+    for (const metadata of [null, undefined, { account_ref: accountRef }]) {
+      assert.equal(verifyCheckoutConfiguration({ ...response, metadata }, config, accountRef, returnUrl), response.id);
+    }
+    for (const change of [{ metadata: {} }, { metadata: { account_ref: "other" } },
+      { redirect_url: null }, { redirect_url: "https://other.example.test/return" }]) {
+      assert.throws(() => verifyCheckoutConfiguration({ ...response, ...change }, config, accountRef, returnUrl));
+    }
   });
 
   it("uses the configured HTTPS app origin for a clean return URL", () => {
